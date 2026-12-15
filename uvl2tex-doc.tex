@@ -124,8 +124,9 @@
 \author{Florian Sihler\thanks{Released under the \href{https://www.latex-project.org/lppl.txt}{LaTeX Project Public License}, version 1.3c or later.}}
 \date{Version v1.0 \textendash{} 2026/12/15}
 
-% the table of contents needs no heading
+% the table of contents needs no heading, and only lists sections
 \deftocheading{toc}{}
+\setcounter{tocdepth}{\sectiontocdepth}
 \begin{document}
 \maketitle
 \thispagestyle{empty}
@@ -311,8 +312,8 @@ Here only one of the two sauces is allowed, so each of them rules out the other:
    marker={{Bread}{1}},
    marker={{Salad}{2}},
    tikz={
-      \draw[->,thick,orange] (Tomato)
-         to[out=-50,in=-130] (Egg);
+      \draw[->,orange] (Tomato.south)
+         to[out=-20,in=-160] (Egg.south);
    }
 ]{sandwich}
 \end{example}
@@ -335,27 +336,27 @@ In \pkg{beamer}, every step is a slide, and nothing else is needed:
    \uvlshow[show=tree,animate=level]{sandwich}
 \end{frame}
 \end{code}
-In other documents, show the steps you need. Steps still to come have the style \val{hidden}, which may also fade them:
+In other documents, show the steps you need. The style |uvl/step=|\meta{number} hides your own \opt{tikz} code until that step:
 \begin{example}
 \uvlset{
    show=tree,
    animate=level,
-   style={hidden={
-      opacity=.2,
-      text opacity=.2
-   }}
+   tikz={
+      \draw[->,orange,uvl/step=3] (Ketchup.south)
+         to[out=-15,in=-165] (Egg.south);
+   }
 }
-\uvlshow[step=1]{sandwich}
-
 \uvlshow[step=2]{sandwich}
+
+\uvlshow[step=3]{sandwich}
 \end{example}
+What is still to come has the style \val{hidden}. Use \opt{style}|={hidden={opacity=.2,text opacity=.2}}| to fade it instead.
 The package \pkg{animate} plays the steps within a PDF, if the viewer supports it:
 \begin{code}
 \begin{animateinline}[controls]{1}
    \multiframe{3}{i=1+1}{\uvlshow[show=tree,animate=level,step=\i]{sandwich}}
 \end{animateinline}
 \end{code}
-Your own \opt{tikz} code can take part with |uvl/step=|\meta{number}.
 
 \section{Styles}
 Everything that is drawn has a Ti\textit{k}Z style |uvl/|\meta{name}.
