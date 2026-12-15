@@ -9,11 +9,11 @@
 \Tree[show={tree,constraints,legend},attributes,op/and=\textbf{and},constraint column=p{5cm},max width=4cm]{s}
 \Tree[show=legend,layout=folder,color=black,forest={for tree={forked edges}},tikz={\draw (X) -- (Y);}]{s}
 \TEST{fit}{\setbox0\hbox{\uvlshow[show=tree,max width=3cm]{s}}\typeout{\the\wd0}}
-\TEST{special characters}{}
-\setbox0\vbox{\begin{uvl}[show=tree]
+\setbox0\vbox{\begin{uvl}[name=special,show=tree]
 features
     "a_b $ & ^ ~ % {" {Key '}\x#'}
 \end{uvl}
 }
-\showbox0
+% only the characters, as the coordinates depend on the version of TikZ
+\TEST{special characters}{\uvlforeach{special}{features}{\setbox0\hbox{\uvltext{#1}\uvlattribute{Key}{\uvlget{special}{#1}{Key}}}\showbox0}}
 \end{document}

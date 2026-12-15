@@ -5,23 +5,30 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  tests:
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
       - run: l3build check
-      - run: l3build doc
-      - uses: actions/upload-artifact@v4
-        with:
-          name: manual
-          path: uvl2tex-doc.pdf
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: logs
-          path: |
-            build/**/*.diff
-            build/**/*.log
+          name: test-diffs
+          path: build/test/*.diff
+
+  docs:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: l3build doc
+      - uses: actions/upload-artifact@v7
+        with:
+          name: uvl2tex-doc
+          path: uvl2tex-doc.pdf
+          if-no-files-found: error
