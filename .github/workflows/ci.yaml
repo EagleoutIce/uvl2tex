@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: l3build check
+      - run: l3build doc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual
+          path: uvl2tex-doc.pdf
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: logs
+          path: |
+            build/**/*.diff
+            build/**/*.log

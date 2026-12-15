@@ -1,0 +1,11 @@
+\ExplSyntaxOn
+\NewDocumentCommand \Tree { O{} m }
+  { \TEST { #1 } { \setbox0\vbox { \uvlshow [#1] {#2} } \tl_log:N \g__uvl_tree_tl \clist_log:N \g__uvl_used_clist } }
+\NewDocumentCommand \Constraints { O{} m }
+  {
+    \TEST { constraints:~#1 }
+      { \setbox0\vbox { \uvlshow [#1] {#2} \group_begin: \uvlset { name = #2 , #1 } \__uvl_build:
+        \seq_clear:N \l__uvl_seq \seq_map_function:cN { g__uvl_constraints_#2_seq } \__uvl_constraint:n
+        \seq_log:N \l__uvl_seq \group_end: } }
+  }
+\ExplSyntaxOff

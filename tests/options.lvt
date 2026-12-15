@@ -1,0 +1,24 @@
+\input{regression-test}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{uvl2tex}
+\input{uvl-test}
+\begin{document}
+\START
+\uvlload{s}{sandwich.uvl}
+\Tree[root=Extra Sauce]{s}
+\Tree[depth=1]{s}
+\Tree[collapse=Extra Sauce]{s}
+\Tree[hide={X,Cheese}]{s}
+\Tree[hide=X,omitted=]{s}
+\Tree[only={Mustard,Cheese}]{s}
+\Tree[layout=folder]{s}
+\Tree[layout=right,groups=node,label/alternative=xor]{s}
+\Tree[arrows]{s}
+\Tree[highlight={Bread,X},mark={X}{fill=red}]{s}
+\uvlnewstyle{mine}{root=Cheese,style/feature={draw=red}}
+\Tree[mine]{s}
+\Constraints[root=Cheese]{s}
+\Constraints[root=Cheese,all constraints]{s}
+\Constraints[root=Single]{s}
+\end{document}

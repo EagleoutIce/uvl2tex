@@ -1,0 +1,41 @@
+\input{regression-test}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{xlistings,uvl2tex}
+\input{uvl-test}
+\begin{document}
+\START
+\uvlload{s}{sandwich.uvl}
+\newcommand\Steps[1]{\Tree[#1]{s}\typeout{\uvlsteps\space steps}}
+\Steps{animate=level}
+\Steps{animate=group}
+\Steps{animate=branch}
+\Steps{animate=feature,arrows}
+\Tree[groups=half circle,root=Cheese]{s}
+\setbox0\vbox{\begin{uvl}[name=groups]
+features
+    A
+        mandatory
+            B
+                [1..*]
+                    C
+                    D
+            E
+                [1..1]
+                    F
+                    G
+            H
+                [0..2]
+                    I
+                    J
+\end{uvl}
+}
+\Tree[groups=half circle]{groups}
+\Tree[groups=half circle,cardinalities=false]{groups}
+\uvlnewstyle{quiet}{legend=false,constraints=false}
+\ExplSyntaxOn
+\TEST{parts}{\uvlset{show={tree,constraints,legend},quiet}\clist_log:N \l__uvl_show_clist
+  \uvlset{legend,legend}\clist_log:N \l__uvl_show_clist}
+\ExplSyntaxOff
+\TEST{source}{\setbox0\vbox{\uvlshow[source,listing={lastline=3}]{s}}}
+\end{document}

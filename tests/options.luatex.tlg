@@ -1,0 +1,150 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: root=Extra Sauce
+============================================================
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
+> \g__uvl_tree_tl=[{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,uvl root[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 2: depth=1
+============================================================
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{6}},name={Extra Sauce},uvl feature,uvl concrete,uvl collapsed,edge={uvl edge,uvl optional}][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}.
+============================================================
+============================================================
+TEST 3: collapse=Extra Sauce
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{6}},name={Extra Sauce},uvl feature,uvl concrete,uvl collapsed,edge={uvl edge,uvl optional}][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}.
+============================================================
+============================================================
+TEST 4: hide={X,Cheese}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge}][{\ensuremath {\cdots }},uvl omitted,name=uvl-omitted-11,edge={uvl edge},uvl arc={Y}{cardinality}{\uvltext {[1..2]}}{}]][{\ensuremath {\cdots }},uvl omitted,name=uvl-omitted-4,edge={uvl edge,uvl optional}][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 5: hide=X,omitted=
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Y}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 6: only={Mustard,Cheese}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\ensuremath {\cdots }},uvl omitted,name=uvl-omitted-2,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\ensuremath {\cdots }},uvl omitted,name=uvl-omitted-7,edge={uvl edge},uvl arc={Mustard}{alternative}{}{}][{\ensuremath {\cdots }},uvl omitted,name=uvl-omitted-11,edge={uvl edge},uvl arc={uvl-omitted-11}{cardinality}{\uvltext {[1..2]}}{}]][{\ensuremath {\cdots }},uvl omitted,name=uvl-omitted-15,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 7: layout=folder
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{alternative},uvl group,edge={uvl edge}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge}]][{\uvltext {[1..2]}},uvl group,edge={uvl edge}[{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge}]]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 8: layout=right,groups=node,label/alternative=xor
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{xor},uvl group,edge={uvl edge}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge}]][{\uvltext {[1..2]}},uvl group,edge={uvl edge}[{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge}]]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 9: arrows
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]]\draw [uvl requires](Ketchup_1)to(Cheese);\draw [uvl excludes](Mustard)to(Bread);.
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}
+>  {requires}
+>  {excludes}.
+============================================================
+============================================================
+TEST 10: highlight={Bread,X},mark={X}{fill=red}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,uvl highlight,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,uvl highlight,fill=red,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 11: mine
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,uvl root].
+The comma list \g__uvl_used_clist is empty
+> .
+============================================================
+============================================================
+TEST 12: constraints: root=Cheese
+============================================================
+The sequence \l__uvl_seq contains the items (without outer braces):
+>  {$\__uvl_ref:n {Ketchup_1}\l__uvl_implies_tl \__uvl_ref:n {Cheese}$}
+>  {$(\__uvl_ref:n {Bread}\l__uvl_and_tl \l__uvl_not_tl \__uvl_ref:n {X})\l__uvl_or_tl \mathrm {sum}(\__uvl_ref:n {Price})\geq 5.2\l__uvl_iff_tl (\__uvl_ref:n {Cheese.Kind}=\uvlref {'a => b'}\l__uvl_and_tl \mathrm {len}(\__uvl_ref:n {Mayo})\cdot 2<7)$}
+>  {$\__uvl_ref:n {unknown.ref}$}.
+============================================================
+============================================================
+TEST 13: constraints: root=Cheese,all constraints
+============================================================
+The sequence \l__uvl_seq contains the items (without outer braces):
+>  {$\__uvl_ref:n {Ketchup_1}\l__uvl_implies_tl \__uvl_ref:n {Cheese}$}
+>  {$\__uvl_ref:n {Mustard}\l__uvl_implies_tl \l__uvl_not_tl \__uvl_ref:n {Bread}$}
+>  {$(\__uvl_ref:n {Bread}\l__uvl_and_tl \l__uvl_not_tl \__uvl_ref:n {X})\l__uvl_or_tl \mathrm {sum}(\__uvl_ref:n {Price})\geq 5.2\l__uvl_iff_tl (\__uvl_ref:n {Cheese.Kind}=\uvlref {'a => b'}\l__uvl_and_tl \mathrm {len}(\__uvl_ref:n {Mayo})\cdot 2<7)$}
+>  {$\__uvl_ref:n {"Extra Sauce"}\neq -2$}
+>  {$\__uvl_ref:n {unknown.ref}$}.
+============================================================
+============================================================
+TEST 14: constraints: root=Single
+============================================================
+The sequence \l__uvl_seq contains the items (without outer braces):
+>  {$\__uvl_ref:n {unknown.ref}$}.
+============================================================
+(options.aux)

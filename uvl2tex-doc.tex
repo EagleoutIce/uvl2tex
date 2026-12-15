@@ -1,0 +1,290 @@
+%% uvl2tex-doc.tex
+%% Copyright 2026 Florian Sihler
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3c
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+%
+% The Current Maintainer of this work is Florian Sihler
+%
+% This work consists of the file uvl2tex.sty and the documentation uvl2tex-doc.tex.
+\documentclass[10pt,DIV=12,parskip=half,english,numbers=noenddot,footnotes=nomultiple,oneside]{scrartcl}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[varqu,varl,scaled=.96]{inconsolata}
+\usepackage[margin=2cm,includefoot]{geometry}
+\usepackage{microtype}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \interfootnotelinepenalty=10000
+\setlength\emergencystretch{3em}
+\usepackage{xcolor}
+\usepackage[hlnumbers=false]{xlistings}
+\LoadLanguages{latex,uvl}
+\usepackage{booktabs,needspace}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,skins,breakable}
+\usepackage{uvl2tex}
+\usepackage{hyperref}
+\usepackage[underline]{code-link}
+\usepackage{imakeidx}
+\makeindex[title={Index of commands, keys and styles},name=\jobname,columns=2,columnsep=.75cm,noautomatic=true,intoc]
+\definecolor{uvlcmd}{HTML}{1E7A5A}
+\hypersetup{colorlinks=true,linkcolor=uvlcmd,urlcolor=uvlcmd,citecolor=uvlcmd}
+\urlstyle{same}
+
+% the layout of the other manuals: sections, lists, header and footer
+\setkomafont{disposition}{\rmfamily\bfseries}
+\setkomafont{subtitle}{\rmfamily\itshape}
+\setkomafont{descriptionlabel}{\normalfont}
+\setlist{nosep,itemsep=2pt,leftmargin=*}
+\newcommand\descbullet[1]{\llap{\textbullet\enspace}#1}
+\setlist[description]{format=\descbullet,labelindent=0pt,leftmargin=1.5em,itemsep=\medskipamount}
+\usepackage[headsepline]{scrlayer-scrpage}
+\clearpairofpagestyles
+\ihead{\texttt{uvl2tex}}
+\ohead{\hypersetup{urlcolor=.}\uvlsite}
+\cfoot*{\pagemark}
+\setkomafont{pageheadfoot}{\normalfont\small\color{gray}}
+\RedeclareSectionCommand[tocbeforeskip=2pt]{section}
+
+\colorlet{xlst@colors@lst@command}{uvlcmd}
+\lstcolorlet{keywordA}{uvlcmd}\lstcolorlet{keywordB}{uvlcmd!75!blue}\lstcolorlet{keywordC}{uvlcmd!60!black}
+\newif\ifuvlnextcs
+\newcommand\csidstyle{\ifuvlnextcs\global\uvlnextcsfalse\color{uvlcmd}\fi}
+\newcommand\csplain[1]{\textbackslash#1}
+\makeatletter\lst@AddToHook{Init}{\global\uvlnextcsfalse}\lst@AddToHook{OutputOther}{\global\uvlnextcsfalse}\makeatother
+\lstdefinestyle{uvl}{language=lLatex,basicstyle=\ttfamily\small,columns=fullflexible,keepspaces,
+   breaklines=true,breakatwhitespace=true,breakindent=0pt,postbreak=\mbox{\tiny$\hookrightarrow$},
+   keywordstyle=[3]{},alsoother={\\},identifierstyle=\csidstyle,
+   add to literate={\\}{{\csplain{}\global\uvlnextcstrue\CodeLinkMarkBackslash\nobreak}}1}
+\lstMakeShortInline[style=uvl,breaklines=false]|
+\tcbset{uvlbox/.style={enhanced,colback=white,colframe=black!15,boxrule=.4pt,arc=2pt,left=4pt,right=4pt,
+   top=2pt,bottom=2pt,segmentation style={black!15},halign lower=center,valign lower=center,
+   listing options={style=uvl,basicstyle=\ttfamily\footnotesize}}}
+% the code on the left, what it draws on the right
+\newtcblisting{example}{uvlbox,listing side text,righthand width=8.6cm}
+\newtcblisting{code}{uvlbox,listing only}
+
+% a model on the left
+\makeatletter
+\lstdefinestyle{model}{style=xlst@MAIN,language=lUvl,basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces,
+   frame=none,numbers=none,backgroundcolor={},aboveskip=0pt,belowskip=0pt,xleftmargin=0pt,xrightmargin=0pt}
+\makeatother
+\newtcblisting{model}{uvlbox,listing side text,righthand width=8.6cm,listing options={style=model}}
+
+% every command and key links to the place that explains it, in the text and in
+% the listings
+\CodeLinkStyle{api}{\color{uvlcmd}}
+\CodeLinkGroup{api}{prefix=api:,style=api}
+\CodeLinkGroup{key}{prefix=key:,style=api}
+\CodeLinkGroup{val}{prefix=val:,style=api}
+% a value or the name of a style; the first place that explains it is the target
+\newcommand\val[1]{\ifcsname uvlval@#1\endcsname\CodeLinkRef[group=val]{#1}\else
+   \expandafter\gdef\csname uvlval@#1\endcsname{}\CodeLinkAnchor[group=val]{#1}\texttt{\color{uvlcmd}#1}%
+   \index{#1@\texttt{\color{uvlcmd}#1} \idxkind{value}\string|hyperpage}\fi}
+\AtBeginDocument{\CodeLinkRegister[group=key,label=key:style/]{style}\CodeLinkRegister[group=key,label=key:label/]{label}%
+   \CodeLinkRegister[group=key,label=key:op/]{op}}
+\let\T\texttt
+\NewDocumentCommand\idxkind{m}{\textcolor{gray}{\small(#1)}}
+\newcommand\meta[1]{\ensuremath{\langle}\textit{#1}\ensuremath{\rangle}}
+\newcommand\marg[1]{\T{\{}\meta{#1}\T{\}}}
+\newcommand\oarg[1]{\T{[}\meta{#1}\T{]}}
+% listings ends a word before a comma with \lst@nolig, which hides it from the links
+\makeatletter
+\def\uvl@nolig#1\lst@nolig#2\@nil{\lst@token{#1}}
+\lst@AddToHook{Output}{\expandafter\uvl@nolig\the\lst@token\lst@nolig\@nil}
+\makeatother
+% a command: \api where it is explained, \cmd everywhere else
+\newcommand\api[1]{\CodeLinkAnchor[group=api,command]{#1}\T{\color{uvlcmd}\textbackslash#1}%
+   \index{#1@\texttt{\color{uvlcmd}\textbackslash #1}\string|hyperpage}}
+\newcommand\cmd[1]{\CodeLinkRef[group=api,command]{#1}}
+% a key: \option where it is explained (#2 values, #3 default), \opt everywhere else
+\newcommand\option[3]{\CodeLinkAnchor[group=key]{#1}\T{\bfseries\color{uvlcmd}#1}%
+   \index{#1@\texttt{\bfseries\color{uvlcmd}#1} \idxkind{key}\string|hyperpage}%
+   \ifx\relax#2\relax\else\T{=}#2\fi
+   \ifx\relax#3\relax\else\,\textcolor{gray}{\small(default \T{#3})}\fi}
+\newcommand\opt[1]{\CodeLinkRef[group=key]{#1}}
+\newcommand\pkg[1]{\href{https://ctan.org/pkg/#1}{\T{#1}}}
+\newcommand\uvlsite{\href{https://uvl-ecosystem.org/}{\T{uvl-ecosystem.org}}}
+
+\title{\T{uvl2tex}}
+\subtitle{\small Feature diagrams for the Universal Variability Language (\uvlsite)}
+\author{Florian Sihler\thanks{Released under the \href{https://www.latex-project.org/lppl.txt}{LaTeX Project Public License}, version 1.3c or later.}}
+\date{Version v1.0 \textendash{} 2026/12/15}
+
+% the table of contents needs no heading
+\deftocheading{toc}{}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent\T{uvl2tex} draws feature models written in the Universal Variability Language (UVL): the feature tree, the constraints, a legend, and the source; as a whole, in part, or step by step.
+It builds on \pkg{forest} and works with every engine.
+\begin{model}
+\begin{uvl}[name=sandwich,legend]
+features
+   Sandwich {abstract}
+      mandatory
+         Bread
+      optional
+         Cheese {Price 2, Kind 'Gouda'}
+         Sauce
+            alternative
+               Ketchup {Price 1}
+               Mustard
+         Salad
+            or
+               Tomato
+               Onion
+         Extras
+            [1..2]
+               Egg
+               Ham
+               Tofu
+constraints
+   Ketchup => Cheese
+   Mustard => !Onion
+   sum(Price) < 5 | Cheese.Kind == 'Gouda'
+\end{uvl}
+\end{model}
+
+\tableofcontents
+
+\section{Commands}
+\begin{description}
+\item[{\T{\textbackslash begin\{}\CodeLinkAnchor[group=key]{uvl}\T{\color{uvlcmd}uvl}\T{\}}\oarg{options}}] reads the model in its body and shows it; the body is verbatim, so \pkg{beamer} frames need |[fragile]|.
+\item[\api{uvlinput}\oarg{options}\marg{file}] does the same for a file.
+\item[\api{uvlload}\marg{name}\marg{file}] only reads a file; \api{uvlshow}\oarg{options}\marg{name} shows a model that was read, as often as you like.
+\item[\api{uvlset}\marg{options}] sets options for the current group; \api{uvlnewstyle}\marg{name}\marg{options} bundles options in a new one.
+\item[\api{uvlcount}\marg{name}\marg{what}] expands to the number of |features| or |constraints|.
+\item[\option{name}{\meta{name}}{uvl}] names the model that \T{uvl} or \cmd{uvlinput} reads; names are global.
+\end{description}
+
+\section{What to show}
+\begin{description}
+\item[\option{show}{\marg{parts}}{\{tree,constraints\}}] lists the parts in order: \opt{tree}, \opt{constraints}, \opt{legend}, \opt{source}.
+\item[\option{tree}{}{}, \option{constraints}{}{}, \option{legend}{}{}, \option{source}{}{}] add a part, or remove it with |=false|; this also works in your own styles.
+   The legend explains only what is drawn; the source needs \pkg{xlistings} (Section~\ref{sec:source}).
+\item[\option{root}{\meta{feature}}{}] shows only the subtree of a feature.
+\item[\option{depth}{\meta{number}}{}] collapses everything below that level; \option{collapse}{\marg{features}}{} collapses single features.
+\item[\option{hide}{\marg{features}}{}] leaves out features; \option{only}{\marg{features}}{} keeps just these and the path to them.
+\item[\option{omitted}{\meta{text}}{$\cdots$}] marks groups with features left out; empty for no mark.
+\item[\option{all constraints}{}{}] keeps constraints that are only about features not shown.
+\end{description}
+\begin{example}
+\uvlshow[root=Sauce]{sandwich}
+\end{example}
+\begin{example}
+\uvlshow[depth=1,show=tree]{sandwich}
+\end{example}
+\begin{example}
+\uvlshow[only={Mustard,Onion},
+   show=tree]{sandwich}
+\end{example}
+
+\section{How to show it}
+\begin{description}
+\item[\option{layout}{\val{tree}, \val{right} or \val{folder}}{tree}] grows the tree down, to the right, or like a file browser.
+\item[\option{groups}{\val{arc}, \val{half circle} or \val{node}}{arc}] sets the notation of groups; \opt{layout} resets it, to \val{node} for \val{folder}.
+   A feature with several groups always gets arcs instead of half circles, as these could not be told apart.
+\item[\option{cardinalities}{\T{true} or \T{false}}{true}] shows cardinalities; |[1..*]| is drawn as \val{or} and |[1..1]| as \val{alternative}, both without a label.
+\item[\option{attributes}{\marg{names}}{}] shows these attributes, or all without a value; \option{types}{\T{false}}{} hides types.
+\item[\option{arrows}{}{}] draws simple constraints into the tree: \val{requires} (|A => B|) is a dashed blue arrow from |A| to |B|; \val{excludes} (|A => !B|) a dashed red one with two heads.
+\item[\option{max width}{\meta{length}}{\textbackslash linewidth}] shrinks wider parts; \option{separator}{\meta{code}}{\textbackslash par\textbackslash medskip} goes between parts.
+\item[\option{constraint column}{\meta{column}}{l}] is the column type of the constraints, |p{5cm}| breaks long ones; \option{constraint font}{\meta{code}}{} sets their font.
+\end{description}
+\begin{example}
+\uvlshow[groups=half circle,
+   show={tree,legend}]{sandwich}
+\end{example}
+\begin{example}
+\uvlshow[layout=folder,show=tree]{sandwich}
+\end{example}
+\begin{example}
+\uvlshow[layout=right,show=tree,arrows,
+   legend,attributes=Price]{sandwich}
+\end{example}
+
+\section{Animation}
+\begin{description}
+\item[\option{animate}{\val{level}, \val{group}, \val{branch} or \val{feature}}{none}] builds the tree up by level, by group, by child of the root, or by feature.
+   In \pkg{beamer} every step is a slide; the layout never moves.
+\item[\option{first step}{\meta{number}}{1}] is the slide of the first step.
+\item[\option{step}{\meta{number}}{}] shows a single step instead; this works in every class.
+\item[\api{uvlsteps}] expands to the number of steps of the last tree.
+\end{description}
+Steps still to come have the style \val{hidden}, which may also fade them:
+\begin{example}
+\uvlset{show=tree,animate=level}
+\uvlshow[step=2]{sandwich}
+
+\uvlshow[step=2,style/hidden={opacity=.2,
+   text opacity=.2}]{sandwich}
+\end{example}
+
+\section{Source}\label{sec:source}
+With \pkg{xlistings} loaded, \opt{source} shows the model highlighted; \option{listing}{\marg{options}}{} passes options to \pkg{listings}.
+|\LoadLanguages{uvl}| gives you the environment |uvlcode| and the inline |\cuvlcode| for UVL that is not drawn; the language |lUvl| also knows |\begin{uvl}| and the commands of this package, for models within \LaTeX\ code.
+\begin{example}
+\uvlshow[show=source,
+   listing={basicstyle=\ttfamily\tiny,
+      lastline=10}]{sandwich}
+\end{example}
+
+\section{Styles}
+Everything has a Ti\textit{k}Z style |uvl |\meta{name}; change it with an option.
+\begin{description}
+\item[\option{color}{\meta{color}}{}] is the color of the drawing; most styles are shades of it.
+\item[\option{style/}{}{}\hspace{0pt}\meta{name}\T{=}\marg{options}] adds to a style.
+   Features have \val{feature}, then \val{root}, \val{abstract} or \val{concrete}, and \val{collapsed}; edges have \val{edge}, then \val{mandatory} or \val{optional}; groups have \val{arc} or \val{half circle}, then \val{or}, \val{alternative} or \val{cardinality}.
+   The others are \val{group}, \val{label}, \val{omitted}, \val{hidden}, \val{requires} and \val{excludes}.
+\item[\option{highlight}{\marg{features}}{}, \option{selected}{\marg{features}}{}, \option{deselected}{\marg{features}}{}] give features the style of that name.
+\item[\option{mark}{\T{\{}\marg{features}\marg{options}\T{\}}}{}] gives them any Ti\textit{k}Z options.
+\item[\option{label/}{}{}\hspace{0pt}\meta{name}\T{=}\meta{text}] is the text of a group node; \option{legend/}{}{}\hspace{0pt}\meta{name}\T{=}\meta{text} that of a legend entry.
+\item[\option{op/}{}{}\hspace{0pt}\meta{name}\T{=}\meta{math}] is the symbol for |and|, |or|, |not|, |implies| or |iff| in constraints.
+\item[\option{mono}{}{}, \option{plain}{}{}, \option{words}{}{}] are predefined: black and white; no frames; operators as words.
+\item[\option{forest}{\marg{options}}{}] goes to the preamble of the \pkg{forest} tree; \option{tikz}{\marg{code}}{} draws on top of it.
+   Features are nodes with their name; |-| replaces \T{.\,,\,:\,!\,(} and \T{)}.
+\end{description}
+\begin{example}
+\uvlnewstyle{config}{show=tree,legend=false,
+   style/feature={rounded corners=4pt}}
+\uvlshow[config,
+   selected={Sandwich,Bread,Cheese},
+   deselected={Sauce,Ketchup,Mustard},
+   mark={{Salad}{fill=yellow!40}},
+   collapse={Salad,Extras}]{sandwich}
+\end{example}
+\begin{example}
+\uvlshow[mono,words,root=Sauce,groups=node,
+   label/alternative=xor,
+   tikz={\node[right,font=\tiny]
+      at (Mustard.east) {sold out};}]{sandwich}
+\end{example}
+
+For full control, redefine \api{uvlnode}\marg{name}\marg{type}\marg{cardinality}\marg{attribute rows}\marg{hidden features}, \api{uvltype}\marg{type}, \api{uvlattribute}\marg{key}\marg{value}, \api{uvlhidden}\marg{number} or \api{uvlref}\marg{name}, which typesets names in constraints.
+Print text from a model with \api{uvltext}\marg{text}; it takes care of special characters.
+
+\section{Supported language}
+The parser follows the \href{https://github.com/Universal-Variability-Language/uvl-parser}{official grammar}.
+\begin{itemize}
+\item |namespace|, |include| and |imports| are skipped; imported features are leaves.
+\item It does not validate models; it only warns about features it cannot read.
+\item An |or| or |alternative| group with a single feature is drawn as |mandatory|, as it means the same.
+\item Constraints in attributes are shown with the attributes.
+\item Special characters in names need a |T1| or Unicode font.
+\item \TeX\ cannot draw anything wider than 5.75\,m; use \opt{depth} or \opt{root} for hundreds of features.
+\end{itemize}
+
+\printindex
+\end{document}

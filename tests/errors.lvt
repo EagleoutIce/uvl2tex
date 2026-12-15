@@ -1,0 +1,20 @@
+\input{regression-test}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{uvl2tex}
+\input{uvl-test}
+\begin{document}
+\START
+\TEST{model}{\uvlshow{nope}}
+\TEST{file}{\uvlinput{nope.uvl}}
+\TEST{option}{\uvlset{nope=1}}
+\setbox0\vbox{\begin{uvl}
+features
+    A
+        mandatory
+            12B
+\end{uvl}
+}
+\TEST{show}{\setbox0\vbox{\uvlshow[show=nope]{uvl}}}
+\TEST{feature}{\setbox0\vbox{\uvlshow[root=Nope,show=constraints]{uvl}}}
+\end{document}

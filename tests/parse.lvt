@@ -1,0 +1,28 @@
+\input{regression-test}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{uvl2tex}
+\input{uvl-test}
+\begin{document}
+\START
+\uvlload{s}{sandwich.uvl}
+\Tree{s}
+\Tree[attributes]{s}
+\Tree[attributes={Kind,Size},types=false]{s}
+\Constraints{s}
+\TEST{count}{\typeout{\uvlcount{s}{features}/\uvlcount{s}{constraints}}}
+% environment and file agree
+\setbox0\vbox{\begin{uvl}[name=env]
+features
+	A {abstract}
+		or
+			"B, (c)"
+			C
+
+constraints
+	"B, (c)" => C
+\end{uvl}
+}
+\Tree{env}
+\Constraints{env}
+\end{document}

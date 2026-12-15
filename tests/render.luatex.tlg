@@ -1,0 +1,160 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: show={tree,constraints,legend},arrows,attributes,words,constraint column=p{5cm},max width=4cm
+============================================================
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line ....
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{\\\uvlattribute {Price}{3}}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{\\\uvlattribute {Kind}{'a_b // c'}\\\uvlattribute {Tags}{['x', 'y']}\\\uvlattribute {Organic}{}}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{\\\uvlattribute {Size}{1}\\\uvlattribute {Weight}{2}}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]]\draw [uvl requires](Ketchup_1)to(Cheese);\draw [uvl excludes](Mustard)to(Bread);.
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}
+>  {requires}
+>  {excludes}.
+============================================================
+============================================================
+TEST 2: show=legend,layout=folder,plain,forest={for tree={forked edges}},tikz={\draw (X) -- (Y);}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{alternative},uvl group,edge={uvl edge}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge}]][{\uvltext {[1..2]}},uvl group,edge={uvl edge}[{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge}]]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 3: fit
+============================================================
+85.35858pt
+============================================================
+============================================================
+TEST 4: special characters
+============================================================
+============================================================
+> \box...=
+\vbox(17.4+0.0)x345.0, direction TLT
+.\hbox(17.4+0.0)x345.0, glue set 255.72556fil, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x15.0, direction TLT
+..\hbox(17.4+0.0)x74.27444, direction TLT
+...\hbox(17.4+0.0)x74.27444, direction TLT
+....\glue 37.13722
+....\hbox(0.0+0.0)x0.0, shifted -17.4, direction TLT
+.....\pdfliteral origin{q }
+.....\pdfliteral origin{0 G }
+.....\pdfliteral origin{0 g }
+.....\pdfliteral origin{0.3985 w }
+.....\hbox(0.0+0.0)x0.0, direction TLT
+......\pdfliteral origin{q }
+......\glue(\spaceskip) 0.0
+......\pdfliteral origin{q }
+......\hbox(0.0+0.0)x0.0, direction TLT
+.......\glue 0.0
+.......\hbox(0.0+0.0)x0.0, direction TLT
+........\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+........\pdfliteral origin{q }
+........\hbox(0.0+0.0)x0.0, direction TLT
+.........\hbox(0.0+0.0)x0.0, direction TLT
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\pdfliteral origin{q }
+...........\glue(\spaceskip) 0.0
+...........\glue(\spaceskip) 0.0
+...........\pdfliteral origin{q }
+...........\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...........\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...........\pdfliteral origin{35.80342 -0.19925 m }
+...........\pdfliteral origin{-35.80342 -0.19925 l }
+...........\pdfliteral origin{-36.35365 -0.19925 -36.7997 -0.64528 -36.7997 -1.19553 c }
+...........\pdfliteral origin{-36.7997 -16.13968 l }
+...........\pdfliteral origin{-36.7997 -16.68991 -36.35365 -17.13596 -35.80342 -17.13596 c }
+...........\pdfliteral origin{35.80342 -17.13596 l }
+...........\pdfliteral origin{36.35365 -17.13596 36.7997 -16.68991 36.7997 -16.13968 c }
+...........\pdfliteral origin{36.7997 -1.19553 l }
+...........\pdfliteral origin{36.7997 -0.64528 36.35365 -0.19925 35.80342 -0.19925 c }
+...........\pdfliteral origin{h }
+...........\pdfliteral origin{-36.7997 -17.13596 m }
+...........\pdfliteral origin{B }
+...........\glue(\spaceskip) 0.0
+...........\pdfliteral origin{Q }
+...........\pdfliteral origin{q }
+...........\hbox(0.0+0.0)x0.0, direction TLT
+............\glue -33.93723
+............\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.............\pdfliteral origin{q }
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(7.75+3.25)x67.87447, direction TLT
+...............\pdfliteral origin{0 G }
+...............\pdfliteral origin{0 g }
+...............\hbox(7.75+3.25)x67.87447, direction TLT
+................\hbox(7.75+3.25)x67.87447, direction TLT
+.................\mathon
+.................\vbox(7.75+3.25)x67.87447, direction TLT
+..................\hbox(7.69997+3.30003)x67.87447, direction TLT
+...................\glue(\tabskip) 0.0
+...................\hbox(7.69997+3.30003)x67.87447, direction TLT
+....................\rule(7.69997+3.30003)x0.0
+....................\glue 0.0 plus 1.0fil
+....................\glue 0.00002
+....................\T1/lmss/m/n/9 a
+....................\T1/lmss/m/n/9 _
+....................\T1/lmss/m/n/9 b
+....................\glue(\spaceskip) 3.08331 plus 1.54166 minus 1.02777
+....................\T1/lmss/m/n/9 $
+....................\glue(\spaceskip) 3.08331 plus 1.54166 minus 1.02777
+....................\T1/lmss/m/n/9 &
+....................\glue(\spaceskip) 3.08331 plus 1.54166 minus 1.02777
+....................\T1/lmss/m/n/9 ^
+....................\glue(\spaceskip) 3.08331 plus 1.54166 minus 1.02777
+....................\T1/lmss/m/n/9 ~
+....................\glue(\spaceskip) 3.08331 plus 1.54166 minus 1.02777
+....................\T1/lmss/m/n/9 %
+....................\glue(\spaceskip) 3.08331 plus 1.54166 minus 1.02777
+....................\T1/lmss/m/n/9 {
+....................\glue 0.0 plus 1.0fil
+...................\glue(\tabskip) 0.0
+.................\mathoff
+...............\glue(\spaceskip) 0.0
+.............\pdfliteral origin{Q }
+.............\glue(\spaceskip) 0.0
+............\glue 0.0 plus 1.0fil minus 1.0fil
+...........\pdfliteral origin{Q }
+...........\pdfliteral origin{Q }
+........\pdfliteral origin{Q }
+........\glue(\spaceskip) 0.0
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+......\pdfliteral origin{Q }
+......\glue(\spaceskip) 0.0
+......\glue(\spaceskip) 0.0
+......\glue(\spaceskip) 0.0
+......\glue(\spaceskip) 0.0
+......\pdfliteral origin{Q }
+......\glue 0.0 plus 1.0fil minus 1.0fil
+.....\pdfliteral origin{n }
+.....\pdfliteral origin{Q }
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+! OK.
+l. ...\showbox0
+(render.aux)

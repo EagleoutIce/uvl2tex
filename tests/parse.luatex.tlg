@@ -1,0 +1,1323 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: 
+============================================================
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line ....
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 2: attributes
+============================================================
+Overfull \hbox (15.01999pt too wide) in paragraph at lines ...
+[][] 
+\hbox(116.83917+0.0)x345.0, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\hbox(0.0+0.0)x15.0, direction TLT
+.\hbox(116.83917+0.0)x345.01999, direction TLT
+..\hbox(116.83917+0.0)x0.0, direction TLT
+...\pdfsave
+...\pdfsetmatrix{.96402 0 0 .96402}
+...\hbox(121.19998+0.0)x0.0, glue set - 357.89722fil, direction TLT
+....\hbox(121.19998+0.0)x357.89722, direction TLT
+.....\hbox(121.19998+0.0)x357.89722, direction TLT
+......\hbox(121.19998+0.0)x357.89722, direction TLT
+.......\hbox(121.19998+0.0)x357.89722, direction TLT
+........\glue 147.39984
+........\hbox(0.0+0.0)x0.0, shifted -121.19998, direction TLT
+.........\pdfliteral origin{q }
+.........\pdfliteral origin{0 G }
+.........\pdfliteral origin{0 g }
+.........\pdfliteral origin{0.3985 w }
+.........\hbox(0.0+0.0)x0.0, direction TLT
+..........\pdfliteral origin{q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 0.0
+...........\hbox(0.0+0.0)x0.0, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{1 g }
+...............\pdfliteral origin{20.20213 -0.19925 m }
+...............\pdfliteral origin{-20.20213 -0.19925 l }
+...............\pdfliteral origin{-20.75237 -0.19925 -21.19841 -0.64528 -21.19841 -1.19553 c }
+...............\pdfliteral origin{-21.19841 -27.09872 l }
+...............\pdfliteral origin{-21.19841 -27.64896 -20.75237 -28.095 -20.20213 -28.095 c }
+...............\pdfliteral origin{20.20213 -28.095 l }
+...............\pdfliteral origin{20.75237 -28.095 21.19841 -27.64896 21.19841 -27.09872 c }
+...............\pdfliteral origin{21.19841 -1.19553 l }
+...............\pdfliteral origin{21.19841 -0.64528 20.75237 -0.19925 20.20213 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-21.19841 -28.095 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -18.27763
+................\hbox(0.0+0.0)x0.0, shifted 16.45, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(13.25+8.75)x36.55527, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(13.25+8.75)x36.55527, direction TLT
+....................\hbox(13.25+8.75)x36.55527, direction TLT
+.....................\mathon
+.....................\vbox(13.25+8.75)x36.55527, direction TLT
+......................\hbox(7.69997+3.30003)x36.55527, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x36.55527, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/it/9 S
+........................\T1/lmss/m/it/9 a
+........................\T1/lmss/m/it/9 n
+........................\T1/lmss/m/it/9 d
+........................\discretionary (penalty 50)
+.........................< \T1/lmss/m/it/9 -
+........................\T1/lmss/m/it/9 w
+........................\T1/lmss/m/it/9 i
+........................\T1/lmss/m/it/9 c
+........................\T1/lmss/m/it/9 h
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+......................\glue(\lineskip) 0.0
+......................\hbox(7.69997+3.30003)x36.55527, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x36.55527, glue set 3.20796fil, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/sl/7 P
+........................\T1/lmss/m/sl/7 r
+........................\T1/lmss/m/sl/7 i
+........................\T1/lmss/m/sl/7 c
+........................\T1/lmss/m/sl/7 e
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/sl/7 =
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/sl/7 3
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue -132.8667
+...........\hbox(0.0+0.0)x0.0, shifted 46.4, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{13.2835 -0.19925 m }
+...............\pdfliteral origin{-13.2835 -0.19925 l }
+...............\pdfliteral origin{-13.83372 -0.19925 -14.27977 -0.64528 -14.27977 -1.19553 c }
+...............\pdfliteral origin{-14.27977 -16.13968 l }
+...............\pdfliteral origin{-14.27977 -16.68991 -13.83372 -17.13596 -13.2835 -17.13596 c }
+...............\pdfliteral origin{13.2835 -17.13596 l }
+...............\pdfliteral origin{13.83372 -17.13596 14.27977 -16.68991 14.27977 -16.13968 c }
+...............\pdfliteral origin{14.27977 -1.19553 l }
+...............\pdfliteral origin{14.27977 -0.64528 13.83372 -0.19925 13.2835 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-14.27977 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -11.33315
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x22.66629, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x22.66629, direction TLT
+....................\hbox(7.75+3.25)x22.66629, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x22.66629, direction TLT
+......................\hbox(7.69997+3.30003)x22.66629, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x22.66629, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 B
+........................\T1/lmss/m/n/9 r
+........................\T1/lmss/m/n/9 e
+........................\T1/lmss/m/n/9 a
+........................\T1/lmss/m/n/9 d
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue -80.34386
+...........\hbox(0.0+0.0)x0.0, shifted 46.4, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{30.66977 -0.19925 m }
+...............\pdfliteral origin{-30.66977 -0.19925 l }
+...............\pdfliteral origin{-31.22 -0.19925 -31.66605 -0.64528 -31.66605 -1.19553 c }
+...............\pdfliteral origin{-31.66605 -49.01682 l }
+...............\pdfliteral origin{-31.66605 -49.56705 -31.22 -50.01309 -30.66977 -50.01309 c }
+...............\pdfliteral origin{30.66977 -50.01309 l }
+...............\pdfliteral origin{31.22 -50.01309 31.66605 -49.56705 31.66605 -49.01682 c }
+...............\pdfliteral origin{31.66605 -1.19553 l }
+...............\pdfliteral origin{31.66605 -0.64528 31.22 -0.19925 30.66977 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-31.66605 -50.01309 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -28.7844
+................\hbox(0.0+0.0)x0.0, shifted 27.45, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(24.25+19.75)x57.56879, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(24.25+19.75)x57.56879, direction TLT
+....................\hbox(24.25+19.75)x57.56879, direction TLT
+.....................\mathon
+.....................\vbox(24.25+19.75)x57.56879, direction TLT
+......................\hbox(7.69997+3.30003)x57.56879, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x57.56879, glue set 15.5011fil, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 C
+........................\T1/lmss/m/n/9 h
+........................\T1/lmss/m/n/9 e
+........................\T1/lmss/m/n/9 e
+........................\T1/lmss/m/n/9 s
+........................\T1/lmss/m/n/9 e
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+......................\glue(\lineskip) 0.0
+......................\hbox(7.69997+3.30003)x57.56879, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x57.56879, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/7 K
+........................\T1/lmss/m/n/7 i
+........................\T1/lmss/m/n/7 n
+........................\T1/lmss/m/n/7 d
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 =
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 '
+........................\T1/lmss/m/n/7 a
+........................\T1/lmss/m/n/7 _
+........................\T1/lmss/m/n/7 b
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 /
+........................\T1/lmss/m/n/7 /
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 c
+........................\T1/lmss/m/n/7 '
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+......................\glue(\lineskip) 0.0
+......................\hbox(7.69997+3.30003)x57.56879, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x57.56879, glue set 4.1166fil, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/7 T
+........................\kern-0.61981 (font)
+........................\T1/lmss/m/n/7 a
+........................\T1/lmss/m/n/7 g
+........................\T1/lmss/m/n/7 s
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 =
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 [
+........................\T1/lmss/m/n/7 '
+........................\T1/lmss/m/n/7 x
+........................\T1/lmss/m/n/7 '
+........................\T1/lmss/m/n/7 ,
+........................\glue(\spaceskip) 2.4792 plus 1.54948 minus 0.66112
+........................\T1/lmss/m/n/7 '
+........................\T1/lmss/m/n/7 y
+........................\T1/lmss/m/n/7 '
+........................\T1/lmss/m/n/7 ]
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+......................\glue(\lineskip) 0.0
+......................\hbox(7.69997+3.30003)x57.56879, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x57.56879, glue set 16.66174fil, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/7 O
+........................\T1/lmss/m/n/7 r
+........................\discretionary (penalty 50)
+.........................< \T1/lmss/m/n/7 -
+........................\T1/lmss/m/n/7 g
+........................\T1/lmss/m/n/7 a
+........................\T1/lmss/m/n/7 n
+........................\T1/lmss/m/n/7 i
+........................\T1/lmss/m/n/7 c
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 85.71687
+...........\hbox(0.0+0.0)x0.0, shifted 46.4, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{25.12128 -0.19925 m }
+...............\pdfliteral origin{-25.12128 -0.19925 l }
+...............\pdfliteral origin{-25.67151 -0.19925 -26.11755 -0.64528 -26.11755 -1.19553 c }
+...............\pdfliteral origin{-26.11755 -16.13968 l }
+...............\pdfliteral origin{-26.11755 -16.68991 -25.67151 -17.13596 -25.12128 -17.13596 c }
+...............\pdfliteral origin{25.12128 -17.13596 l }
+...............\pdfliteral origin{25.67151 -17.13596 26.11755 -16.68991 26.11755 -16.13968 c }
+...............\pdfliteral origin{26.11755 -1.19553 l }
+...............\pdfliteral origin{26.11755 -0.64528 25.67151 -0.19925 25.12128 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-26.11755 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -23.21516
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x46.43033, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x46.43033, direction TLT
+....................\hbox(7.75+3.25)x46.43033, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x46.43033, direction TLT
+......................\hbox(7.69997+3.30003)x46.43033, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x46.43033, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 E
+........................\T1/lmss/m/n/9 x
+........................\discretionary (penalty 50)
+.........................< \T1/lmss/m/n/9 -
+........................\T1/lmss/m/n/9 t
+........................\T1/lmss/m/n/9 r
+........................\T1/lmss/m/n/9 a
+........................\glue(\spaceskip) 3.08331 plus 1.54166 minus 1.02777
+........................\T1/lmss/m/n/9 S
+........................\T1/lmss/m/n/9 a
+........................\T1/lmss/m/n/9 u
+........................\T1/lmss/m/n/9 c
+........................\T1/lmss/m/n/9 e
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue -17.56131
+...........\hbox(0.0+0.0)x0.0, shifted 81.79999, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{23.48132 -0.19925 m }
+...............\pdfliteral origin{-23.48132 -0.19925 l }
+...............\pdfliteral origin{-24.03156 -0.19925 -24.4776 -0.64528 -24.4776 -1.19553 c }
+...............\pdfliteral origin{-24.4776 -16.13968 l }
+...............\pdfliteral origin{-24.4776 -16.68991 -24.03156 -17.13596 -23.48132 -17.13596 c }
+...............\pdfliteral origin{23.48132 -17.13596 l }
+...............\pdfliteral origin{24.03156 -17.13596 24.4776 -16.68991 24.4776 -16.13968 c }
+...............\pdfliteral origin{24.4776 -1.19553 l }
+...............\pdfliteral origin{24.4776 -0.64528 24.03156 -0.19925 23.48132 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-24.4776 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -21.56908
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x43.13815, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x43.13815, direction TLT
+....................\hbox(7.75+3.25)x43.13815, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x43.13815, direction TLT
+......................\hbox(7.69997+3.30003)x43.13815, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x43.13815, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 K
+........................\T1/lmss/m/n/9 e
+........................\T1/lmss/m/n/9 t
+........................\T1/lmss/m/n/9 c
+........................\T1/lmss/m/n/9 h
+........................\T1/lmss/m/n/9 u
+........................\T1/lmss/m/n/9 p
+........................\T1/lmss/m/n/9 _
+........................\T1/lmss/m/n/9 1
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 32.34364
+...........\hbox(0.0+0.0)x0.0, shifted 81.79999, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{17.8691 -0.19925 m }
+...............\pdfliteral origin{-17.8691 -0.19925 l }
+...............\pdfliteral origin{-18.41933 -0.19925 -18.86537 -0.64528 -18.86537 -1.19553 c }
+...............\pdfliteral origin{-18.86537 -16.13968 l }
+...............\pdfliteral origin{-18.86537 -16.68991 -18.41933 -17.13596 -17.8691 -17.13596 c }
+...............\pdfliteral origin{17.8691 -17.13596 l }
+...............\pdfliteral origin{18.41933 -17.13596 18.86537 -16.68991 18.86537 -16.13968 c }
+...............\pdfliteral origin{18.86537 -1.19553 l }
+...............\pdfliteral origin{18.86537 -0.64528 18.41933 -0.19925 17.8691 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-18.86537 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -15.93588
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x31.87178, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x31.87178, direction TLT
+....................\hbox(7.75+3.25)x31.87178, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x31.87178, direction TLT
+......................\hbox(7.69997+3.30003)x31.87178, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x31.87178, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 M
+........................\T1/lmss/m/n/9 u
+........................\T1/lmss/m/n/9 s
+........................\discretionary (penalty 50)
+.........................< \T1/lmss/m/n/9 -
+........................\T1/lmss/m/n/9 t
+........................\T1/lmss/m/n/9 a
+........................\kern-0.25694 (font)
+........................\T1/lmss/m/n/9 r
+........................\T1/lmss/m/n/9 d
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 90.90361
+...........\hbox(0.0+0.0)x0.0, shifted 81.79999, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{32.10411 -0.19925 m }
+...............\pdfliteral origin{-32.10411 -0.19925 l }
+...............\pdfliteral origin{-32.65434 -0.19925 -33.10039 -0.64528 -33.10039 -1.19553 c }
+...............\pdfliteral origin{-33.10039 -16.13968 l }
+...............\pdfliteral origin{-33.10039 -16.68991 -32.65434 -17.13596 -32.10411 -17.13596 c }
+...............\pdfliteral origin{32.10411 -17.13596 l }
+...............\pdfliteral origin{32.65434 -17.13596 33.10039 -16.68991 33.10039 -16.13968 c }
+...............\pdfliteral origin{33.10039 -1.19553 l }
+...............\pdfliteral origin{33.10039 -0.64528 32.65434 -0.19925 32.10411 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-33.10039 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -30.22409
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x60.4482, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x60.4482, direction TLT
+....................\hbox(7.75+3.25)x60.4482, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x60.4482, direction TLT
+......................\hbox(7.69997+3.30003)x60.4482, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x60.4482, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/sl/7 S
+........................\T1/lmss/m/sl/7 t
+........................\T1/lmss/m/sl/7 r
+........................\T1/lmss/m/sl/7 i
+........................\T1/lmss/m/sl/7 n
+........................\T1/lmss/m/sl/7 g
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/9 M
+........................\T1/lmss/m/n/9 a
+........................\kern-0.25694 (font)
+........................\T1/lmss/m/n/9 y
+........................\kern-0.25694 (font)
+........................\T1/lmss/m/n/9 o
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 [
+........................\T1/lmss/m/n/7 1
+........................\T1/lmss/m/n/7 .
+........................\T1/lmss/m/n/7 .
+........................\T1/lmss/m/n/7 3
+........................\T1/lmss/m/n/7 ]
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 136.61795
+...........\hbox(0.0+0.0)x0.0, shifted 81.79999, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{5.07129 -0.19925 m }
+...............\pdfliteral origin{-5.07129 -0.19925 l }
+...............\pdfliteral origin{-5.62154 -0.19925 -6.06757 -0.64528 -6.06757 -1.19553 c }
+...............\pdfliteral origin{-6.06757 -16.13968 l }
+...............\pdfliteral origin{-6.06757 -16.68991 -5.62154 -17.13596 -5.07129 -17.13596 c }
+...............\pdfliteral origin{5.07129 -17.13596 l }
+...............\pdfliteral origin{5.62154 -17.13596 6.06757 -16.68991 6.06757 -16.13968 c }
+...............\pdfliteral origin{6.06757 -1.19553 l }
+...............\pdfliteral origin{6.06757 -0.64528 5.62154 -0.19925 5.07129 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-6.06757 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -3.09026
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x6.18051, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x6.18051, direction TLT
+....................\hbox(7.75+3.25)x6.18051, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x6.18051, direction TLT
+......................\hbox(7.69997+3.30003)x6.18051, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x6.18051, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 X
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 155.19846
+...........\hbox(0.0+0.0)x0.0, shifted 81.79999, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{5.07129 -0.19925 m }
+...............\pdfliteral origin{-5.07129 -0.19925 l }
+...............\pdfliteral origin{-5.62154 -0.19925 -6.06757 -0.64528 -6.06757 -1.19553 c }
+...............\pdfliteral origin{-6.06757 -16.13968 l }
+...............\pdfliteral origin{-6.06757 -16.68991 -5.62154 -17.13596 -5.07129 -17.13596 c }
+...............\pdfliteral origin{5.07129 -17.13596 l }
+...............\pdfliteral origin{5.62154 -17.13596 6.06757 -16.68991 6.06757 -16.13968 c }
+...............\pdfliteral origin{6.06757 -1.19553 l }
+...............\pdfliteral origin{6.06757 -0.64528 5.62154 -0.19925 5.07129 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-6.06757 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -3.09026
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x6.18051, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x6.18051, direction TLT
+....................\hbox(7.75+3.25)x6.18051, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x6.18051, direction TLT
+......................\hbox(7.69997+3.30003)x6.18051, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x6.18051, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 Y
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 188.99506
+...........\hbox(0.0+0.0)x0.0, shifted 81.79999, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{20.22673 -0.19925 m }
+...............\pdfliteral origin{-20.22673 -0.19925 l }
+...............\pdfliteral origin{-20.77696 -0.19925 -21.223 -0.64528 -21.223 -1.19553 c }
+...............\pdfliteral origin{-21.223 -38.05777 l }
+...............\pdfliteral origin{-21.223 -38.608 -20.77696 -39.05405 -20.22673 -39.05405 c }
+...............\pdfliteral origin{20.22673 -39.05405 l }
+...............\pdfliteral origin{20.77696 -39.05405 21.223 -38.608 21.223 -38.05777 c }
+...............\pdfliteral origin{21.223 -1.19553 l }
+...............\pdfliteral origin{21.223 -0.64528 20.77696 -0.19925 20.22673 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-21.223 -39.05405 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -18.30232
+................\hbox(0.0+0.0)x0.0, shifted 21.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(18.75+14.25)x36.60466, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(18.75+14.25)x36.60466, direction TLT
+....................\hbox(18.75+14.25)x36.60466, direction TLT
+.....................\mathon
+.....................\vbox(18.75+14.25)x36.60466, direction TLT
+......................\hbox(7.69997+3.30003)x36.60466, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x36.60466, glue set 15.47583fil, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 Z
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+......................\glue(\lineskip) 0.0
+......................\hbox(7.69997+3.30003)x36.60466, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x36.60466, glue set 4.84906fil, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/7 S
+........................\T1/lmss/m/n/7 i
+........................\T1/lmss/m/n/7 z
+........................\T1/lmss/m/n/7 e
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 =
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 1
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+......................\glue(\lineskip) 0.0
+......................\hbox(7.69997+3.30003)x36.60466, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x36.60466, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/7 W
+........................\kern-0.2066 (font)
+........................\T1/lmss/m/n/7 e
+........................\T1/lmss/m/n/7 i
+........................\T1/lmss/m/n/7 g
+........................\T1/lmss/m/n/7 h
+........................\T1/lmss/m/n/7 t
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 =
+........................\glue(\spaceskip) 2.4792 plus 1.2396 minus 0.8264
+........................\T1/lmss/m/n/7 2
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\glue 132.86668
+...........\hbox(0.0+0.0)x0.0, shifted 46.4, direction TLT
+............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\hbox(0.0+0.0)x0.0, direction TLT
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\pdfliteral origin{q }
+...............\glue(\spaceskip) 0.0
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{q }
+...............\pdfliteral origin{0.08237 0.3349 0.24706 RG }
+...............\pdfliteral origin{0.89412 0.93741 0.92235 rg }
+...............\pdfliteral origin{13.48425 -0.19925 m }
+...............\pdfliteral origin{-13.48425 -0.19925 l }
+...............\pdfliteral origin{-14.03448 -0.19925 -14.48053 -0.64528 -14.48053 -1.19553 c }
+...............\pdfliteral origin{-14.48053 -16.13968 l }
+...............\pdfliteral origin{-14.48053 -16.68991 -14.03448 -17.13596 -13.48425 -17.13596 c }
+...............\pdfliteral origin{13.48425 -17.13596 l }
+...............\pdfliteral origin{14.03448 -17.13596 14.48053 -16.68991 14.48053 -16.13968 c }
+...............\pdfliteral origin{14.48053 -1.19553 l }
+...............\pdfliteral origin{14.48053 -0.64528 14.03448 -0.19925 13.48425 -0.19925 c }
+...............\pdfliteral origin{h }
+...............\pdfliteral origin{-14.48053 -17.13596 m }
+...............\pdfliteral origin{B }
+...............\glue(\spaceskip) 0.0
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{q }
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\glue -11.53465
+................\hbox(0.0+0.0)x0.0, shifted 10.95, direction TLT
+.................\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+.................\pdfliteral origin{q }
+.................\hbox(0.0+0.0)x0.0, direction TLT
+..................\hbox(7.75+3.25)x23.0693, direction TLT
+...................\pdfliteral origin{0 G }
+...................\pdfliteral origin{0 g }
+...................\hbox(7.75+3.25)x23.0693, direction TLT
+....................\hbox(7.75+3.25)x23.0693, direction TLT
+.....................\mathon
+.....................\vbox(7.75+3.25)x23.0693, direction TLT
+......................\hbox(7.69997+3.30003)x23.0693, direction TLT
+.......................\glue(\tabskip) 0.0
+.......................\hbox(7.69997+3.30003)x23.0693, direction TLT
+........................\rule(7.69997+3.30003)x0.0
+........................\glue 0.0 plus 1.0fil
+........................\glue 0.00002
+........................\T1/lmss/m/n/9 S
+........................\T1/lmss/m/n/9 i
+........................\T1/lmss/m/n/9 n
+........................\discretionary (penalty 50)
+.........................< \T1/lmss/m/n/9 -
+........................\T1/lmss/m/n/9 g
+........................\T1/lmss/m/n/9 l
+........................\T1/lmss/m/n/9 e
+........................\glue 0.0 plus 1.0fil
+.......................\glue(\tabskip) 0.0
+.....................\mathoff
+...................\glue(\spaceskip) 0.0
+.................\pdfliteral origin{Q }
+.................\glue(\spaceskip) 0.0
+................\glue 0.0 plus 1.0fil minus 1.0fil
+...............\pdfliteral origin{Q }
+...............\pdfliteral origin{Q }
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+...........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{0.0 -28.29425 m }
+..........\pdfliteral origin{-128.62065 -45.71906 l }
+..........\pdfliteral origin{S }
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 rg }
+..........\pdfliteral origin{-0.99089 -0.13423 0.13423 -0.99089 -128.4232 -45.6923 cm }
+..........\pdfliteral origin{q [ ] 0.0 d 0 j 3.78584 0.0 m 3.78584 0.99042 2.98297 1.79329 1.99255 1.79329 c 1.00212 1.79329 0.19925 0.99042 0.19925 0.0 c 0.19925 -0.99042 1.00212 -1.79329 1.99255 -1.79329 c 2.98297 -1.79329 3.78584 -0.99042 3.78584 0.0 c h 1.99255 0.0 m B Q  }
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{0.0 -28.29425 m }
+..........\pdfliteral origin{-76.35066 -45.39972 l }
+..........\pdfliteral origin{S }
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 rg }
+..........\pdfliteral origin{-0.97575 -0.21858 0.21858 -0.97575 -76.15623 -45.35616 cm }
+..........\pdfliteral origin{q [ ] 0.0 d 0 j 3.78584 0.0 m 3.78584 0.99042 2.98297 1.79329 1.99255 1.79329 c 1.00212 1.79329 0.19925 0.99042 0.19925 0.0 c 0.19925 -0.99042 1.00212 -1.79329 1.99255 -1.79329 c 2.98297 -1.79329 3.78584 -0.99042 3.78584 0.0 c h 1.99255 0.0 m S Q  }
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{0.0 -28.29425 m }
+..........\pdfliteral origin{81.69281 -45.44928 l }
+..........\pdfliteral origin{S }
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 rg }
+..........\pdfliteral origin{0.97862 -0.20549 0.20549 0.97862 81.49782 -45.40833 cm }
+..........\pdfliteral origin{q [ ] 0.0 d 0 j 3.78584 0.0 m 3.78584 0.99042 2.98297 1.79329 1.99255 1.79329 c 1.00212 1.79329 0.19925 0.99042 0.19925 0.0 c 0.19925 -0.99042 1.00212 -1.79329 1.99255 -1.79329 c 2.98297 -1.79329 3.78584 -0.99042 3.78584 0.0 c h 1.99255 0.0 m S Q  }
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{-17.49593 -81.49542 l }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{32.22322 -81.49542 l }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{90.56516 -81.49542 l }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{136.1093 -81.49542 l }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{154.62062 -81.49542 l }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{188.2914 -81.49542 l }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{0.0 -28.29425 m }
+..........\pdfliteral origin{128.62064 -45.71906 l }
+..........\pdfliteral origin{S }
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 rg }
+..........\pdfliteral origin{0.99089 -0.13423 0.13423 0.99089 128.42319 -45.6923 cm }
+..........\pdfliteral origin{q [ ] 0.0 d 0 j 3.78584 0.0 m 3.78584 0.99042 2.98297 1.79329 1.99255 1.79329 c 1.00212 1.79329 0.19925 0.99042 0.19925 0.0 c 0.19925 -0.99042 1.00212 -1.79329 1.99255 -1.79329 c 2.98297 -1.79329 3.78584 -0.99042 3.78584 0.0 c h 1.99255 0.0 m B Q  }
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\pdfliteral origin{q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{-17.49593 -81.49542 l }
+..........\pdfliteral origin{90.56516 -81.49542 l }
+..........\pdfliteral origin{h }
+..........\pdfliteral origin{W }
+..........\pdfliteral origin{n }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{93.36795 -63.56244 m }
+..........\pdfliteral origin{93.36795 -59.16055 89.79962 -55.59222 85.39774 -55.59222 c }
+..........\pdfliteral origin{80.99585 -55.59222 77.42752 -59.16055 77.42752 -63.56244 c }
+..........\pdfliteral origin{77.42752 -67.96432 80.99585 -71.53265 85.39774 -71.53265 c }
+..........\pdfliteral origin{89.79962 -71.53265 93.36795 -67.96432 93.36795 -63.56244 c }
+..........\pdfliteral origin{h }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\hbox(0.0+0.0)x0.0, direction TLT
+............\pdfliteral origin{q }
+............\pdfliteral origin{1 g }
+............\glue(\spaceskip) 0.0
+............\glue(\spaceskip) 0.0
+............\glue(\spaceskip) 0.0
+............\glue(\spaceskip) 0.0
+............\pdfliteral origin{q }
+............\pdfliteral origin{1 g }
+............\pdfliteral origin{55.58142 -74.82048 0.99628 0.99628 re }
+............\pdfliteral origin{f }
+............\glue(\spaceskip) 0.0
+............\pdfliteral origin{Q }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\glue 56.28914
+.............\hbox(0.0+0.0)x0.0, shifted 74.6001, direction TLT
+..............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+..............\pdfliteral origin{q }
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\hbox(0.0+0.0)x0.0, direction TLT
+................\pdfliteral origin{0 G }
+................\pdfliteral origin{0 g }
+................\hbox(0.0+0.0)x0.0, direction TLT
+................\glue(\spaceskip) 0.0
+..............\pdfliteral origin{Q }
+..............\glue(\spaceskip) 0.0
+.............\glue 0.0 plus 1.0fil minus 1.0fil
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+............\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\pdfliteral origin{q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{136.1093 -81.49542 l }
+..........\pdfliteral origin{188.2914 -81.49542 l }
+..........\pdfliteral origin{h }
+..........\pdfliteral origin{W }
+..........\pdfliteral origin{n }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{q }
+..........\pdfliteral origin{0.05882 0.23921 0.17647 RG }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{93.36795 -63.56244 m }
+..........\pdfliteral origin{93.36795 -59.16055 89.79962 -55.59222 85.39774 -55.59222 c }
+..........\pdfliteral origin{80.99585 -55.59222 77.42752 -59.16055 77.42752 -63.56244 c }
+..........\pdfliteral origin{77.42752 -67.96432 80.99585 -71.53265 85.39774 -71.53265 c }
+..........\pdfliteral origin{89.79962 -71.53265 93.36795 -67.96432 93.36795 -63.56244 c }
+..........\pdfliteral origin{h }
+..........\pdfliteral origin{85.39774 -63.56244 m }
+..........\pdfliteral origin{S }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\hbox(0.0+0.0)x0.0, direction TLT
+...........\hbox(0.0+0.0)x0.0, direction TLT
+............\pdfliteral origin{q }
+............\pdfliteral origin{1 g }
+............\glue(\spaceskip) 0.0
+............\glue(\spaceskip) 0.0
+............\glue(\spaceskip) 0.0
+............\glue(\spaceskip) 0.0
+............\pdfliteral origin{q }
+............\pdfliteral origin{1 g }
+............\pdfliteral origin{122.49931 -78.30745 17.96089 7.97021 re }
+............\pdfliteral origin{f }
+............\glue(\spaceskip) 0.0
+............\pdfliteral origin{Q }
+............\pdfliteral origin{q }
+............\hbox(0.0+0.0)x0.0, direction TLT
+.............\glue 123.4571
+.............\hbox(0.0+0.0)x0.0, shifted 76.3501, direction TLT
+..............\pdfliteral origin{1.0 0.0 0.0 1.0 0.0 0.0 cm }
+..............\pdfliteral origin{q }
+..............\hbox(0.0+0.0)x0.0, direction TLT
+...............\hbox(5.25+1.75)x17.02802, direction TLT
+................\pdfliteral origin{0 G }
+................\pdfliteral origin{0 g }
+................\hbox(5.25+1.75)x17.02802, direction TLT
+.................\T1/lmr/m/n/7 [
+.................\T1/lmr/m/n/7 1
+.................\T1/lmr/m/n/7 .
+.................\T1/lmr/m/n/7 .
+.................\T1/lmr/m/n/7 2
+.................\T1/lmr/m/n/7 ]
+................\glue(\spaceskip) 0.0
+..............\pdfliteral origin{Q }
+..............\glue(\spaceskip) 0.0
+.............\glue 0.0 plus 1.0fil minus 1.0fil
+............\pdfliteral origin{Q }
+............\glue(\spaceskip) 0.0
+............\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue(\spaceskip) 0.0
+..........\pdfliteral origin{Q }
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\pdfliteral origin{n }
+.........\pdfliteral origin{Q }
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\pdfrestore
+..\kern345.01999
+..\glue 0.0 plus 1.0fil minus 1.0fil
+.\penalty 10000
+.\glue(\parfillskip) 0.0 plus 1.0fil
+.\glue(\rightskip) 0.0
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{\\\uvlattribute {Price}{3}}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{\\\uvlattribute {Kind}{'a_b // c'}\\\uvlattribute {Tags}{['x', 'y']}\\\uvlattribute {Organic}{}}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{\\\uvlattribute {Size}{1}\\\uvlattribute {Weight}{2}}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 3: attributes={Kind,Size},types=false
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}][{\uvlnode {Cheese}{}{}{\\\uvlattribute {Kind}{'a_b // c'}}{}},name={Cheese},uvl feature,uvl concrete,edge={uvl edge,uvl optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,edge={uvl edge,uvl optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Mayo}{}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,edge={uvl edge},uvl arc={Ketchup_1}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {Z}{}{}{\\\uvlattribute {Size}{1}}{}},name={Z},uvl feature,uvl concrete,edge={uvl edge},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 4: constraints: 
+============================================================
+The sequence \l__uvl_seq contains the items (without outer braces):
+>  {$\__uvl_ref:n {Ketchup_1}\l__uvl_implies_tl \__uvl_ref:n {Cheese}$}
+>  {$\__uvl_ref:n {Mustard}\l__uvl_implies_tl \l__uvl_not_tl \__uvl_ref:n {Bread}$}
+>  {$(\__uvl_ref:n {Bread}\l__uvl_and_tl \l__uvl_not_tl \__uvl_ref:n {X})\l__uvl_or_tl \mathrm {sum}(\__uvl_ref:n {Price})\geq 5.2\l__uvl_iff_tl (\__uvl_ref:n {Cheese.Kind}=\uvlref {'a => b'}\l__uvl_and_tl \mathrm {len}(\__uvl_ref:n {Mayo})\cdot 2<7)$}
+>  {$\__uvl_ref:n {"Extra Sauce"}\neq -2$}
+>  {$\__uvl_ref:n {unknown.ref}$}.
+============================================================
+============================================================
+TEST 5: count
+============================================================
+11/5
+============================================================
+============================================================
+TEST 6: 
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {A}{}{}{}{}},name={A},uvl feature,uvl abstract,uvl root[{\uvlnode {B, (c)}{}{}{}{}},name={B- -c-},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {C}{}{}{}{}},name={C},uvl feature,uvl concrete,edge={uvl edge},uvl arc={B- -c-}{or}{}{}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {or}.
+============================================================
+============================================================
+TEST 7: constraints: 
+============================================================
+The sequence \l__uvl_seq contains the items (without outer braces):
+>  {$\__uvl_ref:n {"B, (c)"}\l__uvl_implies_tl \__uvl_ref:n {C}$}.
+============================================================
+(parse.aux)

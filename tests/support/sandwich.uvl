@@ -1,0 +1,31 @@
+namespace Food
+include
+    Boolean.group-cardinality
+features
+    Sandwich {abstract, Price 3}
+        mandatory
+            Bread // with "gluten"
+        optional
+            Cheese {Kind 'a_b // c', Tags ['x', 'y'], Organic}
+            "Extra Sauce"
+                alternative
+                    Ketchup_1
+                    Mustard {abstract false}
+                    String Mayo cardinality [1..3]
+                [1..2]
+                    X
+                    Y /* block
+                    // comment
+                    */
+                    Z {Size 1,
+Weight 2}
+        alternative
+            Single
+constraints
+    Ketchup_1 => Cheese
+    Mustard => !Bread
+    (Bread & !X) | sum(Price) >= 5.2 <=> (
+        Cheese.Kind == 'a => b' &
+        len(Mayo) * 2 < 7)
+    "Extra Sauce" != -2
+    unknown.ref
