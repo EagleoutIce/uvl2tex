@@ -6,8 +6,8 @@
 \begin{document}
 \START
 \uvlload{s}{sandwich.uvl}
-\Tree[show={tree,constraints,legend},arrows,attributes,words,constraint column=p{5cm},max width=4cm]{s}
-\Tree[show=legend,layout=folder,plain,forest={for tree={forked edges}},tikz={\draw (X) -- (Y);}]{s}
+\Tree[show={tree,constraints,legend},attributes,op/and=\textbf{and},constraint column=p{5cm},max width=4cm]{s}
+\Tree[show=legend,layout=folder,color=black,forest={for tree={forked edges}},tikz={\draw (X) -- (Y);}]{s}
 \TEST{fit}{\setbox0\hbox{\uvlshow[show=tree,max width=3cm]{s}}\typeout{\the\wd0}}
 \TEST{special characters}{}
 \setbox0\vbox{\begin{uvl}[show=tree]

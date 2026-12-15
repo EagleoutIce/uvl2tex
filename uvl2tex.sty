@@ -16,654 +16,596 @@
 % This work consists of the file uvl2tex.sty and the documentation uvl2tex-doc.tex.
 \NeedsTeXFormat{LaTeX2e}[2024/06/01]
 \ProvidesExplPackage{uvl2tex}{2026-12-15}{1.0}{Feature diagrams from UVL models}
-\RequirePackage{forest,verbatim,graphicx}
+\RequirePackage{forest,verbatim,graphicx,amsmath}
 \ExplSyntaxOff
 \useforestlibrary{edges}
 \usetikzlibrary{arrows.meta,calc}
 
-% Styles: everything that is drawn has a TikZ style `uvl <name>`, most are shades of the color `uvl`
+% Everything that is drawn has a TikZ style `uvl/<name>`, most are shades of the color `uvl`
 \definecolor{uvl}{HTML}{1E7A5A}
-\tikzset{
-  uvl feature/.style={draw=uvl!70!black, rounded corners=1pt, inner sep=3pt, font=\small\sffamily},
-  uvl root/.style={}, uvl concrete/.style={fill=uvl!12}, uvl abstract/.style={fill=white, font=\small\sffamily\itshape},
-  uvl collapsed/.style={densely dashed}, uvl omitted/.style={font=\small, inner sep=2pt},
-  uvl group/.style={font=\scriptsize\itshape, inner sep=2pt},
-  uvl label/.style={font=\scriptsize, inner sep=.5pt, fill=white},
-  uvl highlight/.style={draw=red!80!black, thick, fill=red!12},
-  uvl selected/.style={draw=uvl!70!black, thick, fill=uvl!40},
-  uvl deselected/.style={draw=black!40, text=black!40, fill=none},
-  uvl edge/.style={draw=uvl!50!black}, uvl mandatory/.style={-{Circle[length=4pt]}}, uvl optional/.style={-{Circle[open, length=4pt]}},
-  uvl arc/.style={radius=8pt, draw=uvl!50!black}, uvl half circle/.style={radius=5pt, draw=uvl!50!black, fill=white}, uvl or/.style={fill=uvl!50!black}, uvl alternative/.style={}, uvl cardinality/.style={},
-  uvl hidden/.style={opacity=0, text opacity=0}, % steps of an animation that are still to come
-  uvl step/.code={\UseName{__uvl_step:n}{#1}},
-  uvl requires/.style={-{Stealth}, densely dashed, draw=blue!60!black, bend left=20},
-  uvl excludes/.style={{Stealth}-{Stealth}, densely dashed, draw=red!70!black, bend left=20}}
-\forestset{
-  uvl tree/.style={for tree={grow=south, anchor=parent, parent anchor=children, child anchor=parent, l sep=18pt, s sep=6pt}},
-  uvl right/.style={for tree={grow'=east, anchor=parent, parent anchor=children, child anchor=parent, l sep=24pt, s sep=4pt}},
-  uvl folder/.style={for tree={grow'=0, folder, fit=band, l sep=14pt, s sep=3pt}},
-  % #1 first sibling of the group, #2 style, #3 label, #4 options of the scope
-  uvl arc/.style n args={4}{tikz+={
-    \begin{scope}[#4]
-      \begin{scope}\clip (!u.parent anchor) -- (#1.child anchor) -- (.child anchor) -- cycle;
-        \path[uvl arc, uvl #2] (!u.parent anchor) circle;\end{scope}
-      \path (!u.parent anchor) -- node[uvl label, pos=.6] {#3} ($(#1.child anchor)!.5!(.child anchor)$);
-    \end{scope}}},
-  uvl half circle/.style n args={4}{tikz+={
-    \begin{scope}[#4, shift={(!u.parent anchor)}, rotate=\foresteoption{grow}]
-      \begin{scope}\clip (0,-1) rectangle (1,1); \path[uvl half circle, uvl #2] (0,0) circle;\end{scope}
-      \path (!u.parent anchor) -- node[uvl label, pos=.6] {#3} ($(#1.child anchor)!.5!(.child anchor)$);
+\pgfqkeys{/tikz/uvl}{
+  feature/.style={draw=uvl!70!black, rounded corners=1pt, inner sep=3pt, font=\small\sffamily},
+  root/.style={}, concrete/.style={fill=uvl!12}, abstract/.style={fill=white, font=\small\sffamily\itshape},
+  collapsed/.style={densely dashed}, omitted/.style={font=\small, inner sep=2pt},
+  highlight/.style={draw=orange!90!black, thick, fill=orange!20},
+  selected/.style={draw=uvl!70!black, thick, fill=uvl!40},
+  deselected/.style={draw=black!40, text=black!40, fill=none}, deselected edge/.style={opacity=.3},
+  conflict/.style={draw=red!70!black, thick, fill=red!20},
+  note/.style={font=\scriptsize, text=black!60, inner sep=2pt},
+  marker/.style={at={(\tikzlastnode.north east)}, font=\tiny\bfseries, text=white, fill=uvl, circle, inner sep=1.5pt},
+  edge/.style={draw=uvl!50!black},
+  mandatory/.style={-{Circle[length=4pt]}}, optional/.style={-{Circle[open, fill=white, length=4pt]}},
+  group/.style={font=\scriptsize\itshape, inner sep=2pt},
+  arc/.style={radius=8pt, draw=uvl!50!black}, half circle/.style={radius=5pt, draw=uvl!50!black, fill=white},
+  or/.style={fill=uvl!50!black}, alternative/.style={}, cardinality/.style={},
+  label/.style={pos=.75, font=\scriptsize, inner sep=.5pt, fill=white},
+  % where arcs and half circles are visible, seen from the parent in the direction of the tree
+  arc clip/.style={insert path={(0,0) -- (#1.child anchor) -- (.child anchor) -- cycle}},
+  half circle clip/.style={insert path={(0,-1) rectangle (1,1)}}}
+\pgfqkeys{/forest/uvl}{
+  tree/.style={for tree={grow=south, anchor=parent, parent anchor=children, child anchor=parent, l sep=18pt, s sep=6pt}},
+  right/.style={for tree={grow'=east, anchor=parent, parent anchor=children, child anchor=parent, l sep=24pt, s sep=4pt}},
+  folder/.style={for tree={grow'=0, folder, fit=band, l sep=14pt, s sep=3pt}},
+  % set for the last feature of a group: #1 its first feature, #2 arc or half circle, #3 kind, #4 label, #5 options
+  group/.style n args={5}{tikz+={
+    \begin{scope}[shift={(!u.parent anchor)}, rotate=\foresteoption{grow}, #5]
+      \begin{scope}[overlay]\clip[uvl/#2 clip=#1]; \path[uvl/#2, uvl/#3] (0,0) circle;\end{scope}
+      \if\relax\detokenize{#4}\relax\else\path (0,0) -- node[uvl/label] {#4} ($(#1.child anchor)!.5!(.child anchor)$);\fi
     \end{scope}}}}
 \ExplSyntaxOn
 
-% options that only their keys set are declared by the keys
+\clist_map_inline:nn { g__uvl_tree , l__uvl_forest , l__uvl_tikz , l__uvl_stmt , l__uvl_section , l__uvl_id , l__uvl_group ,
+  l__uvl_kind , l__uvl_last , l__uvl_tmp , l__uvl_text } { \tl_new:c { #1_tl } }
+\clist_map_inline:nn { g__uvl_lines , l__uvl_stack , l__uvl_match , l__uvl_out } { \seq_new:c { #1_seq } }
+\clist_map_inline:nn { attributes , hide , collapse , only , configuration , keep } { \clist_new:c { l__uvl_#1_clist } }
+\clist_new:N \g__uvl_used_clist % what the legend has to explain
 \prop_new:N  \l__uvl_mark_prop
-\tl_new:N    \l__uvl_forest_tl
-\tl_new:N    \l__uvl_tikz_tl
-\clist_map_inline:nn { attributes , hide , collapse , only } { \clist_new:c { l__uvl_#1_clist } }
-% parser
-\ior_new:N   \g__uvl_ior
-\seq_new:N   \g__uvl_lines_seq
-\tl_new:N    \l__uvl_stmt_tl
-\tl_new:N    \l__uvl_section_tl
-\seq_new:N   \l__uvl_stack_seq
-\seq_new:N   \l__uvl_match_seq
+\prop_new:N  \l__uvl_state_prop
+\prop_new_linked:N \g__uvl_shown_prop
 \int_new:N   \l__uvl_id_int
-\tl_new:N    \l__uvl_id_tl
-% output
-\tl_new:N    \g__uvl_tree_tl
-\clist_new:N \g__uvl_shown_clist
-\clist_new:N \g__uvl_used_clist
-\clist_new:N \l__uvl_keep_clist
-\tl_new:N    \l__uvl_arc_tl
-\int_new:N   \l__uvl_step_int
-\int_new:N   \g__uvl_steps_int
-\prop_new:N  \g__uvl_steps_prop
-\iow_new:N   \g__uvl_iow
-\tl_new:N    \l__uvl_kind_tl
-\tl_new:N    \l__uvl_last_tl
-\bool_new:N  \l__uvl_omitted_bool
+\int_const:Nn \c__uvl_tab_int { 8 } % width of a tab in UVL
 \box_new:N   \l__uvl_box
-\box_new:N   \l__uvl_part_box
-% scratch
-\seq_new:N   \l__uvl_seq
-\tl_new:N    \l__uvl_tmp_tl
-\tl_new:N    \l__uvl_text_tl
+\ior_new:N   \g__uvl_ior
+\iow_new:N   \g__uvl_iow
 
-\cs_generate_variant:Nn \regex_count:nnN { nV }
+\cs_generate_variant:Nn \tl_set_rescan:Nnn { Nne }
 \cs_generate_variant:Nn \tl_replace_all:Nnn { NV }
 \cs_generate_variant:Nn \prop_gput:Nnn { cee }
 \cs_generate_variant:Nn \clist_map_inline:nn { e }
 \cs_generate_variant:Nn \clist_map_function:nN { e }
-\cs_generate_variant:Nn \tl_map_function:nN { e }
 \cs_generate_variant:Nn \clist_count:n { e }
+\cs_generate_variant:Nn \tl_map_function:nN { e }
 \prg_generate_conditional_variant:Nnn \str_if_eq:nn { e } { F }
 
-\msg_new:nnn { uvl2tex } { syntax }  { Cannot~parse~`\tl_to_str:n{#1}'~(ignored). }
-\msg_new:nnn { uvl2tex } { feature } { Unknown~feature~`#1'~in~model~`#2'. }
-\msg_new:nnn { uvl2tex } { model }   { Unknown~model~`#1'. }
-\msg_new:nnn { uvl2tex } { file }    { Cannot~find~UVL~file~`#1'. }
+\msg_new:nnn { uvl2tex } { syntax }    { Cannot~parse~`\tl_to_str:n{#1}'~(ignored). }
+\msg_new:nnn { uvl2tex } { feature }   { No~feature~`#1'~in~model~`#2'. }
+\msg_new:nnn { uvl2tex } { model }     { Unknown~model~`#1'. }
+\msg_new:nnn { uvl2tex } { file }      { Cannot~find~UVL~file~`#1'. }
+\msg_new:nnn { uvl2tex } { option }    { Unknown~option~`#1'. }
+\msg_new:nnn { uvl2tex } { xlistings } { Load~the~package~`xlistings'~to~show~the~source~of~a~model. }
 
 % Options
-\keys_define:nn { uvl2tex }
-  {
-    name        .tl_set:N = \l__uvl_name_tl ,        name        .initial:n = uvl ,
-    show        .clist_set:N = \l__uvl_show_clist ,  show        .initial:n = { tree , constraints } ,
-    listing     .tl_set:N = \l__uvl_listing_tl ,
-    root        .str_set:N = \l__uvl_root_str ,
-    depth       .int_set:N = \l__uvl_depth_int ,     depth       .initial:n = \c_max_int ,
-    attributes  .code:n = \__uvl_names:Nn \l__uvl_attributes_clist {#1} , attributes .default:n = all ,
-    hide        .code:n = \__uvl_names:Nn \l__uvl_hide_clist {#1} ,
-    collapse    .code:n = \__uvl_names:Nn \l__uvl_collapse_clist {#1} ,
-    only        .code:n = \__uvl_names:Nn \l__uvl_only_clist {#1} ,
-    omitted     .tl_set:N = \l__uvl_dots_tl ,        omitted     .initial:n = \ensuremath{\cdots} ,
-    types       .bool_set:N = \l__uvl_types_bool ,   types       .initial:n = true ,
-    arrows      .bool_set:N = \l__uvl_arrows_bool ,
-    cardinalities .bool_set:N = \l__uvl_cards_bool , cardinalities .initial:n = true ,
-    animate     .choices:nn = { none , level , group , branch , feature } { \tl_set_eq:NN \l__uvl_animate_tl \l_keys_choice_tl } ,
-    animate     .initial:n = none ,
-    step        .int_set:N = \l__uvl_shown_step_int , step       .initial:n = -1 ,
-    first~step  .int_set:N = \l__uvl_first_step_int , first~step .initial:n = 1 ,
-    groups      .choices:nn = { arc , half~circle , node } { \tl_set_eq:NN \l__uvl_groups_tl \l_keys_choice_tl } ,
-    groups      .initial:n = arc ,
-    color       .code:n = \colorlet { uvl } {#1} ,
-    layout      .choice: ,
-    layout/tree   .meta:n = { groups = arc ,  layout~style = uvl~tree } ,
-    layout/right  .meta:n = { groups = arc ,  layout~style = uvl~right } ,
-    layout/folder .meta:n = { groups = node , layout~style = uvl~folder } ,
-    layout~style  .tl_set:N = \l__uvl_layout_tl ,    layout      .initial:n = tree ,
-    all~constraints .bool_set:N = \l__uvl_all_bool ,
-    constraint~column .tl_set:N = \l__uvl_column_tl , constraint~column .initial:n = l ,
-    constraint~font .tl_set:N = \l__uvl_font_tl ,    constraint~font .initial:n = \small\sffamily ,
-    separator   .tl_set:N = \l__uvl_separator_tl ,   separator   .initial:n = \par\medskip ,
-    max~width   .tl_set:N = \l__uvl_width_tl ,       max~width   .initial:n = \linewidth ,
-    forest      .code:n = \tl_put_right:Nn \l__uvl_forest_tl { , #1 } ,
-    tikz        .code:n = \tl_put_right:Nn \l__uvl_tikz_tl {#1} ,
-    mark        .code:n = \__uvl_mark:nn #1 ,
-    highlight   .code:n = \__uvl_mark:nn {#1} { uvl~highlight } ,
-    selected    .code:n = \__uvl_mark:nn {#1} { uvl~selected } ,
-    deselected  .code:n = \__uvl_mark:nn {#1} { uvl~deselected } ,
-    op/and     .tl_set:N = \l__uvl_and_tl ,     op/and     .initial:n = \land ,
-    op/or      .tl_set:N = \l__uvl_or_tl ,      op/or      .initial:n = \lor ,
-    op/not     .tl_set:N = \l__uvl_not_tl ,     op/not     .initial:n = \lnot ,
-    op/implies .tl_set:N = \l__uvl_implies_tl , op/implies .initial:n = \Rightarrow ,
-    op/iff     .tl_set:N = \l__uvl_iff_tl ,     op/iff     .initial:n = \Leftrightarrow ,
-    unknown    .code:n = \msg_error:nnV { uvl2tex } { option } \l_keys_key_str
-  }
-\msg_new:nnn { uvl2tex } { xlistings } { Load~the~package~`xlistings'~to~show~the~source~of~a~model. }
-\msg_new:nnn { uvl2tex } { option } { Unknown~option~`#1'. }
+\keys_define:nn { uvl2tex } {
+  name         .tl_set:N   = \l__uvl_name_tl ,       name         .initial:n = uvl ,
+  show         .clist_set:N = \l__uvl_show_clist ,   show         .initial:n = { tree , constraints } ,
+  root         .str_set:N  = \l__uvl_root_str ,
+  depth        .int_set:N  = \l__uvl_depth_int ,     depth        .initial:n = \c_max_int ,
+  omitted      .tl_set:N   = \l__uvl_dots_tl ,       omitted      .initial:n = \ensuremath{\cdots} ,
+  types        .bool_set:N = \l__uvl_types_bool ,    types        .initial:n = true ,
+  cardinalities .bool_set:N = \l__uvl_cards_bool ,   cardinalities .initial:n = true ,
+  propagate    .bool_set:N = \l__uvl_propagate_bool , propagate   .initial:n = true ,
+  all~constraints .bool_set:N = \l__uvl_all_bool ,
+  attributes   .default:n  = all ,
+  groups       .choices:nn = { arc , half~circle , node } { \tl_set_eq:NN \l__uvl_groups_tl \l_keys_choice_tl } ,
+  layout       .choice: ,
+  layout/tree   .meta:n = { groups = arc ,  layout~style = tree } ,
+  layout/right  .meta:n = { groups = arc ,  layout~style = right } ,
+  layout/folder .meta:n = { groups = node , layout~style = folder } ,
+  layout~style .tl_set:N   = \l__uvl_layout_tl ,     layout       .initial:n = tree ,
+  level~sep    .meta:n     = { forest = { for~tree = { l~sep = #1 } } } ,
+  sibling~sep  .meta:n     = { forest = { for~tree = { s~sep = #1 } } } ,
+  separator    .tl_set:N   = \l__uvl_separator_tl ,  separator    .initial:n = \par\medskip ,
+  max~width    .tl_set:N   = \l__uvl_width_tl ,      max~width    .initial:n = \linewidth ,
+  constraint~column .tl_set:N = \l__uvl_column_tl ,  constraint~column .initial:n = l ,
+  constraint~font .tl_set:N = \l__uvl_font_tl ,      constraint~font .initial:n = \small\sffamily ,
+  legend~sep   .tl_set:N   = \l__uvl_legend_sep_tl , legend~sep   .initial:n = 1em ,
+  legend~size  .tl_set:N   = \l__uvl_legend_size_tl , legend~size .initial:n = 1em ,
+  legend~font  .tl_set:N   = \l__uvl_legend_font_tl , legend~font .initial:n = \scriptsize ,
+  listing      .tl_set:N   = \l__uvl_listing_tl ,
+  color        .code:n     = \colorlet { uvl } {#1} ,
+  forest       .code:n     = \tl_put_right:Nn \l__uvl_forest_tl { , #1 } ,
+  tikz         .code:n     = \tl_put_right:Nn \l__uvl_tikz_tl {#1} ,
+  mark         .code:n     = \__uvl_mark:nn #1 ,
+  highlight    .code:n     = \__uvl_mark:nn {#1} { node~options+ = { , uvl/highlight } } ,
+  note         .code:n     = \__uvl_note:nn #1 ,
+  marker       .code:n     = \__uvl_marker:nn #1 ,
+  style        .code:n     = \keys_set:nn { uvl2tex / style } {#1} ,
+  style / unknown .code:n  = \use:e { \exp_not:N \tikzset { uvl/\l_keys_key_str/.append~style = { \exp_not:n {#1} } } } ,
+  unknown      .code:n     = \msg_error:nnV { uvl2tex } { option } \l_keys_key_str
+}
+\clist_map_inline:nn { attributes , hide , collapse , only , configuration }
+  { \keys_define:nn { uvl2tex } { #1 .code:n = \clist_set:ce { l__uvl_#1_clist } { \tl_to_str:n {##1} } } }
 % <part>=true|false adds or removes a part, on top of the list in `show`
-\clist_map_inline:nn { tree , constraints , legend , source }
-  {
-    \keys_define:nn { uvl2tex }
-      {
-        #1 .choice: , #1 .default:n = true ,
-        #1/true  .code:n = \clist_if_in:NnF \l__uvl_show_clist {#1} { \clist_put_right:Nn \l__uvl_show_clist {#1} } ,
-        #1/false .code:n = \clist_remove_all:Nn \l__uvl_show_clist {#1}
-      }
+\clist_map_inline:nn { tree , constraints , legend , source } {
+  \keys_define:nn { uvl2tex } {
+    #1 .choice: , #1 .default:n = true ,
+    #1/true  .code:n = \clist_if_in:NnF \l__uvl_show_clist {#1} { \clist_put_right:Nn \l__uvl_show_clist {#1} } ,
+    #1/false .code:n = \clist_remove_all:Nn \l__uvl_show_clist {#1}
   }
-% style/<name> extends a style, label/<name> is the text of a group node, legend/<name> that of a legend entry
-\clist_map_inline:nn { feature , root , concrete , abstract , collapsed , omitted , group , label , highlight , selected ,
-    deselected , hidden , edge , arc , half~circle , mandatory , optional , or , alternative , cardinality , requires , excludes }
-  {
-    \keys_define:nn { uvl2tex }
-      { style/#1 .code:n = \tikzset { uvl~#1/.append~style = {##1} } ,
-        label/#1  .tl_set:c = l__uvl_label_#1_tl ,  label/#1  .initial:n = #1 ,
-        legend/#1 .tl_set:c = l__uvl_legend_#1_tl , legend/#1 .initial:n = #1 }
-  }
-\keys_set:nn { uvl2tex }
-  { legend/or = at~least~one , legend/alternative = exactly~one , legend/cardinality = $n$~to~$m$ }
-\cs_new_protected:Npn \__uvl_names:Nn #1#2 { \clist_set:Ne #1 { \tl_to_str:n {#2} } }
-\cs_new_protected:Npn \__uvl_mark:nn #1#2
-  {
-    \clist_map_inline:en { \tl_to_str:n {#1} }
-      { \prop_put:Nne \l__uvl_mark_prop {##1} { \prop_item:Nn \l__uvl_mark_prop {##1} , \exp_not:n {#2} } }
-  }
+}
+% texts: of group nodes, of legend entries, and of operators
+\cs_new_protected:Npn \__uvl_texts:nn #1#2 {
+  \keys_define:nn { uvl2tex } { #1 .code:n = \keys_set:nn { uvl2tex / #1 } {##1} }
+  \keyval_parse:nnn { } { \__uvl_text:nnn {#1} } {#2}
+}
+\cs_new_protected:Npn \__uvl_text:nnn #1#2#3
+  { \keys_define:nn { uvl2tex / #1 } { #2 .tl_set:c = l__uvl_#1_#2_tl , #2 .initial:n = {#3} } }
+\__uvl_texts:nn { label } { or = or , alternative = alternative , cardinality = {[$n$..$m$]} }
+\__uvl_texts:nn { op } { and = \land , or = \lor , not = \lnot , implies = \implies , iff = \iff }
+\__uvl_texts:nn { legend~text } {
+  abstract = abstract , mandatory = mandatory , optional = optional , or = at~least~one , alternative = exactly~one ,
+  cardinality = $n$~to~$m$ , selected = selected , deselected = deselected , conflict = conflict
+}
+\cs_new_protected:Npn \__uvl_mark:nn #1#2 { % query, forest options
+  \tl_set:Ne \l__uvl_tmp_tl { \tl_to_str:n {#1} }
+  \prop_put:NVe \l__uvl_mark_prop \l__uvl_tmp_tl { \prop_item:NV \l__uvl_mark_prop \l__uvl_tmp_tl , \exp_not:n {#2} }
+}
+\cs_new_protected:Npn \__uvl_note:nn #1#2 { \__uvl_mark:nn {#1} { label~position = right , label = { [ uvl/note ] #2 } } }
+\cs_new_protected:Npn \__uvl_marker:nn #1#2
+  { \__uvl_mark:nn {#1} { node~options+ = { , append~after~command = { node [ uvl/marker ] {#2} } } } }
 \NewDocumentCommand \uvlset { m } { \keys_set:nn { uvl2tex } {#1} }
-% named bundles of options, used like any other option
 \NewDocumentCommand \uvlnewstyle { m m } { \keys_define:nn { uvl2tex } { #1 .meta:n = {#2} } }
-\uvlnewstyle { mono } { color = black , style/concrete = { fill = none } , style/abstract = { fill = none , densely~dotted } ,
-  style/requires = { draw = black } , style/excludes = { draw = black } }
-\uvlnewstyle { plain } { mono , style/feature = { draw = none } , style/abstract = { draw = none } }
-\uvlnewstyle { words } { op/and = \mathbin { \textbf { and } } , op/or = \mathbin { \textbf { or } } , op/not = \textbf { not }\  ,
-  op/implies = \mathrel { \textbf { implies } } , op/iff = \mathrel { \textbf { iff } } }
 
-% Model: a property list per model with the entries <id>/<field>. Features and groups are
-% nodes alike, with parent and kids; name/<feature name> gives the id of a feature.
-\cs_new:Npn \__uvl_get:nn #1#2 { \prop_item:ce { g__uvl_model_ \l__uvl_name_tl _prop } { #1/#2 } }
+% Model: a property list with the entries <id>/<field>. Features and groups are nodes alike, with `up` and `kids`.
+% name/<feature> is the id of a feature, and attributes are fields that start with `=`.
+\cs_new:Npn \__uvl_item:nnn #1#2#3 { \prop_item:ce { g__uvl_model_#1_prop } { #2/#3 } } % model, id, field
+\cs_generate_variant:Nn \__uvl_item:nnn { V , ne }
+\cs_new:Npn \__uvl_get:nn { \__uvl_item:Vnn \l__uvl_name_tl }
 \cs_generate_variant:Nn \__uvl_get:nn { e , V , ne }
-\cs_new_protected:Npn \__uvl_put:nnn #1#2#3 { \prop_gput:cee { g__uvl_model_ \l__uvl_name_tl _prop } { #1/#2 } {#3} }
-\prg_new_conditional:Npnn \__uvl_if_empty:nn #1#2 { T , F , TF }
-  { \tl_if_empty:eTF { \__uvl_get:nn {#1} {#2} } \prg_return_true: \prg_return_false: }
+\cs_new_protected:Npn \__uvl_put:nn #1#2 { \prop_gput:cee { g__uvl_model_ \l__uvl_name_tl _prop } { \l__uvl_id_tl/#1 } {#2} }
+\cs_new:Npn \__uvl_up:n #1 { \__uvl_get:nn {#1} { up } }
+\cs_new:Npn \__uvl_kids:n #1 { \__uvl_get:nn {#1} { kids } }
+\cs_new:Npn \__uvl_bare:n #1 { \str_map_function:nN {#1} \__uvl_bare_aux:n } % without quotes
+\cs_new:Npn \__uvl_bare_aux:n #1 { \str_if_eq:nnF {#1} { " } {#1} }
+\cs_generate_variant:Nn \__uvl_bare:n { e }
 
+% Queries: a list of tags, `a,b` is a or b, `a+b` is a and b, `!a` is not a. Used by all options that take features.
 \cs_new:Npn \__uvl_in:nn #1#2 { \str_if_eq:nnT {#1} {#2} { + 1 } }
-\prg_new_conditional:Npnn \__uvl_if_in:nn #1#2 { p , T , F , TF } % item, list; expandable
+\prg_new_conditional:Npnn \__uvl_if_in:nn #1#2 { p , T , F , TF } % item, list
   { \int_compare:nNnTF { 0 \clist_map_tokens:nn {#2} { \__uvl_in:nn {#1} } } > 0 \prg_return_true: \prg_return_false: }
-\prg_generate_conditional_variant:Nnn \__uvl_if_in:nn { nV , VV , Vn , eV } { p , T , F , TF }
+\prg_generate_conditional_variant:Nnn \__uvl_if_in:nn { nV , Vn , en } { p , T , F , TF }
+\cs_new:Npn \__uvl_all:nn #1#2 { \__uvl_all:nw {#1} #2 + \q_recursion_tail + \q_recursion_stop }
+\cs_new:Npn \__uvl_all:nw #1#2 + {
+  \quark_if_recursion_tail_stop_do:nn {#2} { + 1 }
+  \exp_args:Ne \__uvl_one:nn { \tl_trim_spaces:n {#2} } {#1} \use_none_delimit_by_q_recursion_stop:w
+  \__uvl_all:nw {#1}
+}
+\cs_new:Npn \__uvl_one:nn #1#2 { % gobble the exit if the tag fits
+  \str_if_eq:eeTF { \str_head:n {#1} } { ! }
+    { \__uvl_if_in:enF { \str_tail:n {#1} } } { \__uvl_if_in:nnT {#1} } {#2} { \use_none:n }
+}
+\prg_new_conditional:Npnn \__uvl_if:nnn #1#2#3 { p , T , F , TF } { % model, id, query
+  \int_compare:nNnTF { 0 \clist_map_tokens:nn {#3} { \exp_args:Ne \__uvl_all:nn { \__uvl_item:nnn {#1} {#2} { tags } } } } > 0
+  \prg_return_true: \prg_return_false:
+}
+\prg_generate_conditional_variant:Nnn \__uvl_if:nnn { VnV , Vnn } { p , T , F , TF }
+\cs_new:Npn \__uvl_count:nnn #1#2#3 { \__uvl_if:nnnT {#1} {#3} {#2} { + 1 } }
+\cs_new_protected:Npn \__uvl_each:nn #1#2 % query, code with the id as #1
+  { \seq_map_inline:cn { g__uvl_features_ \l__uvl_name_tl _seq } { \__uvl_if:VnnT \l__uvl_name_tl {##1} {#1} {#2} } }
+\cs_new_protected:Npn \__uvl_each_known:nn #1#2 {
+  \int_compare:nNnT { \uvlcount { \l__uvl_name_tl } {#1} } = 0 { \msg_error:nnnV { uvl2tex } { feature } {#1} \l__uvl_name_tl }
+  \__uvl_each:nn {#1} {#2}
+}
+\cs_generate_variant:Nn \__uvl_each_known:nn { e }
+\NewExpandableDocumentCommand \uvlcount { m m } { % model, query
+  \str_if_eq:nnTF {#2} { constraints } { \seq_count:c { g__uvl_constraints_#1_seq } }
+    { \int_eval:n { 0 \seq_map_tokens:cn { g__uvl_features_#1_seq } { \__uvl_count:nnn {#1} {#2} } } }
+}
+\NewExpandableDocumentCommand \uvlget { m m m } % model, feature, field or attribute
+  { \__uvl_item:nen {#1} { \__uvl_item:nnn {#1} { name } {#2} } {#3} \__uvl_item:nen {#1} { \__uvl_item:nnn {#1} { name } {#2} } { =#3 } }
+\NewDocumentCommand \uvlforeach { m m +m } { % model, query, code with the name as #1
+  \group_begin:
+  \tl_set:Nn \l__uvl_name_tl {#1}
+  \cs_set_protected:Npn \__uvl_do:n ##1 {#3}
+  \__uvl_each:nn {#2} { \exp_args:Ne \__uvl_do:n { \__uvl_get:nn {##1} { name } } }
+  \group_end:
+}
+\cs_generate_variant:Nn \__uvl_item:nnn { nen }
+\cs_new:Npn \__uvl_kind:n #1 { % a group as it is drawn: one feature is mandatory, [1..*] an or, [1..1] an alternative
+  \str_case_e:nnF { \__uvl_get:nn {#1} { kind } } {
+      { } { } { mandatory } { mandatory } { optional } { optional }
+      { or } { \__uvl_many:nn {#1} { or } }                   { [1..*] } { \__uvl_many:nn {#1} { or } }
+      { alternative } { \__uvl_many:nn {#1} { alternative } } { [1..1] } { \__uvl_many:nn {#1} { alternative } }
+      { [1] } { \__uvl_many:nn {#1} { alternative } }
+  }
+    { cardinality }
+}
+\cs_generate_variant:Nn \__uvl_kind:n { e }
+\cs_new:Npn \__uvl_many:nn #1#2 { \int_compare:nNnTF { \clist_count:e { \__uvl_kids:n {#1} } } = 1 { mandatory } {#2} }
 
 % Parser
-\regex_const:Nn \c__uvl_part_regex
-  { "[^"]*" | [^\s\d"'.,!&|<>=()\[\]\{\}+*/\-] [^\s".,!&|<>=()\[\]\{\}+*/\-]* }
+\regex_const:Nn \c__uvl_part_regex { "[^"]*" | [^\s\d"'.,!&|<>=()\[\]\{\}+*/\-] [^\s".,!&|<>=()\[\]\{\}+*/\-]* }
 \regex_const:Nn \c__uvl_ref_regex { \ur{c__uvl_part_regex} (?: \. \ur{c__uvl_part_regex} )* }
-\regex_const:Nn \c__uvl_feature_regex
-  {
-    \A (?: (String|Integer|Boolean|Real) \s+ )? ( \ur{c__uvl_ref_regex} ) \s*
-    (?: cardinality \s* ( \[ [^\]]* \] ) )? \s* (?: \{ (.*) \} )? \s* \Z
-  }
-\regex_const:Nn \c__uvl_arrow_regex
-  { \A \s* ( \ur{c__uvl_ref_regex} ) \s* => \s* (!?) \s* ( \ur{c__uvl_ref_regex} ) \s* \Z }
-\cs_new_protected:Npn \__uvl_add_line:n #1 { \seq_gput_right:Ne \g__uvl_lines_seq { \tl_to_str:n {#1} } }
+\regex_const:Nn \c__uvl_string_regex { '[^']*' | "[^"]*" }
+\regex_const:Nn \c__uvl_open_regex { [\(\[\{] | /\* }
+\regex_const:Nn \c__uvl_close_regex { [\)\]\}] }
+\regex_const:Nn \c__uvl_list_regex { (?: '[^']*' | "[^"]*" | \[[^\]]*\] | \{[^\}]*\} | [^,] )+ }
+\regex_const:Nn \c__uvl_attribute_regex { \A \s* ( "[^"]*" | \S+ ) \s* (.*?) \s* \Z }
+\regex_const:Nn \c__uvl_feature_regex {
+  \A (?: (String|Integer|Boolean|Real) \s+ )? ( \ur{c__uvl_ref_regex} ) \s*
+  (?: cardinality \s* ( \[ [^\]]* \] ) )? \s* (?: \{ (.*) \} )? \s* \Z
+}
+\cs_new:Npn \__uvl_match:n #1 { \seq_item:Nn \l__uvl_match_seq { #1 + 1 } } % group of the last match
+\cs_new_protected:Npn \__uvl_add_line:n #1 {
+  \tl_set:Ne \l__uvl_tmp_tl { \tl_to_str:n {#1} }
+  \tl_replace_all:Nee \l__uvl_tmp_tl { \char_generate:nn { `\^^I } { 12 } } { \prg_replicate:nn \c__uvl_tab_int { ~ } }
+  \tl_replace_all:Nen \l__uvl_tmp_tl { \char_generate:nn { `\^^M } { 12 } } { }
+  \seq_gput_right:NV \g__uvl_lines_seq \l__uvl_tmp_tl
+}
 \cs_generate_variant:Nn \__uvl_add_line:n { o }
-\cs_new_protected:Npn \__uvl_read:nn #1#2 % file, code to run if it exists
-  {
-    \file_if_exist:nTF {#1}
-      {
-        \seq_gclear:N \g__uvl_lines_seq
-        \ior_open:Nn \g__uvl_ior {#1}
-        \ior_str_map_inline:Nn \g__uvl_ior { \__uvl_add_line:n {##1} }
-        \ior_close:N \g__uvl_ior
-        \__uvl_parse: #2
-      }
-      { \msg_error:nnn { uvl2tex } { file } {#1} }
+\cs_new_protected:Npn \__uvl_read:nn #1#2 { % file, code to run if it exists
+  \file_if_exist:nTF {#1} {
+    \seq_gclear:N \g__uvl_lines_seq
+    \ior_open:Nn \g__uvl_ior {#1}
+    \ior_str_map_inline:Nn \g__uvl_ior { \__uvl_add_line:n {##1} }
+    \ior_close:N \g__uvl_ior
+    \__uvl_parse: #2
   }
-\cs_new_protected:Npn \__uvl_parse:
-  {
-    \prop_gclear_new_linked:c { g__uvl_model_ \l__uvl_name_tl _prop }
-    \seq_gclear_new:c { g__uvl_constraints_ \l__uvl_name_tl _seq }
-    \seq_gclear_new:c { g__uvl_source_ \l__uvl_name_tl _seq }
-    \seq_gset_eq:cN { g__uvl_source_ \l__uvl_name_tl _seq } \g__uvl_lines_seq
-    \int_zero:N \l__uvl_id_int  \seq_clear:N \l__uvl_stack_seq
-    \tl_clear:N \l__uvl_stmt_tl \tl_clear:N \l__uvl_section_tl
-    \seq_map_inline:Nn \g__uvl_lines_seq
-      { % a statement ends with its line, unless a bracket or comment is still open
-        \tl_put_right:Nn \l__uvl_stmt_tl {##1}
-        \regex_replace_case_all:nN
-          {
-            { /\*.*?\*/ | \r } { }  { '[^']*' | "[^"]*" | /\*.* } { \0 }
-            { //.* } { }
-          } \l__uvl_stmt_tl
-        \tl_set_eq:NN \l__uvl_tmp_tl \l__uvl_stmt_tl
-        \regex_replace_all:nnN { '[^']*' | "[^"]*" } { } \l__uvl_tmp_tl
-        \regex_count:nVN { [\(\[\{] | /\* } \l__uvl_tmp_tl \l_tmpa_int
-        \regex_count:nVN { [\)\]\}] } \l__uvl_tmp_tl \l_tmpb_int
-        \int_compare:nNnF \l_tmpa_int > \l_tmpb_int
-          {
-            \tl_if_blank:VF \l__uvl_stmt_tl { \exp_args:NV \__uvl_statement:n \l__uvl_stmt_tl }
-            \tl_clear:N \l__uvl_stmt_tl
-          }
-      }
+    { \msg_error:nnn { uvl2tex } { file } {#1} }
+}
+\cs_new_protected:Npn \__uvl_parse: {
+  \prop_gclear_new_linked:c { g__uvl_model_ \l__uvl_name_tl _prop }
+  \clist_map_inline:nn { constraints , features , source } { \seq_gclear_new:c { g__uvl_##1_ \l__uvl_name_tl _seq } }
+  \seq_gset_eq:cN { g__uvl_source_ \l__uvl_name_tl _seq } \g__uvl_lines_seq
+  \int_zero:N \l__uvl_id_int \seq_clear:N \l__uvl_stack_seq \tl_clear:N \l__uvl_stmt_tl \tl_clear:N \l__uvl_section_tl
+  \seq_map_inline:Nn \g__uvl_lines_seq { % a statement ends with its line, unless a bracket or comment is still open. Regexes are slow, so avoid them.
+    \tl_put_right:Nn \l__uvl_stmt_tl {##1}
+    \tl_if_in:NnT \l__uvl_stmt_tl { / } {
+      \regex_replace_case_all:nN
+        { { /\*.*?\*/ } { }  { '[^']*' | "[^"]*" | /\*.* } { \0 }  { //.* } { } } \l__uvl_stmt_tl
+    }
+    \regex_count:NVN \c__uvl_open_regex \l__uvl_stmt_tl \l_tmpa_int
+    \int_compare:nNnT \l_tmpa_int > 0 {
+      \tl_set_eq:NN \l__uvl_tmp_tl \l__uvl_stmt_tl
+      \regex_replace_all:NnN \c__uvl_string_regex { } \l__uvl_tmp_tl
+      \regex_count:NVN \c__uvl_open_regex \l__uvl_tmp_tl \l_tmpa_int
+      \regex_count:NVN \c__uvl_close_regex \l__uvl_tmp_tl \l_tmpb_int
+      \int_sub:Nn \l_tmpa_int \l_tmpb_int
+    }
+    \int_compare:nNnF \l_tmpa_int > 0 {
+      \tl_if_blank:VF \l__uvl_stmt_tl { \exp_args:NV \__uvl_statement:n \l__uvl_stmt_tl }
+      \tl_clear:N \l__uvl_stmt_tl
+    }
   }
-\cs_new:Npn \__uvl_width:n #1 { \int_compare:nNnTF { `#1 } = { 9 } { + 8 } { + 1 } }
-\cs_generate_variant:Nn \str_map_function:nN { e }
-\cs_new_protected:Npn \__uvl_statement:n #1
-  {
-    \regex_extract_once:nnN { \A \s* } {#1} \l__uvl_match_seq
-    \int_set:Nn \l_tmpa_int { 0 \str_map_function:eN { \seq_item:Nn \l__uvl_match_seq { 1 } } \__uvl_width:n }
-    \tl_set:Nn \l__uvl_tmp_tl {#1}
-    \regex_replace_once:nnN { \A \s* } { } \l__uvl_tmp_tl
-    \tl_if_empty:NF \l__uvl_tmp_tl
-      {
-        \int_compare:nNnTF \l_tmpa_int = 0
-          { \tl_set:Ne \l__uvl_section_tl { \tl_head:N \l__uvl_tmp_tl } } % features, constraints, include, ...
-          {
-            \str_case:Vn \l__uvl_section_tl
-              {
-                { f } { \exp_args:NVV \__uvl_node:nn \l_tmpa_int \l__uvl_tmp_tl }
-                { c } { \seq_gput_right:cV { g__uvl_constraints_ \l__uvl_name_tl _seq } \l__uvl_tmp_tl }
-              }
-          }
-      }
+  \seq_map_inline:cn { g__uvl_features_ \l__uvl_name_tl _seq } { \tl_set:Nn \l__uvl_id_tl {##1} \__uvl_put:nn { tags } { \__uvl_tags:n {##1} } }
+}
+\cs_new:Npn \__uvl_tags:n #1 {
+  features , { \__uvl_get:nn {#1} { name } } , \tl_if_empty:eTF { \__uvl_get:nn {#1} { abstract } } { concrete } { abstract } ,
+  \__uvl_get:nn {#1} { type } , \tl_if_empty:eT { \__uvl_kids:n {#1} } { leaf } , \__uvl_kind:e { \__uvl_up:n {#1} } ,
+    { parent = \__uvl_get:nn {#1} { parent } } \tl_map_function:eN { \__uvl_get:nn {#1} { attributes } } \__uvl_tag:n
+}
+\cs_new:Npn \__uvl_tag:n #1 { \__uvl_tag:nn #1 }
+\cs_new:Npn \__uvl_tag:nn #1#2 { , {#1} , { #1 = #2 } }
+\cs_new:Npn \__uvl_width:n #1 { \str_if_eq:nnTF {#1} { ~ } { + 1 } { \str_map_break: } }
+\cs_new_protected:Npn \__uvl_statement:n #1 {
+  \int_set:Nn \l_tmpa_int { 0 \str_map_function:nN {#1} \__uvl_width:n }
+  \tl_set:Ne \l__uvl_tmp_tl { \tl_trim_spaces:n {#1} }
+  \int_compare:nNnTF \l_tmpa_int = 0 { \tl_set_eq:NN \l__uvl_section_tl \l__uvl_tmp_tl } {
+    \str_case:Vn \l__uvl_section_tl {
+        { features }    { \exp_args:NVV \__uvl_node:nn \l_tmpa_int \l__uvl_tmp_tl }
+        { constraints } { \seq_gput_right:cV { g__uvl_constraints_ \l__uvl_name_tl _seq } \l__uvl_tmp_tl }
+    }
   }
-\cs_new_protected:Npn \__uvl_node:nn #1#2 % indentation, text
-  {
-    \bool_while_do:nn
-      { \bool_lazy_and_p:nn { ! \seq_if_empty_p:N \l__uvl_stack_seq }
-          { \int_compare_p:n { \exp_last_unbraced:Ne \use_i:nn { \seq_item:Nn \l__uvl_stack_seq { 1 } } >= #1 } } }
-      { \seq_pop:NN \l__uvl_stack_seq \l__uvl_tmp_tl }
-    \int_incr:N \l__uvl_id_int
-    \tl_set:Ne \l__uvl_id_tl { \int_use:N \l__uvl_id_int }
-    \regex_match:nnTF { \A ( mandatory | optional | or | alternative | \[.*\] ) \s* \Z } {#2}
-      { \__uvl_put:nnn \l__uvl_id_tl { kind } { \tl_trim_spaces:n {#2} } }
-      {
-        \regex_extract_once:NnNTF \c__uvl_feature_regex {#2} \l__uvl_match_seq
-          { \exp_args:Ne \__uvl_new_feature:n { \__uvl_unquote:e { \seq_item:Nn \l__uvl_match_seq { 3 } } } }
-          { \msg_warning:nnn { uvl2tex } { syntax } {#2} }
-      }
-    \seq_if_empty:NF \l__uvl_stack_seq
-      {
-        \tl_set:Ne \l__uvl_tmp_tl { \exp_last_unbraced:Ne \use_ii:nn { \seq_item:Nn \l__uvl_stack_seq { 1 } } }
-        \__uvl_put:nnn \l__uvl_id_tl { parent } \l__uvl_tmp_tl
-        \__uvl_put:nnn \l__uvl_tmp_tl { kids } { \__uvl_get:Vn \l__uvl_tmp_tl { kids } , \l__uvl_id_tl }
-      }
-    \seq_push:Ne \l__uvl_stack_seq { {#1} { \l__uvl_id_tl } }
-  }
-\cs_new:Npn \__uvl_unquote:n #1 { \str_map_function:nN {#1} \__uvl_unquote_aux:n }
-\cs_new:Npn \__uvl_unquote_aux:n #1 { \str_if_eq:nnF {#1} { " } {#1} }
-\cs_generate_variant:Nn \__uvl_unquote:n { e }
-\cs_new_protected:Npn \__uvl_new_feature:n #1
-  {
-    \__uvl_put:nnn \l__uvl_id_tl { name } {#1}
-    \__uvl_put:nnn { name } {#1} \l__uvl_id_tl
-    \__uvl_put:nnn { count } { features } { \int_eval:n { \__uvl_get:nn { count } { features } + 1 } }
-    \__uvl_put:nnn \l__uvl_id_tl { type } { \seq_item:Nn \l__uvl_match_seq { 2 } }
-    \__uvl_put:nnn \l__uvl_id_tl { card } { \seq_item:Nn \l__uvl_match_seq { 4 } }
-    \tl_set:Nn \l__uvl_tmp_tl {#1}
-    \regex_replace_all:nnN { [.,:!()] } { - } \l__uvl_tmp_tl
-    \__uvl_put:nnn \l__uvl_id_tl { node } \l__uvl_tmp_tl
-    \regex_extract_all:neNT
-      { (?: '[^']*' | "[^"]*" | \[[^\]]*\] | \{[^\}]*\} | [^,] )+ } { \seq_item:Nn \l__uvl_match_seq { 5 } } \l__uvl_seq
-      { \seq_map_inline:Nn \l__uvl_seq { \__uvl_attribute:n {##1} } }
-  }
-\cs_generate_variant:Nn \regex_extract_all:nnNT { ne }
-\cs_new_protected:Npn \__uvl_attribute:n #1
-  {
-    \regex_extract_once:nnNT { \A \s* ( "[^"]*" | \S+ ) \s* (.*?) \s* \Z } {#1} \l__uvl_match_seq
-      {
-        \tl_set:Ne \l__uvl_tmp_tl { \__uvl_unquote:e { \seq_item:Nn \l__uvl_match_seq { 2 } } }
-        \str_if_eq:VnTF \l__uvl_tmp_tl { abstract }
-          { \str_if_eq:enF { \seq_item:Nn \l__uvl_match_seq { 3 } } { false } { \__uvl_put:nnn \l__uvl_id_tl { abstract } { 1 } } }
-          { \__uvl_put:nnn \l__uvl_id_tl { attributes }
-              { \__uvl_get:Vn \l__uvl_id_tl { attributes } { { \l__uvl_tmp_tl } { \seq_item:Nn \l__uvl_match_seq { 3 } } } } }
-      }
-  }
-
-% Typesetting hooks, all of them may be redefined
-\cs_new_protected:Npn \uvltext #1 % verbatim text from the model
-  {
+}
+\cs_new:Npn \__uvl_top:N #1 { \exp_last_unbraced:Ne #1 { \seq_item:Nn \l__uvl_stack_seq { 1 } } } % of {indentation}{id}
+\cs_new_protected:Npn \__uvl_node:nn #1#2 { % indentation, text
+  \bool_while_do:nn { \bool_lazy_and_p:nn { ! \seq_if_empty_p:N \l__uvl_stack_seq } { \int_compare_p:n { \__uvl_top:N \use_i:nn >= #1 } } }
+    { \seq_pop:NN \l__uvl_stack_seq \l__uvl_tmp_tl }
+  \int_incr:N \l__uvl_id_int
+  \tl_set:NV \l__uvl_id_tl \l__uvl_id_int
+  \seq_if_empty:NF \l__uvl_stack_seq {
+    \__uvl_put:nn { up } { \__uvl_top:N \use_ii:nn }
     \group_begin:
-      \tl_set_rescan:Nnn \l__uvl_text_tl
-        { \ExplSyntaxOff \tl_map_function:nN { \\ \{ \} \$ \& \# \^ \_ \% \~ \" } \char_set_catcode_other:N } {#1}
-      \tl_replace_all:NVn \l__uvl_text_tl \c_underscore_str { \textunderscore }
-      \l__uvl_text_tl
+    \tl_set:Ne \l__uvl_id_tl { \__uvl_top:N \use_ii:nn }
+    \__uvl_put:nn { kids } { \__uvl_kids:n \l__uvl_id_tl , \int_use:N \l__uvl_id_int }
     \group_end:
   }
+  \bool_lazy_or:nnTF { \__uvl_if_in_p:nn {#2} { mandatory , optional , or , alternative } } { \str_if_eq_p:ee { \str_head:n {#2} } { [ } }
+    { \__uvl_put:nn { kind } {#2} } {
+    \regex_extract_once:NnNTF \c__uvl_feature_regex {#2} \l__uvl_match_seq { \__uvl_new_feature: }
+      { \msg_warning:nnn { uvl2tex } { syntax } {#2} }
+  }
+  \seq_push:Ne \l__uvl_stack_seq { {#1} { \l__uvl_id_tl } }
+}
+\cs_new_protected:Npn \__uvl_new_feature: {
+  \seq_gput_right:cV { g__uvl_features_ \l__uvl_name_tl _seq } \l__uvl_id_tl
+  \tl_set:Ne \l__uvl_tmp_tl { \__uvl_bare:e { \__uvl_match:n { 2 } } }
+  \__uvl_put:nn { name } \l__uvl_tmp_tl
+  \prop_gput:cee { g__uvl_model_ \l__uvl_name_tl _prop } { name/\l__uvl_tmp_tl } \l__uvl_id_tl
+  \__uvl_put:nn { parent } { \__uvl_get:en { \__uvl_up:e { \__uvl_up:n \l__uvl_id_tl } } { name } }
+  \__uvl_put:nn { type } { \__uvl_match:n { 1 } }
+  \__uvl_put:nn { cardinality } { \__uvl_match:n { 3 } }
+  \tl_map_inline:nn { . , : ! ( ) } { \tl_replace_all:Nnn \l__uvl_tmp_tl {##1} { - } }
+  \__uvl_put:nn { node } \l__uvl_tmp_tl
+  \tl_set:Ne \l__uvl_tmp_tl { \__uvl_match:n { 4 } }
+  \tl_if_empty:NF \l__uvl_tmp_tl {
+    \regex_extract_all:NVN \c__uvl_list_regex \l__uvl_tmp_tl \l__uvl_out_seq
+    \seq_map_function:NN \l__uvl_out_seq \__uvl_attribute:n
+  }
+}
+\cs_generate_variant:Nn \__uvl_up:n { e }
+\cs_new_protected:Npn \__uvl_attribute:n #1 {
+  \regex_extract_once:NnNT \c__uvl_attribute_regex {#1} \l__uvl_match_seq {
+    \tl_set:Ne \l__uvl_tmp_tl { \__uvl_bare:e { \__uvl_match:n { 1 } } }
+    \str_if_eq:VnTF \l__uvl_tmp_tl { abstract }
+      { \str_if_eq:enF { \__uvl_match:n { 2 } } { false } { \__uvl_put:nn { abstract } { true } } } {
+      \__uvl_put:nn { = \l__uvl_tmp_tl } { \__uvl_match:n { 2 } }
+      \__uvl_put:nn { attributes } { \__uvl_get:Vn \l__uvl_id_tl { attributes } { { \l__uvl_tmp_tl } { \__uvl_match:n { 2 } } } }
+    }
+  }
+}
+
+% Partial configurations: a decision about a feature decides others in the tree, two different ones are a conflict
+\cs_new_protected:Npn \__uvl_decide:nn #1#2 { % id, selected or deselected
+  \tl_set:Ne \l__uvl_tmp_tl { \__uvl_state:n {#1} }
+  \__uvl_if_in:VnF \l__uvl_tmp_tl { #2 , conflict } {
+    \prop_put:Nne \l__uvl_state_prop {#1} { \tl_if_empty:NTF \l__uvl_tmp_tl {#2} { conflict } }
+    \bool_if:NT \l__uvl_propagate_bool { \exp_args:Nne \__uvl_propagate:nnn {#1} { \__uvl_up:n {#1} } {#2} }
+  }
+}
+\cs_new_protected:Npn \__uvl_propagate:nnn #1#2#3 { % id, its group, decision
+  \bool_lazy_or:nnT { \str_if_eq_p:nn {#3} { selected } } { \str_if_eq_p:ee { \__uvl_kind:n {#2} } { mandatory } }
+    { \clist_map_inline:en { \__uvl_up:n {#2} } { \__uvl_decide:nn {##1} {#3} } }
+  \str_if_eq:eeT { #3 ~ \__uvl_kind:n {#2} } { selected~alternative } { \__uvl_decide_kids:nnn {#2} {#1} { deselected } }
+  \clist_map_inline:en { \__uvl_kids:n {#1} } {
+    \bool_lazy_or:nnT { \str_if_eq_p:nn {#3} { deselected } } { \str_if_eq_p:ee { \__uvl_kind:n {##1} } { mandatory } }
+      { \__uvl_decide_kids:nnn {##1} { } {#3} }
+  }
+}
+\cs_new_protected:Npn \__uvl_decide_kids:nnn #1#2#3 % group, all but this feature, decision
+  { \clist_map_inline:en { \__uvl_kids:n {#1} } { \str_if_eq:nnF {#2} {##1} { \__uvl_decide:nn {##1} {#3} } } }
+\cs_new_protected:Npn \__uvl_configure:n #1 { % a query to select, or !query to deselect
+  \str_if_eq:eeTF { \str_head:n {#1} } { ! }
+    { \__uvl_each_known:en { \str_tail:n {#1} } { \__uvl_decide:nn {##1} { deselected } } }
+    { \__uvl_each_known:nn {#1} { \__uvl_decide:nn {##1} { selected } } }
+}
+
+% Typesetting hooks, all of them may be redefined
+\cs_new_protected:Npn \uvltext #1 { % verbatim text from the model
+  \group_begin:
+  \tl_set_rescan:Nne \l__uvl_text_tl
+    { \ExplSyntaxOff \tl_map_function:nN { \\ \{ \} \$ \& \# \^ \_ \% \~ \" } \char_set_catcode_other:N } {#1}
+  \tl_replace_all:NVn \l__uvl_text_tl \c_underscore_str { \textunderscore }
+  \l__uvl_text_tl
+  \group_end:
+}
 \NewDocumentCommand \uvltype { m } { {\scriptsize\itshape #1\ } }
 \NewDocumentCommand \uvlattribute { m m } { {\scriptsize \uvltext{#1}\tl_if_empty:nF{#2}{~=~\uvltext{#2}}} }
 \NewDocumentCommand \uvlhidden { m } { {\scriptsize\ (+#1)} }
 \NewDocumentCommand \uvlref { m } { \mbox{\l__uvl_font_tl\uvltext{#1}} }
-\NewDocumentCommand \uvlnode { m m m m m } % name, type, cardinality, attribute rows, hidden features
-  {
-    \begin{tabular}{@{}c@{}}
-      \tl_if_empty:nF {#2} { \uvltype{#2} } \uvltext{#1}
-      \tl_if_empty:nF {#3} { {\scriptsize\ \uvltext{#3}} } \tl_if_empty:nF {#5} { \uvlhidden{#5} } #4
-    \end{tabular}
-  }
+\NewDocumentCommand \uvlnode { m m m m m } { % name, type, cardinality, attribute rows, hidden features
+  \begin{tabular}{@{}c@{}}
+  \tl_if_empty:nF {#2} { \uvltype{#2} } \uvltext{#1}
+  \tl_if_empty:nF {#3} { {\scriptsize\ \uvltext{#3}} } \tl_if_empty:nF {#5} { \uvlhidden{#5} } #4
+  \end{tabular}
+}
 
 % Tree: translate the model to the bracket notation of forest
-\cs_new:Npn \__uvl_count:n #1 { \clist_map_function:eN { \__uvl_get:nn {#1} { kids } } \__uvl_count_aux:n }
-\cs_new:Npn \__uvl_count_aux:n #1 { \__uvl_if_empty:nnF {#1} { name } { + 1 } \__uvl_count:n {#1} }
-\prg_new_protected_conditional:Npnn \__uvl_if_kept:n #1 { TF , T , F }
-  {
-    \bool_lazy_or:nnTF { \clist_if_empty_p:N \l__uvl_only_clist } { \__uvl_if_in_p:nV {#1} \l__uvl_keep_clist }
-      { \__uvl_if_in:eVTF { \__uvl_get:nn {#1} { name } } \l__uvl_hide_clist \prg_return_false: \prg_return_true: }
-      \prg_return_false:
-  }
-\cs_new_protected:Npn \__uvl_keep:n #1 % a node and all its ancestors
-  { \tl_if_empty:nF {#1} { \clist_put_right:Nn \l__uvl_keep_clist {#1} \exp_args:Ne \__uvl_keep:n { \__uvl_get:nn {#1} { parent } } } }
 \cs_new_protected:Npn \__uvl_out:n #1 { \tl_gput_right:Ne \g__uvl_tree_tl {#1} }
 \cs_new_protected:Npn \__uvl_use:n #1 { \__uvl_if_in:nVF {#1} \g__uvl_used_clist { \clist_gput_right:Nn \g__uvl_used_clist {#1} } }
-\cs_generate_variant:Nn \__uvl_use:n { V }
-% animation: features, edges and groups carry the step they appear in
-\cs_new_protected:Npn \__uvl_next_step:n #1 % animations that start a new step here
-  {
-    \__uvl_if_in:VnT \l__uvl_animate_tl {#1}
-      { \int_gincr:N \g__uvl_steps_int \int_set_eq:NN \l__uvl_step_int \g__uvl_steps_int }
-  }
-\cs_new:Npn \__uvl_step: { \str_if_eq:VnF \l__uvl_animate_tl { none } { , uvl~step = \int_use:N \l__uvl_step_int } }
-\cs_new_protected:Npn \__uvl_step:n #1 % hide what comes later: than `step`, or than the slide in beamer
-  {
-    \int_compare:nNnTF \l__uvl_shown_step_int < 0
-      {
-        \cs_if_exist:NT \alt
-          { \use:e { \exp_not:N \alt < \int_eval:n { #1 + \l__uvl_first_step_int - 1 } - > } { } { \pgfkeysalso { /tikz/uvl~hidden } } }
-      }
-      { \int_compare:nNnT {#1} > \l__uvl_shown_step_int { \pgfkeysalso { /tikz/uvl~hidden } } }
-  }
-\NewExpandableDocumentCommand \uvlsteps { } { \int_use:N \g__uvl_steps_int }
-\cs_new_protected:Npn \__uvl_feature:nn #1#2 % id, depth
-  {
-    \group_begin:
-      \int_case:nn {#2}
-        { { 0 } { \__uvl_next_step:n { level , group , branch , feature } } { 1 } { \__uvl_next_step:n { branch , feature } } }
-      \int_compare:nNnT {#2} > 1 { \__uvl_next_step:n { feature } }
-      \prop_gput:NnV \g__uvl_steps_prop {#1} \l__uvl_step_int
-      \tl_set:Ne \l__uvl_tmp_tl { \__uvl_get:nn {#1} { name } }
-      \clist_gput_right:Nn \g__uvl_shown_clist {#1}
-      \bool_set:Nn \l_tmpa_bool
-        {
-          ! \tl_if_empty_p:e { \__uvl_get:nn {#1} { kids } } &&
-          ( \int_compare_p:n { #2 >= \l__uvl_depth_int } || \__uvl_if_in_p:VV \l__uvl_tmp_tl \l__uvl_collapse_clist )
-        }
-      \__uvl_if_empty:nnF {#1} { abstract } { \__uvl_use:n { abstract } }
-      \__uvl_out:n
-        {
-          [ { \exp_not:N \uvlnode { \l__uvl_tmp_tl } { \bool_if:NT \l__uvl_types_bool { \__uvl_get:nn {#1} { type } } }
-              { \bool_if:NT \l__uvl_cards_bool { \__uvl_get:nn {#1} { card } } } { \tl_map_function:eN { \__uvl_get:nn {#1} { attributes } } \__uvl_row:n }
-              { \bool_if:NT \l_tmpa_bool { \int_eval:n { 0 \__uvl_count:n {#1} } } } } ,
-          name = { \__uvl_get:nn {#1} { node } } , uvl~feature ,
-          \__uvl_if_empty:nnTF {#1} { abstract } { uvl~concrete } { uvl~abstract }
-          \int_compare:nNnT {#2} = 0 { , uvl~root } \bool_if:NT \l_tmpa_bool { , uvl~collapsed }
-          \prop_item:NV \l__uvl_mark_prop \l__uvl_tmp_tl \__uvl_step:
-          \int_compare:nNnT {#2} > 0 { , edge = { uvl~edge \__uvl_edge: \__uvl_step: } }
-          \str_if_eq:VnT \l__uvl_last_tl {#1} { \__uvl_arc: } % drawn with the last feature, so that it appears with it
-        }
-      \bool_if:NF \l_tmpa_bool
-        { \clist_map_inline:en { \__uvl_get:nn {#1} { kids } } { \__uvl_group:ne {##1} { \int_eval:n { #2 + 1 } } } }
-      \__uvl_out:n { ] }
-    \group_end:
-  }
-\cs_generate_variant:Nn \__uvl_feature:nn { V }
+\cs_generate_variant:Nn \__uvl_use:n { V , e }
+\cs_new:Npn \__uvl_below:n #1 { \clist_map_function:eN { \__uvl_kids:n {#1} } \__uvl_below_aux:n } % number of features
+\cs_new:Npn \__uvl_below_aux:n #1 { \tl_if_empty:eF { \__uvl_get:nn {#1} { name } } { + 1 } \__uvl_below:n {#1} }
+\cs_new:Npn \__uvl_state:n #1 { \prop_item:Nn \l__uvl_state_prop {#1} }
+\cs_new:Npn \__uvl_faded:n #1 { \str_if_eq:eeT { \__uvl_state:n {#1} } { deselected } { , uvl/deselected~edge } }
+\cs_generate_variant:Nn \__uvl_faded:n { e }
+\cs_new:Npn \__uvl_edge: { uvl/edge \__uvl_if_in:VnT \l__uvl_kind_tl { mandatory , optional } { , uvl/\l__uvl_kind_tl } }
+\cs_new:Npn \__uvl_marks:nnn #1#2#3 { \__uvl_if:VnnT \l__uvl_name_tl {#1} {#2} { \exp_not:n {#3} } }
 \cs_new:Npn \__uvl_row:n #1 { \__uvl_row:nn #1 }
-\cs_new:Npn \__uvl_row:nn #1#2
-  {
-    \bool_lazy_or:nnT { \__uvl_if_in_p:nV {#1} \l__uvl_attributes_clist } { \__uvl_if_in_p:nV { all } \l__uvl_attributes_clist }
-      { \exp_not:N \\ \exp_not:N \uvlattribute {#1} {#2} }
+\cs_new:Npn \__uvl_row:nn #1#2 {
+  \bool_lazy_or:nnT { \__uvl_if_in_p:nV {#1} \l__uvl_attributes_clist } { \__uvl_if_in_p:nV { all } \l__uvl_attributes_clist }
+    { \exp_not:N \\ \exp_not:N \uvlattribute {#1} {#2} }
+}
+\cs_new_protected:Npn \__uvl_keep:n #1 % a node and all its ancestors
+  { \tl_if_empty:nF {#1} { \clist_put_right:Nn \l__uvl_keep_clist {#1} \exp_args:Ne \__uvl_keep:n { \__uvl_up:n {#1} } } }
+\prg_new_protected_conditional:Npnn \__uvl_if_kept:n #1 { TF } {
+  \bool_lazy_and:nnTF { \clist_if_empty_p:N \l__uvl_only_clist || \__uvl_if_in_p:nV {#1} \l__uvl_keep_clist }
+    { ! \__uvl_if_p:VnV \l__uvl_name_tl {#1} \l__uvl_hide_clist } \prg_return_true: \prg_return_false:
+}
+\cs_new_protected:Npn \__uvl_feature:nn #1#2 { % id, depth
+  \group_begin:
+  \prop_gput:Nnn \g__uvl_shown_prop {#1} { }
+  \bool_set:Nn \l_tmpa_bool { % collapsed
+    ! \tl_if_empty_p:e { \__uvl_kids:n {#1} } &&
+    ( \int_compare_p:n { #2 >= \l__uvl_depth_int } || \__uvl_if_p:VnV \l__uvl_name_tl {#1} \l__uvl_collapse_clist )
   }
-\cs_new_protected:Npn \__uvl_group:nn #1#2 % id, depth
-  {
-    \group_begin:
-      \seq_clear:N \l__uvl_seq  \bool_set_false:N \l__uvl_omitted_bool
-      \clist_map_inline:en { \__uvl_get:nn {#1} { kids } }
-        { \__uvl_if_kept:nTF {##1} { \seq_put_right:Nn \l__uvl_seq {##1} } { \bool_set_true:N \l__uvl_omitted_bool } }
-      \tl_if_empty:NT \l__uvl_dots_tl { \bool_set_false:N \l__uvl_omitted_bool }
-      \tl_set:Ne \l__uvl_kind_tl { \__uvl_get:nn {#1} { kind } }
-      \tl_clear:N \l__uvl_text_tl
-      \str_case:VnF \l__uvl_kind_tl
-        { { [1..*] } { \tl_set:Nn \l__uvl_kind_tl { or } } { [1..1] } { \tl_set:Nn \l__uvl_kind_tl { alternative } }
-          { [1] } { \tl_set:Nn \l__uvl_kind_tl { alternative } } }
-        {
-          \__uvl_if_in:VnF \l__uvl_kind_tl { mandatory , optional , or , alternative }
-            { \tl_set_eq:NN \l__uvl_text_tl \l__uvl_kind_tl \tl_set:Nn \l__uvl_kind_tl { cardinality } }
-        }
-      % a group with a single feature is the same as a mandatory one
-      \bool_lazy_and:nnT { \int_compare_p:n { \clist_count:e { \__uvl_get:nn {#1} { kids } } = 1 } }
-        { \__uvl_if_in_p:Vn \l__uvl_kind_tl { or , alternative } } { \tl_set:Nn \l__uvl_kind_tl { mandatory } }
-      \__uvl_use:V \l__uvl_kind_tl
-      \__uvl_next_step:n { group }
-      \str_if_eq:VnT \l__uvl_animate_tl { level }
-        { \int_set:Nn \l__uvl_step_int { #2 + 1 } \int_gset:Nn \g__uvl_steps_int { \int_max:nn \g__uvl_steps_int \l__uvl_step_int } }
-      \tl_clear:N \l__uvl_arc_tl
-      \bool_set_false:N \l_tmpa_bool
-      \__uvl_if_in:VnF \l__uvl_kind_tl { mandatory , optional }
-        {
-          \str_if_eq:VnTF \l__uvl_groups_tl { node }
-            {
-              \bool_set_true:N \l_tmpa_bool
-              \__uvl_out:n { [ { \tl_if_empty:NTF \l__uvl_text_tl
-                { \exp_not:v { l__uvl_label_ \l__uvl_kind_tl _tl } } { \exp_not:N \uvltext { \l__uvl_text_tl } } } ,
-                uvl~group \__uvl_step: , edge = { uvl~edge \__uvl_step: } }
-            }
-            {
-              \bool_if:NF \l__uvl_cards_bool { \tl_clear:N \l__uvl_text_tl }
-              \tl_set:Ne \l__uvl_arc_tl
-                { % half circles only work for the only group of a feature
-                  , uvl~ \bool_lazy_and:nnTF { \str_if_eq_p:Vn \l__uvl_groups_tl { half~circle } }
-                      { \int_compare_p:n { \clist_count:e { \__uvl_get:en { \__uvl_get:nn {#1} { parent } } { kids } } = 1 } }
-                      { half~circle } { arc }
-                  = { \seq_if_empty:NTF \l__uvl_seq { uvl-omitted-#1 } { \__uvl_get:en { \seq_item:Nn \l__uvl_seq { 1 } } { node } } }
-                    { \l__uvl_kind_tl } { \tl_if_empty:NF \l__uvl_text_tl { \exp_not:N \uvltext { \l__uvl_text_tl } } }
-                }
-            }
-        }
-      \tl_set:Ne \l__uvl_last_tl { \bool_if:NF \l__uvl_omitted_bool { \seq_item:Nn \l__uvl_seq { -1 } } }
-      \seq_map_inline:Nn \l__uvl_seq
-        { \__uvl_feature:nn {##1} {#2} }
-      \bool_if:NT \l__uvl_omitted_bool
-        {
-          \__uvl_out:n { [ { \exp_not:V \l__uvl_dots_tl } , uvl~omitted , name = uvl-omitted-#1 \__uvl_step: ,
-            edge = { uvl~edge \__uvl_edge: \__uvl_step: } \__uvl_arc: ] }
-        }
-      \bool_if:NT \l_tmpa_bool { \__uvl_out:n { ] } }
-    \group_end:
+  \__uvl_if:VnnT \l__uvl_name_tl {#1} { abstract } { \__uvl_use:n { abstract } }
+  \__uvl_use:e { \__uvl_state:n {#1} }
+  \__uvl_out:n {
+    [ { \exp_not:N \uvlnode { \__uvl_get:nn {#1} { name } } { \bool_if:NT \l__uvl_types_bool { \__uvl_get:nn {#1} { type } } }
+        { \bool_if:NT \l__uvl_cards_bool { \__uvl_get:nn {#1} { cardinality } } }
+        { \tl_map_function:eN { \__uvl_get:nn {#1} { attributes } } \__uvl_row:n }
+        { \bool_if:NT \l_tmpa_bool { \int_eval:n { 0 \__uvl_below:n {#1} } } } } ,
+    name = { \__uvl_get:nn {#1} { node } } ,
+    node~options = {
+      uvl/feature , uvl/ \__uvl_if:VnnTF \l__uvl_name_tl {#1} { abstract } { abstract } { concrete } , uvl/level~#2/.try
+      \int_compare:nNnT {#2} = 0 { , uvl/root } \bool_if:NT \l_tmpa_bool { , uvl/collapsed }
+      \prop_if_in:NnT \l__uvl_state_prop {#1} { , uvl/\__uvl_state:n {#1} }
+    }
+    \int_compare:nNnT {#2} > 0 { , edge = { \__uvl_edge: \__uvl_faded:n {#1} } }
+    \str_if_eq:VnT \l__uvl_last_tl {#1} { \l__uvl_group_tl }
+    \prop_map_tokens:Nn \l__uvl_mark_prop { \__uvl_marks:nnn {#1} }
   }
-% the mark at the end of an edge, and the arc or half circle of the group
-\cs_new:Npn \__uvl_edge: { \__uvl_if_in:VnT \l__uvl_kind_tl { mandatory , optional } { , uvl~\l__uvl_kind_tl } }
-\cs_new:Npn \__uvl_arc: { \tl_if_empty:NF \l__uvl_arc_tl { \exp_not:V \l__uvl_arc_tl { \__uvl_step: } } }
-\cs_generate_variant:Nn \__uvl_group:nn { ne }
+  \bool_if:NF \l_tmpa_bool
+    { \clist_map_inline:en { \__uvl_kids:n {#1} } { \exp_args:Nne \__uvl_group:nnn {##1} { \int_eval:n { #2 + 1 } } {#1} } }
+  \__uvl_out:n { ] }
+  \group_end:
+}
+\cs_generate_variant:Nn \__uvl_feature:nn { V }
+\cs_new_protected:Npn \__uvl_group:nnn #1#2#3 { % id, depth, parent
+  \group_begin:
+  \seq_clear:N \l__uvl_out_seq \bool_set_false:N \l_tmpa_bool % something is omitted
+  \clist_map_inline:en { \__uvl_kids:n {#1} }
+    { \__uvl_if_kept:nTF {##1} { \seq_put_right:Nn \l__uvl_out_seq {##1} } { \bool_set_true:N \l_tmpa_bool } }
+  \tl_if_empty:NT \l__uvl_dots_tl { \bool_set_false:N \l_tmpa_bool }
+  \tl_set:Ne \l__uvl_kind_tl { \__uvl_kind:n {#1} }
+  \tl_set:Ne \l__uvl_text_tl { \str_if_eq:VnT \l__uvl_kind_tl { cardinality } { \exp_not:N \uvltext { \__uvl_get:nn {#1} { kind } } } }
+  \__uvl_use:V \l__uvl_kind_tl
+  \bool_set:Nn \l_tmpb_bool % a group node
+    { \str_if_eq_p:Vn \l__uvl_groups_tl { node } && ! \__uvl_if_in_p:Vn \l__uvl_kind_tl { mandatory , optional } }
+  \bool_if:NT \l_tmpb_bool {
+    \tl_if_empty:NT \l__uvl_text_tl { \tl_set_eq:Nc \l__uvl_text_tl { l__uvl_label_ \l__uvl_kind_tl _tl } }
+    \__uvl_out:n { [ { \exp_not:V \l__uvl_text_tl } , node~options = uvl/group , edge = { uvl/edge \__uvl_faded:n {#3} } }
+  }
+  \tl_set:Ne \l__uvl_group_tl { % options of the last feature, which draw the arc
+    \bool_lazy_or:nnF \l_tmpb_bool { \__uvl_if_in_p:Vn \l__uvl_kind_tl { mandatory , optional } } {
+      , uvl/group = { \seq_if_empty:NTF \l__uvl_out_seq { uvl-omitted-#1 } { \__uvl_get:en { \seq_item:Nn \l__uvl_out_seq { 1 } } { node } } }
+        { \int_compare:nNnTF { \clist_count:e { \__uvl_kids:n {#3} } } = 1 { \l__uvl_groups_tl } { arc } } % half circles need a single group
+        { \l__uvl_kind_tl } { \bool_if:NT \l__uvl_cards_bool { \exp_not:V \l__uvl_text_tl } } { \__uvl_faded:n {#3} }
+    }
+  }
+  \tl_set:Ne \l__uvl_last_tl { \bool_if:NF \l_tmpa_bool { \seq_item:Nn \l__uvl_out_seq { -1 } } }
+  \seq_map_inline:Nn \l__uvl_out_seq { \__uvl_feature:nn {##1} {#2} }
+  \bool_if:NT \l_tmpa_bool {
+    \__uvl_out:n { [ { \exp_not:V \l__uvl_dots_tl } , node~options = uvl/omitted , name = uvl-omitted-#1 ,
+      edge = { \__uvl_edge: \__uvl_faded:n {#3} } \l__uvl_group_tl ] }
+  }
+  \bool_if:NT \l_tmpb_bool { \__uvl_out:n { ] } }
+  \group_end:
+}
 
 % Constraints
-\cs_new_protected:Npn \__uvl_resolve:n #1 % set the id for a (possibly attribute) reference: a.b.c, else a.b, else a
-  {
-    \tl_set:Ne \l__uvl_text_tl { \__uvl_unquote:n {#1} }
-    \tl_set:Ne \l__uvl_id_tl { \__uvl_get:ne { name } { \l__uvl_text_tl } }
-    \tl_if_empty:NT \l__uvl_id_tl
-      { \regex_replace_once:nnNT { \.[^.]*\Z } { } \l__uvl_text_tl { \exp_args:NV \__uvl_resolve:n \l__uvl_text_tl } }
-  }
-\cs_generate_variant:Nn \__uvl_resolve:n { e }
-\cs_new_protected:Npn \__uvl_constraint:n #1 % drop it if it is only about features that are not shown
-  {
-    \bool_set_true:N \l_tmpa_bool
+\cs_new_protected:Npn \__uvl_resolve:n #1 { % set the id for a (possibly attribute) reference: a.b.c, else a.b, else a
+  \tl_set:Ne \l__uvl_text_tl { \__uvl_bare:n {#1} }
+  \tl_set:Ne \l__uvl_id_tl { \__uvl_get:ne { name } { \l__uvl_text_tl } }
+  \tl_if_empty:NT \l__uvl_id_tl
+    { \regex_replace_once:nnNT { \.[^.]*\Z } { } \l__uvl_text_tl { \exp_args:NV \__uvl_resolve:n \l__uvl_text_tl } }
+}
+\cs_new_protected:Npn \__uvl_constraint:n #1 { % drop it if it is only about features that are not shown
+  \bool_set_true:N \l_tmpa_bool
+  \bool_if:NF \l__uvl_all_bool {
     \tl_set:Nn \l__uvl_tmp_tl {#1}
     \regex_replace_all:nnN { '[^']*' } { } \l__uvl_tmp_tl
     \regex_extract_all:NVN \c__uvl_ref_regex \l__uvl_tmp_tl \l__uvl_match_seq
-    \bool_if:NF \l__uvl_all_bool
-      {
-        \seq_map_inline:Nn \l__uvl_match_seq
-          {
-            \__uvl_resolve:n {##1}
-            \tl_if_empty:NF \l__uvl_id_tl
-              {
-                \__uvl_if_in:VVTF \l__uvl_id_tl \g__uvl_shown_clist
-                  { \bool_set_true:N \l_tmpa_bool \seq_map_break: } { \bool_set_false:N \l_tmpa_bool }
-              }
-          }
+    \seq_map_inline:Nn \l__uvl_match_seq {
+      \__uvl_resolve:n {##1}
+      \tl_if_empty:NF \l__uvl_id_tl {
+        \prop_if_in:NVTF \g__uvl_shown_prop \l__uvl_id_tl
+          { \bool_set_true:N \l_tmpa_bool \seq_map_break: } { \bool_set_false:N \l_tmpa_bool }
       }
-    \bool_if:NT \l_tmpa_bool
-      {
-        \tl_set:Nn \l__uvl_tmp_tl {#1}
-        \regex_replace_case_all:nN
-          {
-            { '[^']*' } { \c{uvlref}\cB\{\0\cE\} }
-            { (sum|avg|len|floor|ceil)\s*\( } { \c{mathrm}\cB\{\1\cE\}( }
-            { \ur{c__uvl_ref_regex} } { \c{__uvl_ref:n}\cB\{\0\cE\} }
-            { <=> } { \c{l__uvl_iff_tl} }  { => } { \c{l__uvl_implies_tl} }
-            { <= } { \c{leq} }  { >= } { \c{geq} }  { != } { \c{neq} }  { == } { = }  { \* } { \c{cdot} }  { \s } { }
-            { ! } { \c{l__uvl_not_tl} }  { & } { \c{l__uvl_and_tl} }  { \| } { \c{l__uvl_or_tl} }
-          } \l__uvl_tmp_tl
-        \seq_put_right:Ne \l__uvl_seq { $ \exp_not:V \l__uvl_tmp_tl $ }
-      }
+    }
   }
-\cs_new_protected:Npn \__uvl_ref:n #1 { \exp_args:Ne \uvlref { \__uvl_unquote:n {#1} } }
-\cs_new_protected:Npn \__uvl_arrow:n #1
-  {
-    \regex_extract_once:NnNT \c__uvl_arrow_regex {#1} \l__uvl_match_seq
-      {
-        \__uvl_resolve:e { \seq_item:Nn \l__uvl_match_seq { 2 } } \tl_set_eq:NN \l__uvl_last_tl \l__uvl_id_tl
-        \__uvl_resolve:e { \seq_item:Nn \l__uvl_match_seq { 4 } }
-        \bool_lazy_and:nnT { \__uvl_if_in_p:VV \l__uvl_last_tl \g__uvl_shown_clist } { \__uvl_if_in_p:VV \l__uvl_id_tl \g__uvl_shown_clist }
-          {
-            \tl_set:Ne \l__uvl_kind_tl { \tl_if_empty:eTF { \seq_item:Nn \l__uvl_match_seq { 3 } } { requires } { excludes } }
-            \__uvl_use:V \l__uvl_kind_tl
-            \int_set:Nn \l__uvl_step_int
-              { \int_max:nn { \prop_item:NV \g__uvl_steps_prop \l__uvl_last_tl } { \prop_item:NV \g__uvl_steps_prop \l__uvl_id_tl } }
-            \__uvl_out:n { \exp_not:N \draw [ uvl~\l__uvl_kind_tl \__uvl_step: ]
-              ( \__uvl_get:Vn \l__uvl_last_tl { node } ) to ( \__uvl_get:Vn \l__uvl_id_tl { node } ) ; }
-          }
-      }
+  \bool_if:NT \l_tmpa_bool {
+    \tl_set:Nn \l__uvl_tmp_tl {#1}
+    \regex_replace_case_all:nN {
+        { '[^']*' } { \c{uvlref}\cB\{\0\cE\} }
+        { (sum|avg|len|floor|ceil)\s*\( } { \c{mathrm}\cB\{\1\cE\}( }
+        { \ur{c__uvl_ref_regex} } { \c{__uvl_ref:n}\cB\{\0\cE\} }
+        { <=> } { \c{l__uvl_op_iff_tl} }  { => } { \c{l__uvl_op_implies_tl} }
+        { <= } { \c{leq} }  { >= } { \c{geq} }  { != } { \c{neq} }  { == } { = }  { \* } { \c{cdot} }  { \s } { }
+        { ! } { \c{l__uvl_op_not_tl} }  { & } { \c{l__uvl_op_and_tl} }  { \| } { \c{l__uvl_op_or_tl} }
+    } \l__uvl_tmp_tl
+    \seq_put_right:Ne \l__uvl_out_seq { $ \exp_not:V \l__uvl_tmp_tl $ }
   }
+}
+\cs_new_protected:Npn \__uvl_ref:n #1 { \exp_args:Ne \uvlref { \__uvl_bare:n {#1} } }
 
 % Output: one command \__uvl_show_<part>: per entry of `show`
-\cs_new_protected:Npn \__uvl_build:
-  {
-    \tl_gclear:N \g__uvl_tree_tl \clist_gclear:N \g__uvl_shown_clist \clist_gclear:N \g__uvl_used_clist
-    \int_gzero:N \g__uvl_steps_int \prop_gclear:N \g__uvl_steps_prop
-    \clist_map_inline:Nn \l__uvl_only_clist { \exp_args:Ne \__uvl_keep:n { \__uvl_find:n {##1} } }
-    \tl_set:Ne \l__uvl_id_tl { \str_if_empty:NTF \l__uvl_root_str { 1 } { \exp_args:NV \__uvl_find:n \l__uvl_root_str } }
-    \tl_if_empty:NF \l__uvl_id_tl { \tl_clear:N \l__uvl_last_tl \__uvl_feature:Vn \l__uvl_id_tl { 0 } }
-    \bool_if:NT \l__uvl_arrows_bool { \seq_map_function:cN { g__uvl_constraints_ \l__uvl_name_tl _seq } \__uvl_arrow:n }
+\cs_new_protected:Npn \__uvl_build: {
+  \tl_gclear:N \g__uvl_tree_tl \clist_gclear:N \g__uvl_used_clist \prop_gclear:N \g__uvl_shown_prop
+  \clist_map_function:NN \l__uvl_configuration_clist \__uvl_configure:n
+  \clist_map_inline:Nn \l__uvl_only_clist { \__uvl_each_known:nn {##1} { \__uvl_keep:n {####1} } }
+  \tl_set:Ne \l__uvl_id_tl { \str_if_empty:NTF \l__uvl_root_str { 1 } { \__uvl_get:ne { name } { \l__uvl_root_str } } }
+  \tl_if_empty:NTF \l__uvl_id_tl { \msg_error:nnVV { uvl2tex } { feature } \l__uvl_root_str \l__uvl_name_tl }
+    { \__uvl_feature:Vn \l__uvl_id_tl { 0 } }
+}
+\cs_new_protected:Npn \__uvl_show: {
+  \prop_if_exist:cTF { g__uvl_model_ \l__uvl_name_tl _prop } {
+    \__uvl_build:
+    \tl_clear:N \l__uvl_last_tl
+    \clist_map_inline:Nn \l__uvl_show_clist
+      { \cs_if_exist_use:cF { __uvl_show_##1: } { \msg_error:nnn { uvl2tex } { option } { show=##1 } } }
   }
-\cs_new:Npn \__uvl_find:n #1
-  {
-    \__uvl_get:nn { name } {#1}
-    \__uvl_if_empty:nnT { name } {#1} { \msg_expandable_error:nnff { uvl2tex } { feature } {#1} { \l__uvl_name_tl } }
+    { \msg_error:nnV { uvl2tex } { model } \l__uvl_name_tl }
+}
+\cs_new_protected:Npn \__uvl_separate: { \l__uvl_last_tl \tl_set_eq:NN \l__uvl_last_tl \l__uvl_separator_tl }
+\cs_new_protected:Npn \__uvl_part:n #1 { % shrink to max width
+  \hbox_set:Nn \l__uvl_box {#1}
+  \__uvl_separate: \noindent
+  \dim_compare:nNnTF { \box_wd:N \l__uvl_box } > { \l__uvl_width_tl }
+    { \resizebox { \l__uvl_width_tl } { ! } { \box_use:N \l__uvl_box } } { \box_use:N \l__uvl_box }
+}
+\cs_new_protected:Npn \__uvl_show_tree: {
+  \__uvl_part:n
+    { \use:e { \exp_not:N \Forest { uvl/\l__uvl_layout_tl \exp_not:V \l__uvl_forest_tl \exp_not:V \g__uvl_tree_tl \exp_not:V \l__uvl_tikz_tl } } }
+}
+\cs_new_protected:Npn \__uvl_show_constraints: {
+  \seq_clear:N \l__uvl_out_seq
+  \seq_map_function:cN { g__uvl_constraints_ \l__uvl_name_tl _seq } \__uvl_constraint:n
+  \seq_if_empty:NF \l__uvl_out_seq {
+    \__uvl_part:n {
+      \l__uvl_font_tl \use:e { \exp_not:n { \begin{tabular} } { @{} \exp_not:V \l__uvl_column_tl @{} } }
+      \seq_use:Nn \l__uvl_out_seq { \\ }
+      \end{tabular}
+    }
   }
-\cs_new_protected:Npn \__uvl_show:
-  {
-    \prop_if_exist:cTF { g__uvl_model_ \l__uvl_name_tl _prop }
-      {
-        \__uvl_build:
-        \tl_clear:N \l__uvl_last_tl
-        \clist_map_inline:Nn \l__uvl_show_clist
-          { \cs_if_exist_use:cF { __uvl_show_##1: } { \msg_error:nnn { uvl2tex } { option } { show=##1 } } }
-      }
-      { \msg_error:nnV { uvl2tex } { model } \l__uvl_name_tl }
+}
+\cs_new_protected:Npn \__uvl_show_legend: { % break a wide legend instead of shrinking it
+  \hbox_set:Nn \l__uvl_box {
+    \clist_map_inline:nn
+      { abstract , mandatory , optional , or , alternative , cardinality , selected , deselected , conflict }
+      { \__uvl_if_in:nVT {##1} \g__uvl_used_clist { \mbox { \__uvl_legend:n {##1} } \hspace { \l__uvl_legend_sep_tl } } }
+    \unskip
   }
-\cs_new_protected:Npn \__uvl_part:n #1 % separate from the previous part, shrink to max width
-  {
-    \hbox_set:Nn \l__uvl_part_box {#1}
-    \l__uvl_last_tl \tl_set_eq:NN \l__uvl_last_tl \l__uvl_separator_tl
-    \mode_leave_vertical:
-    \dim_compare:nNnTF { \box_wd:N \l__uvl_part_box } > { \l__uvl_width_tl }
-      { \resizebox { \l__uvl_width_tl } { ! } { \box_use:N \l__uvl_part_box } } { \box_use:N \l__uvl_part_box }
+  \dim_compare:nNnTF { \box_wd:N \l__uvl_box } > { \l__uvl_width_tl }
+    { \__uvl_part:n { \parbox { \l__uvl_width_tl } { \raggedright \hbox_unpack:N \l__uvl_box } } } { \__uvl_part:n { \box_use:N \l__uvl_box } }
+}
+\cs_new_protected:Npn \__uvl_legend:n #1 { % every entry is drawn like the tree
+  \__uvl_if_in:nnTF {#1} { abstract , selected , deselected , conflict }
+    { \__uvl_legend_node:nn { feature , uvl/#1 } { l__uvl_legend~text_#1_tl } } {
+    \__uvl_if_in:nnTF {#1} { mandatory , optional }
+      { \__uvl_center:n { \tikz \draw [ uvl/edge , uvl/#1 ] (0,0) to ( 2 * \l__uvl_legend_size_tl , 0 ) ; } }
+      { \str_if_eq:VnTF \l__uvl_groups_tl { node } { \__uvl_legend_node:nn { group } { l__uvl_label_#1_tl } } { \__uvl_legend_group:n {#1} } }
+    \ { \l__uvl_legend_font_tl \use:c { l__uvl_legend~text_#1_tl } }
   }
-\cs_new_protected:Npn \__uvl_show_tree:
-  {
-    \__uvl_part:n
-      { \use:e { \exp_not:N \Forest { \l__uvl_layout_tl \exp_not:V \l__uvl_forest_tl \exp_not:V \g__uvl_tree_tl \exp_not:V \l__uvl_tikz_tl } } }
-  }
-\cs_new_protected:Npn \__uvl_show_constraints:
-  {
-    \seq_clear:N \l__uvl_seq
-    \seq_map_function:cN { g__uvl_constraints_ \l__uvl_name_tl _seq } \__uvl_constraint:n
-    \seq_if_empty:NF \l__uvl_seq
-      { \__uvl_part:n { \l__uvl_font_tl \use:e { \exp_not:n { \begin{tabular} } { @{} \exp_not:V \l__uvl_column_tl @{} } }
-          \seq_use:Nn \l__uvl_seq { \\ } \end{tabular} } }
-  }
-\cs_new_protected:Npn \__uvl_show_legend: % break a wide legend instead of shrinking it
-  {
-    \hbox_set:Nn \l__uvl_box { \clist_map_function:NN \g__uvl_used_clist \__uvl_legend:n \unskip }
-    \dim_compare:nNnTF { \box_wd:N \l__uvl_box } > { \l__uvl_width_tl }
-      { \__uvl_part:n { \parbox { \l__uvl_width_tl } { \raggedright \clist_map_function:NN \g__uvl_used_clist \__uvl_legend:n } } }
-      { \__uvl_part:n { \box_use:N \l__uvl_box } }
-  }
-\cs_new_protected:Npn \__uvl_legend:n #1 % every entry looks like in the tree
-  {
-    \mbox
-      {
-        \str_case:nnF {#1}
-          {
-            { mandatory } { \__uvl_legend_line:n } { optional } { \__uvl_legend_line:n }
-            { requires } { \__uvl_legend_line:n } { excludes } { \__uvl_legend_line:n }
-            { abstract } { \tikz [ baseline = (a.base) ] \node (a) [ uvl~feature , uvl~abstract ] { \use:c { l__uvl_legend_#1_tl } } ; \use_none:n }
-          }
-          { \str_if_eq:VnTF \l__uvl_groups_tl { node } { \__uvl_legend_node:n } { \__uvl_legend_arc:n } }
-        {#1}
-        \str_if_eq:nnF {#1} { abstract } { ~ {\scriptsize \use:c { l__uvl_legend_#1_tl } } }
-      }
-    \quad
-  }
-\cs_new_protected:Npn \__uvl_legend_line:n #1
-  { \tikz [ baseline = -.6ex ] \draw [ uvl~edge , uvl~#1 , bend~left = 0 ] (0,0) to (1.6em,0) ; }
-\cs_new_protected:Npn \__uvl_legend_node:n #1
-  { \tikz [ baseline = (a.base) ] \node (a) [ uvl~group ] { \str_if_eq:nnTF {#1} { cardinality } { [$n$..$m$] } { \use:c { l__uvl_label_#1_tl } } } ; }
-\cs_new_protected:Npn \__uvl_legend_arc:n #1
-  {
-    \tikz [ baseline = -2.2ex ]
-      {
-        \foreach \x in { -1 , 0 , 1 } { \draw [ uvl~edge ] (0,0) -- (\x em,-1.5em) ; }
-        \begin { scope }
-          \str_if_eq:VnTF \l__uvl_groups_tl { arc }
-            { \clip (-1em,-1.5em) -- (0,0) -- (1em,-1.5em) -- cycle ; \path [ uvl~arc , uvl~#1 ] (0,0) circle ; }
-            { \clip (-1em,-1.5em) rectangle (1em,0) ; \path [ uvl~half~circle , uvl~#1 ] (0,0) circle ; \draw [ uvl~edge ] (-1em,0) -- (1em,0) ; }
-        \end { scope }
-        \str_if_eq:nnT {#1} { cardinality } { \bool_if:NT \l__uvl_cards_bool { \node [ uvl~label , anchor = north ] at (0,-1.15em) { [$n$..$m$] } ; } }
-      }
-  }
+}
+\cs_new_protected:Npn \__uvl_center:n #1 { $ \vcenter { \hbox {#1} } $ }
+\cs_new_protected:Npn \__uvl_legend_node:nn #1#2 { \tikz [ baseline = (a.base) ] \node (a) [ uvl/#1 ] { \use:c {#2} } ; }
+\cs_new_protected:Npn \__uvl_legend_group:n #1 {
+  \tl_clear:N \l__uvl_text_tl
+  \bool_lazy_and:nnT \l__uvl_cards_bool { \str_if_eq_p:nn {#1} { cardinality } } { \tl_set_eq:NN \l__uvl_text_tl \l__uvl_label_cardinality_tl }
+  \__uvl_center:n { \use:e { \exp_not:N \Forest {
+        uvl/tree , for~tree = { coordinate , l = 0pt , l~sep = 2 * \l__uvl_legend_size_tl , s~sep = \l__uvl_legend_size_tl , edge = uvl/edge }
+        [ [ , name = uvl-legend ] [ ] [ , uvl/group = { uvl-legend } { \l__uvl_groups_tl } {#1} { \exp_not:V \l__uvl_text_tl } { } ] ]
+      } } }
+}
 % the source, highlighted by xlistings with the language of xlistings-uvl.cfg
 \hook_gput_code:nnn { begindocument/before } { uvl2tex } { \cs_if_exist:NT \LoadLanguages { \LoadLanguages { uvl } } }
-\cs_new_protected:Npn \__uvl_show_source:
-  {
-    \cs_if_exist:NTF \LoadLanguages
-      {
-        \iow_open:Nn \g__uvl_iow { \c_sys_jobname_str . uvl.tmp }
-        \seq_map_inline:cn { g__uvl_source_ \l__uvl_name_tl _seq }
-          { \tl_set:Nn \l__uvl_tmp_tl {##1} \regex_replace_all:nnN { \t } { \ \ \ \  } \l__uvl_tmp_tl \iow_now:NV \g__uvl_iow \l__uvl_tmp_tl }
-        \iow_close:N \g__uvl_iow
-        \l__uvl_last_tl \tl_set_eq:NN \l__uvl_last_tl \l__uvl_separator_tl
-        \use:e { \exp_not:N \lstinputlisting [ style = \pgfkeysvalueof { /xlst@lst@family/plain/listing~style } , language = lUvl , \exp_not:V \l__uvl_listing_tl ] { \c_sys_jobname_str . uvl.tmp } }
-      }
-      { \msg_error:nn { uvl2tex } { xlistings } }
+\cs_new_protected:Npn \__uvl_show_source: {
+  \cs_if_exist:NTF \LoadLanguages {
+    \iow_open:Nn \g__uvl_iow { \c_sys_jobname_str . uvl.tmp }
+    \seq_map_inline:cn { g__uvl_source_ \l__uvl_name_tl _seq } { \iow_now:Nn \g__uvl_iow {##1} }
+    \iow_close:N \g__uvl_iow
+    \__uvl_separate:
+    \use:e { \exp_not:N \lstinputlisting [ style = \pgfkeysvalueof { /xlst@lst@family/plain/listing~style } , language = lUvl ,
+      \exp_not:V \l__uvl_listing_tl ] { \c_sys_jobname_str . uvl.tmp } }
   }
+    { \msg_error:nn { uvl2tex } { xlistings } }
+}
 
 % User commands
 \NewDocumentCommand \uvlload { m m } { \group_begin: \tl_set:Nn \l__uvl_name_tl {#1} \__uvl_read:nn {#2} { } \group_end: }
 \NewDocumentCommand \uvlshow { O{} m } { \group_begin: \uvlset { name = {#2} , #1 } \__uvl_show: \group_end: }
 \NewDocumentCommand \uvlinput { O{} m } { \group_begin: \uvlset {#1} \__uvl_read:nn {#2} { \__uvl_show: } \group_end: }
-\NewExpandableDocumentCommand \uvlcount { m m } % model, features or constraints
-  {
-    \str_if_eq:nnTF {#2} { constraints }
-      { \seq_count:c { g__uvl_constraints_#1_seq } } { \prop_item:cn { g__uvl_model_#1_prop } { count/#2 } }
-  }
 \makeatletter
-\NewDocumentEnvironment { uvl } { !O{} }
-  {
-    \uvlset {#1}
-    \seq_gclear:N \g__uvl_lines_seq
-    \group_begin: % the verbatim setup must not reach the diagram
-    \cs_set_protected:Npn \verbatim@processline { \__uvl_add_line:o { \the \verbatim@line } }
-    \cs_set_eq:NN \do \char_set_catcode_other:N \dospecials
-    \char_set_catcode_other:n { 9 } \char_set_catcode_active:n { 13 }
-    \verbatim@start
-  }
+\NewDocumentEnvironment { uvl } { !O{} } {
+  \uvlset {#1}
+  \seq_gclear:N \g__uvl_lines_seq
+  \group_begin: % the verbatim setup must not reach the diagram
+  \cs_set_protected:Npn \verbatim@processline { \__uvl_add_line:o { \the \verbatim@line } }
+  \cs_set_eq:NN \do \char_set_catcode_other:N \dospecials
+  \char_set_catcode_other:N \^^I \char_set_catcode_active:N \^^M
+  \verbatim@start
+}
   { \group_end: \__uvl_parse: \__uvl_show: }
 \makeatother

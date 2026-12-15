@@ -1,0 +1,22 @@
+\input{regression-test}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{uvl2tex}
+\input{uvl-test}
+\begin{document}
+\START
+\uvlload{s}{sandwich.uvl}
+\newcommand\Count[1]{\typeout{#1: \uvlcount{s}{#1}}}
+\TEST{count}{\Count{features}\Count{abstract}\Count{concrete}\Count{leaf}\Count{String}\Count{mandatory}\Count{optional}%
+  \Count{alternative}\Count{cardinality}\Count{Size}\Count{constraints}\Count{nope}}
+\TEST{combine}{\Count{leaf+alternative}\Count{!leaf}\Count{abstract,optional}\Count{leaf+!alternative+!mandatory}\Count{parent=Extra Sauce}\Count{Weight=2}\Count{Bread}}
+\newcommand\Get[2]{\typeout{#1.#2: [\uvlget{s}{#1}{#2}]}}
+\TEST{get}{\Get{Mayo}{parent}\Get{Mayo}{type}\Get{Mayo}{cardinality}\Get{Z}{Weight}\Get{Sandwich}{parent}\Get{Nope}{type}}
+\TEST{foreach}{\uvlforeach{s}{alternative}{\typeout{#1}}}
+\Tree[configuration={Ketchup_1,!Cheese}]{s}
+\Tree[configuration={Ketchup_1,Mustard,!Extra Sauce}]{s}
+\Tree[configuration={Ketchup_1,!Bread},propagate=false]{s}
+\Tree[note={{Bread}{below:text}},marker={{X,Y}{1}}]{s}
+\TEST{spacing}{\setbox0\hbox{\uvlshow[show=tree,level sep=5mm,sibling sep=5mm]{s}}\setbox2\hbox{\uvlshow[show=tree,level sep=9mm,sibling sep=1mm]{s}}%
+  \ifdim\wd0>\wd2 \typeout{wider}\fi\ifdim\ht0<\ht2 \typeout{lower}\fi}
+\end{document}

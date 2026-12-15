@@ -1,0 +1,104 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: count
+============================================================
+features: 11
+abstract: 1
+concrete: 10
+leaf: 9
+String: 1
+mandatory: 2
+optional: 2
+alternative: 3
+cardinality: 3
+Size: 1
+constraints: 5
+nope: 0
+============================================================
+============================================================
+TEST 2: combine
+============================================================
+leaf+alternative: 3
+!leaf: 2
+abstract,optional: 3
+leaf+!alternative+!mandatory: 4
+parent=Extra Sauce: 6
+Weight=2: 1
+Bread: 1
+============================================================
+============================================================
+TEST 3: get
+============================================================
+Mayo.parent: [Extra Sauce]
+Mayo.type: [String]
+Mayo.cardinality: [[1..3]]
+Z.Weight: [2]
+Sandwich.parent: []
+Nope.type: []
+============================================================
+============================================================
+TEST 4: foreach
+============================================================
+Ketchup_1
+Mustard
+Mayo
+============================================================
+============================================================
+TEST 5: configuration={Ketchup_1,!Cheese}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root,uvl/selected}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/selected},edge={uvl/edge,uvl/mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/deselected},edge={uvl/edge,uvl/optional,uvl/deselected edge}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/selected},edge={uvl/edge,uvl/optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/selected},edge={uvl/edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/deselected},edge={uvl/edge,uvl/deselected edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/deselected},edge={uvl/edge,uvl/deselected edge},uvl/group={Ketchup_1}{arc}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={X}{arc}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/selected},edge={uvl/edge,uvl/mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {selected}
+>  {mandatory}
+>  {optional}
+>  {deselected}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 6: configuration={Ketchup_1,Mustard,!Extra Sauce}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root,uvl/selected}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/selected},edge={uvl/edge,uvl/mandatory}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/conflict},edge={uvl/edge,uvl/optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/conflict},edge={uvl/edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/conflict},edge={uvl/edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/deselected},edge={uvl/edge,uvl/deselected edge},uvl/group={Ketchup_1}{arc}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/deselected},edge={uvl/edge,uvl/deselected edge}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/deselected},edge={uvl/edge,uvl/deselected edge}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/deselected},edge={uvl/edge,uvl/deselected edge},uvl/group={X}{arc}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/selected},edge={uvl/edge,uvl/mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {selected}
+>  {mandatory}
+>  {optional}
+>  {conflict}
+>  {alternative}
+>  {deselected}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 7: configuration={Ketchup_1,!Bread},propagate=false
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/deselected},edge={uvl/edge,uvl/mandatory,uvl/deselected edge}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/selected},edge={uvl/edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={Ketchup_1}{arc}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={X}{arc}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {deselected}
+>  {optional}
+>  {alternative}
+>  {selected}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 8: note={{Bread}{below:text}},marker={{X,Y}{1}}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory},label position=right,label={[uvl/note]below:text}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/optional}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/optional}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={Ketchup_1}{arc}{alternative}{}{}][{\uvlnode {X}{}{}{}{}},name={X},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},node options+={,append after command={node[uvl/marker]{1}}}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},node options+={,append after command={node[uvl/marker]{1}}}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={X}{arc}{cardinality}{\uvltext {[1..2]}}{}]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+============================================================
+TEST 9: spacing
+============================================================
+wider
+lower
+============================================================
+(query.aux)

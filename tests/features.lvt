@@ -6,11 +6,6 @@
 \begin{document}
 \START
 \uvlload{s}{sandwich.uvl}
-\newcommand\Steps[1]{\Tree[#1]{s}\typeout{\uvlsteps\space steps}}
-\Steps{animate=level}
-\Steps{animate=group}
-\Steps{animate=branch}
-\Steps{animate=feature,arrows}
 \Tree[groups=half circle,root=Cheese]{s}
 \setbox0\vbox{\begin{uvl}[name=groups]
 features

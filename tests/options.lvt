@@ -14,9 +14,9 @@
 \Tree[only={Mustard,Cheese}]{s}
 \Tree[layout=folder]{s}
 \Tree[layout=right,groups=node,label/alternative=xor]{s}
-\Tree[arrows]{s}
+\Tree[hide={Cheese,parent=Extra Sauce+!Mustard},mark={{abstract}{fill=red}}]{s}
 \Tree[highlight={Bread,X},mark={X}{fill=red}]{s}
-\uvlnewstyle{mine}{root=Cheese,style/feature={draw=red}}
+\uvlnewstyle{mine}{root=Cheese,style={feature={draw=red},level 1={fill=gray}}}
 \Tree[mine]{s}
 \Constraints[root=Cheese]{s}
 \Constraints[root=Cheese,all constraints]{s}

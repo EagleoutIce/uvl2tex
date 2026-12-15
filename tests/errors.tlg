@@ -34,12 +34,6 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 ============================================================
 Package uvl2tex Warning: Cannot parse `12B' (ignored).
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <9> on input line ....
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line ....
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line ....
 ============================================================
 TEST 4: show
 ============================================================
@@ -54,13 +48,12 @@ If that doesn't work, type X <return> to quit.
 ============================================================
 TEST 5: feature
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package uvl2tex Error: Unknown feature `Nope' in model `u...
+! Package uvl2tex Error: No feature `Nope' in model `uvl'.
+Type <return> to continue.
+ ...                                              
 l. ......uvlshow[root=Nope,show=constraints]{uvl}}}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 ============================================================
 (errors.aux)

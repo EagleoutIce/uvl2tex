@@ -1,77 +1,17 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: animate=level
+TEST 1: groups=half circle,root=Cheese
 ============================================================
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line ....
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <9> on input line ....
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line ....
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line ....
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
-> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root,uvl step=1[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,uvl step=2,edge={uvl edge,uvl mandatory,uvl step=2}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,uvl step=2,edge={uvl edge,uvl optional,uvl step=2}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,uvl step=2,edge={uvl edge,uvl optional,uvl step=2}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl step=3}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl step=3}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl step=3},uvl arc={Ketchup_1}{alternative}{}{,uvl step=3}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl step=3}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl step=3}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl step=3},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{,uvl step=3}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,uvl step=2,edge={uvl edge,uvl mandatory,uvl step=2}]].
-The comma list \g__uvl_used_clist contains the items (without outer braces):
->  {abstract}
->  {mandatory}
->  {optional}
->  {alternative}
->  {cardinality}.
-============================================================
-3 steps
-============================================================
-TEST 2: animate=group
-============================================================
-> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root,uvl step=1[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,uvl step=2,edge={uvl edge,uvl mandatory,uvl step=2}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl optional,uvl step=3}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl optional,uvl step=3}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4},uvl arc={Ketchup_1}{alternative}{}{,uvl step=4}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,uvl step=5,edge={uvl edge,uvl step=5}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,uvl step=5,edge={uvl edge,uvl step=5}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,uvl step=5,edge={uvl edge,uvl step=5},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{,uvl step=5}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,uvl step=6,edge={uvl edge,uvl mandatory,uvl step=6}]].
-The comma list \g__uvl_used_clist contains the items (without outer braces):
->  {abstract}
->  {mandatory}
->  {optional}
->  {alternative}
->  {cardinality}.
-============================================================
-6 steps
-============================================================
-TEST 3: animate=branch
-============================================================
-> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root,uvl step=1[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,uvl step=2,edge={uvl edge,uvl mandatory,uvl step=2}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl optional,uvl step=3}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl optional,uvl step=4}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4},uvl arc={Ketchup_1}{alternative}{}{,uvl step=4}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl step=4},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{,uvl step=4}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,uvl step=5,edge={uvl edge,uvl mandatory,uvl step=5}]].
-The comma list \g__uvl_used_clist contains the items (without outer braces):
->  {abstract}
->  {mandatory}
->  {optional}
->  {alternative}
->  {cardinality}.
-============================================================
-5 steps
-============================================================
-TEST 4: animate=feature,arrows
-============================================================
-> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},uvl feature,uvl abstract,uvl root,uvl step=1[{\uvlnode {Bread}{}{}{}{}},name={Bread},uvl feature,uvl concrete,uvl step=2,edge={uvl edge,uvl mandatory,uvl step=2}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,uvl step=3,edge={uvl edge,uvl optional,uvl step=3}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},uvl feature,uvl concrete,uvl step=4,edge={uvl edge,uvl optional,uvl step=4}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},uvl feature,uvl concrete,uvl step=5,edge={uvl edge,uvl step=5}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},uvl feature,uvl concrete,uvl step=6,edge={uvl edge,uvl step=6}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},uvl feature,uvl concrete,uvl step=7,edge={uvl edge,uvl step=7},uvl arc={Ketchup_1}{alternative}{}{,uvl step=7}][{\uvlnode {X}{}{}{}{}},name={X},uvl feature,uvl concrete,uvl step=8,edge={uvl edge,uvl step=8}][{\uvlnode {Y}{}{}{}{}},name={Y},uvl feature,uvl concrete,uvl step=9,edge={uvl edge,uvl step=9}][{\uvlnode {Z}{}{}{}{}},name={Z},uvl feature,uvl concrete,uvl step=10,edge={uvl edge,uvl step=10},uvl arc={X}{cardinality}{\uvltext {[1..2]}}{,uvl step=10}]][{\uvlnode {Single}{}{}{}{}},name={Single},uvl feature,uvl concrete,uvl step=11,edge={uvl edge,uvl mandatory,uvl step=11}]]\draw [uvl requires,uvl step=5](Ketchup_1)to(Cheese);\draw [uvl excludes,uvl step=6](Mustard)to(Bread);.
-The comma list \g__uvl_used_clist contains the items (without outer braces):
->  {abstract}
->  {mandatory}
->  {optional}
->  {alternative}
->  {cardinality}
->  {requires}
->  {excludes}.
-============================================================
-11 steps
-============================================================
-TEST 5: groups=half circle,root=Cheese
-============================================================
-> \g__uvl_tree_tl=[{\uvlnode {Cheese}{}{}{}{}},name={Cheese},uvl feature,uvl concrete,uvl root].
+> \g__uvl_tree_tl=[{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 0/.try,uvl/root}].
 The comma list \g__uvl_used_clist is empty
 > .
 ============================================================
 ============================================================
-TEST 6: groups=half circle
+TEST 2: groups=half circle
 ============================================================
-> \g__uvl_tree_tl=[{\uvlnode {A}{}{}{}{}},name={A},uvl feature,uvl concrete,uvl root[{\uvlnode {B}{}{}{}{}},name={B},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}[{\uvlnode {C}{}{}{}{}},name={C},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {D}{}{}{}{}},name={D},uvl feature,uvl concrete,edge={uvl edge},uvl half circle={C}{or}{}{}]][{\uvlnode {E}{}{}{}{}},name={E},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}[{\uvlnode {F}{}{}{}{}},name={F},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {G}{}{}{}{}},name={G},uvl feature,uvl concrete,edge={uvl edge},uvl half circle={F}{alternative}{}{}]][{\uvlnode {H}{}{}{}{}},name={H},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}[{\uvlnode {I}{}{}{}{}},name={I},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {J}{}{}{}{}},name={J},uvl feature,uvl concrete,edge={uvl edge},uvl half circle={I}{cardinality}{\uvltext {[0..2]}}{}]]].
+> \g__uvl_tree_tl=[{\uvlnode {A}{}{}{}{}},name={A},node options={uvl/feature,uvl/concrete,uvl/level 0/.try,uvl/root}[{\uvlnode {B}{}{}{}{}},name={B},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {C}{}{}{}{}},name={C},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {D}{}{}{}{}},name={D},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={C}{half circle}{or}{}{}]][{\uvlnode {E}{}{}{}{}},name={E},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {F}{}{}{}{}},name={F},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {G}{}{}{}{}},name={G},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={F}{half circle}{alternative}{}{}]][{\uvlnode {H}{}{}{}{}},name={H},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {I}{}{}{}{}},name={I},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {J}{}{}{}{}},name={J},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={I}{half circle}{cardinality}{\uvltext {[0..2]}}{}]]].
 The comma list \g__uvl_used_clist contains the items (without outer braces):
 >  {mandatory}
 >  {or}
@@ -79,9 +19,9 @@ The comma list \g__uvl_used_clist contains the items (without outer braces):
 >  {cardinality}.
 ============================================================
 ============================================================
-TEST 7: groups=half circle,cardinalities=false
+TEST 3: groups=half circle,cardinalities=false
 ============================================================
-> \g__uvl_tree_tl=[{\uvlnode {A}{}{}{}{}},name={A},uvl feature,uvl concrete,uvl root[{\uvlnode {B}{}{}{}{}},name={B},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}[{\uvlnode {C}{}{}{}{}},name={C},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {D}{}{}{}{}},name={D},uvl feature,uvl concrete,edge={uvl edge},uvl half circle={C}{or}{}{}]][{\uvlnode {E}{}{}{}{}},name={E},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}[{\uvlnode {F}{}{}{}{}},name={F},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {G}{}{}{}{}},name={G},uvl feature,uvl concrete,edge={uvl edge},uvl half circle={F}{alternative}{}{}]][{\uvlnode {H}{}{}{}{}},name={H},uvl feature,uvl concrete,edge={uvl edge,uvl mandatory}[{\uvlnode {I}{}{}{}{}},name={I},uvl feature,uvl concrete,edge={uvl edge}][{\uvlnode {J}{}{}{}{}},name={J},uvl feature,uvl concrete,edge={uvl edge},uvl half circle={I}{cardinality}{}{}]]].
+> \g__uvl_tree_tl=[{\uvlnode {A}{}{}{}{}},name={A},node options={uvl/feature,uvl/concrete,uvl/level 0/.try,uvl/root}[{\uvlnode {B}{}{}{}{}},name={B},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {C}{}{}{}{}},name={C},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {D}{}{}{}{}},name={D},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={C}{half circle}{or}{}{}]][{\uvlnode {E}{}{}{}{}},name={E},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {F}{}{}{}{}},name={F},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {G}{}{}{}{}},name={G},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={F}{half circle}{alternative}{}{}]][{\uvlnode {H}{}{}{}{}},name={H},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {I}{}{}{}{}},name={I},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {J}{}{}{}{}},name={J},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={I}{half circle}{cardinality}{}{}]]].
 The comma list \g__uvl_used_clist contains the items (without outer braces):
 >  {mandatory}
 >  {or}
@@ -89,7 +29,7 @@ The comma list \g__uvl_used_clist contains the items (without outer braces):
 >  {cardinality}.
 ============================================================
 ============================================================
-TEST 8: parts
+TEST 4: parts
 ============================================================
 The comma list \l__uvl_show_clist contains the items (without outer braces):
 >  {tree}.
@@ -98,12 +38,13 @@ The comma list \l__uvl_show_clist contains the items (without outer braces):
 >  {legend}.
 ============================================================
 ============================================================
-TEST 9: source
+TEST 5: source
 ============================================================
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line ....
 \g__uvl_iow=\write...
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line ....
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line ....
-)
 ============================================================
 (features.aux)
