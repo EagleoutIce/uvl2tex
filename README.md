@@ -4,6 +4,11 @@
 
 A package to draw feature diagrams from models in the [Universal Variability Language](https://github.com/Universal-Variability-Language) (UVL). See the [documentation](https://raw.githubusercontent.com/EagleoutIce/uvl2tex/gh-pages/uvl2tex-doc.pdf) for all options, queries and animations.
 
+![The feature diagram of the code below](https://raw.githubusercontent.com/EagleoutIce/uvl2tex/gh-pages/example.png)
+
+<details>
+<summary><code>\begin{uvl}[legend, configuration={Ketchup, !Salad}]</code></summary>
+
 ```latex
 \usepackage{uvl2tex}
 ...
@@ -28,7 +33,7 @@ constraints
 \end{uvl}
 ```
 
-![The feature diagram of the code above](https://raw.githubusercontent.com/EagleoutIce/uvl2tex/gh-pages/example.png)
+</details>
 
 To read a model from a file and show it several times, use `\uvlload{sandwich}{sandwich.uvl}` and `\uvlshow[root=Sauce]{sandwich}`.
 

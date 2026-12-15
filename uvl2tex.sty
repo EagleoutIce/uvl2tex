@@ -21,23 +21,24 @@
 \useforestlibrary{edges}
 \usetikzlibrary{arrows.meta,calc}
 
-% Everything that is drawn has a TikZ style `uvl/<name>`, most are shades of the color `uvl`
+% Everything that is drawn has a TikZ style `uvl/<name>`, most are shades of the color `uvl`, edges and arcs are `uvl line`
 \definecolor{uvl}{HTML}{1E7A5A}
+\colorlet{uvl line}{uvl!50!black}
 \pgfqkeys{/tikz/uvl}{
   feature/.style={draw=uvl!70!black, rounded corners=1pt, inner sep=3pt, font=\small\sffamily},
   root/.style={}, concrete/.style={fill=uvl!12}, abstract/.style={fill=white, font=\small\sffamily\itshape},
   collapsed/.style={densely dashed}, omitted/.style={font=\small, inner sep=2pt},
   highlight/.style={draw=orange!90!black, thick, fill=orange!20},
   selected/.style={draw=uvl!70!black, thick, fill=uvl!40},
-  deselected/.style={draw=black!40, text=black!40, fill=none}, deselected edge/.style={opacity=.3},
+  deselected/.style={draw=black!40, text=black!40, fill=none}, deselected edge/.style={/utils/exec=\colorlet{uvl line}{black!25}, draw=uvl line, text=black!40},
   conflict/.style={draw=red!70!black, thick, fill=red!20},
   note/.style={font=\scriptsize, text=black!60, inner sep=2pt},
   marker/.style={at={(\tikzlastnode.north east)}, font=\tiny\bfseries, text=white, fill=uvl, circle, inner sep=1.5pt},
-  edge/.style={draw=uvl!50!black},
+  edge/.style={draw=uvl line},
   mandatory/.style={-{Circle[length=4pt]}}, optional/.style={-{Circle[open, fill=white, length=4pt]}},
   group/.style={font=\scriptsize\itshape, inner sep=2pt},
-  arc/.style={radius=8pt, draw=uvl!50!black}, half circle/.style={radius=5pt, draw=uvl!50!black, fill=white},
-  or/.style={fill=uvl!50!black}, alternative/.style={}, cardinality/.style={},
+  arc/.style={radius=8pt, draw=uvl line}, half circle/.style={radius=5pt, draw=uvl line, fill=white},
+  or/.style={fill=uvl line}, alternative/.style={}, cardinality/.style={},
   label/.style={pos=.75, font=\scriptsize, inner sep=.5pt, fill=white},
   hidden/.style={opacity=0, text opacity=0}, step/.code={\UseName{__uvl_step:n}{#1}}, % animations
   % where arcs and half circles are visible, seen from the parent in the direction of the tree
@@ -45,7 +46,7 @@
   half circle clip/.style={insert path={(0,-1) rectangle (1,1)}}}
 \pgfqkeys{/forest/uvl}{
   tree/.style={for tree={grow=south, anchor=parent, parent anchor=children, child anchor=parent, l sep=18pt, s sep=6pt}},
-  right/.style={for tree={grow'=east, anchor=parent, parent anchor=children, child anchor=parent, l sep=24pt, s sep=4pt}},
+  right/.style={for tree={grow'=east, anchor=parent, parent anchor=children, child anchor=parent, l sep=32pt, s sep=4pt}, /tikz/uvl/label/.append style={pos=.55}},
   folder/.style={for tree={grow'=0, folder, fit=band, l sep=14pt, s sep=3pt}},
   % set for the last feature of a group: #1 its first feature, #2 arc or half circle, #3 kind, #4 label, #5 options
   group/.style n args={5}{tikz+={
@@ -116,10 +117,12 @@
   constraint~column .tl_set:N = \l__uvl_column_tl ,  constraint~column .initial:n = l ,
   constraint~font .tl_set:N = \l__uvl_font_tl ,      constraint~font .initial:n = \small\sffamily ,
   legend~sep   .tl_set:N   = \l__uvl_legend_sep_tl , legend~sep   .initial:n = 1em ,
-  legend~size  .tl_set:N   = \l__uvl_legend_size_tl , legend~size .initial:n = 1em ,
+  legend~size  .tl_set:N   = \l__uvl_legend_size_tl , legend~size .initial:n = .7em ,
   legend~font  .tl_set:N   = \l__uvl_legend_font_tl , legend~font .initial:n = \scriptsize ,
   listing      .tl_set:N   = \l__uvl_listing_tl ,
-  color        .code:n     = \colorlet { uvl } {#1} ,
+  alt          .tl_set:N   = \l__uvl_alt_tl ,
+  alt          .initial:n  = Feature~diagram~\l__uvl_name_tl \c_space_tl with~\prop_count:N \g__uvl_shown_prop \c_space_tl features ,
+  color        .code:n     = \colorlet { uvl } {#1} \colorlet { uvl~line } { uvl!50!black } ,
   forest       .code:n     = \tl_put_right:Nn \l__uvl_forest_tl { , #1 } ,
   tikz         .code:n     = \tl_put_right:Nn \l__uvl_tikz_tl {#1} ,
   mark         .code:n     = \__uvl_options:nn #1 ,
@@ -555,21 +558,27 @@
     { \msg_error:nnV { uvl2tex } { model } \l__uvl_name_tl }
 }
 \cs_new_protected:Npn \__uvl_separate: { \l__uvl_last_tl \tl_set_eq:NN \l__uvl_last_tl \l__uvl_separator_tl }
-\cs_new_protected:Npn \__uvl_part:n #1 { % shrink to max width
-  \hbox_set:Nn \l__uvl_box {#1}
+\cs_new_protected:Npn \__uvl_part:nn #1#2 { % alternative text in tagged PDFs, content to shrink to max width
   \__uvl_separate: \noindent
+  \hbox_set:Nn \l__uvl_box { % TikZ and forest must not tag on their own
+    \tl_if_empty:nF {#1} { \tag_suspend:n { uvl2tex } \cs_set_eq:NN \tag_resume:n \use_none:n }
+    #2
+  }
+  \bool_lazy_and:nnT { ! \tl_if_empty_p:n {#1} } { \tag_if_active_p: }
+    { \tag_mc_end_push: \use:e { \tag_struct_begin:n { tag = Figure , alt = {#1} } } \tag_mc_begin:n { } }
   \dim_compare:nNnTF { \box_wd:N \l__uvl_box } > { \l__uvl_width_tl }
     { \resizebox { \l__uvl_width_tl } { ! } { \box_use:N \l__uvl_box } } { \box_use:N \l__uvl_box }
+  \bool_lazy_and:nnT { ! \tl_if_empty_p:n {#1} } { \tag_if_active_p: } { \tag_mc_end: \tag_struct_end: \tag_mc_begin_pop:n { } }
 }
 \cs_new_protected:Npn \__uvl_show_tree: {
-  \__uvl_part:n
+  \__uvl_part:nn { \l__uvl_alt_tl }
     { \use:e { \exp_not:N \Forest { uvl/\l__uvl_layout_tl \exp_not:V \l__uvl_forest_tl \exp_not:V \g__uvl_tree_tl \exp_not:V \l__uvl_tikz_tl } } }
 }
 \cs_new_protected:Npn \__uvl_show_constraints: {
   \seq_clear:N \l__uvl_out_seq
   \seq_map_function:cN { g__uvl_constraints_ \l__uvl_name_tl _seq } \__uvl_constraint:n
   \seq_if_empty:NF \l__uvl_out_seq {
-    \__uvl_part:n {
+    \__uvl_part:nn { } {
       \l__uvl_font_tl \use:e { \exp_not:n { \begin{tabular} } { @{} \exp_not:V \l__uvl_column_tl @{} } }
       \seq_use:Nn \l__uvl_out_seq { \\ }
       \end{tabular}
@@ -577,14 +586,16 @@
   }
 }
 \cs_new_protected:Npn \__uvl_show_legend: { % break a wide legend instead of shrinking it
-  \hbox_set:Nn \l__uvl_box {
-    \clist_map_inline:nn
-      { abstract , mandatory , optional , or , alternative , cardinality , selected , deselected , conflict }
-      { \__uvl_if_in:nVT {##1} \g__uvl_used_clist { \mbox { \__uvl_legend:n {##1} } \hspace { \l__uvl_legend_sep_tl } } }
-    \unskip
+  \__uvl_part:nn { Legend } {
+    \hbox_set:Nn \l__uvl_box {
+      \clist_map_inline:nn
+        { abstract , mandatory , optional , or , alternative , cardinality , selected , deselected , conflict }
+        { \__uvl_if_in:nVT {##1} \g__uvl_used_clist { \mbox { \__uvl_legend:n {##1} } \hspace { \l__uvl_legend_sep_tl } } }
+      \unskip
+    }
+    \dim_compare:nNnTF { \box_wd:N \l__uvl_box } > { \l__uvl_width_tl }
+      { \parbox { \l__uvl_width_tl } { \raggedright \hbox_unpack:N \l__uvl_box } } { \box_use:N \l__uvl_box }
   }
-  \dim_compare:nNnTF { \box_wd:N \l__uvl_box } > { \l__uvl_width_tl }
-    { \__uvl_part:n { \parbox { \l__uvl_width_tl } { \raggedright \hbox_unpack:N \l__uvl_box } } } { \__uvl_part:n { \box_use:N \l__uvl_box } }
 }
 \cs_new_protected:Npn \__uvl_legend:n #1 { % every entry is drawn like the tree
   \__uvl_if_in:nnTF {#1} { abstract , selected , deselected , conflict }
@@ -602,7 +613,7 @@
   \bool_lazy_and:nnT \l__uvl_cards_bool { \str_if_eq_p:nn {#1} { cardinality } } { \tl_set_eq:NN \l__uvl_text_tl \l__uvl_label_cardinality_tl }
   \__uvl_center:n { \use:e { \exp_not:N \Forest {
         uvl/tree , for~tree = { coordinate , l = 0pt , l~sep = 2 * \l__uvl_legend_size_tl , s~sep = \l__uvl_legend_size_tl , edge = uvl/edge }
-        [ [ , name = uvl-legend ] [ ] [ , uvl/group = { uvl-legend } { \l__uvl_groups_tl } {#1} { \exp_not:V \l__uvl_text_tl } { } ] ]
+        [ [ , name = uvl-legend ] [ ] [ , uvl/group = { uvl-legend } { \l__uvl_groups_tl } {#1} { \exp_not:V \l__uvl_text_tl } { uvl/label/.append~style = { pos = 1 } } ] ]
       } } }
 }
 % the source, highlighted by xlistings with the language of xlistings-uvl.cfg
