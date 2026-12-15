@@ -1,18 +1,36 @@
 # uvl2tex
 
-[![made-with-latex](https://img.shields.io/badge/Made%20with-LaTeX-1f425f.svg)](https://www.latex-project.org/) [![LPPL 1.3c](https://img.shields.io/badge/License-LPPL%201.3c-yellow.svg)](https://www.latex-project.org/lppl.txt) [![PR's Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](http://makeapullrequest.com)
+[![made-with-latex](https://img.shields.io/badge/Made%20with-LaTeX-1f425f.svg)](https://www.latex-project.org/) [![LPPL 1.3c](https://img.shields.io/badge/License-LPPL%201.3c-yellow.svg)](https://www.latex-project.org/lppl.txt) [![PR's Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](http://makeapullrequest.com) [![CI](https://github.com/EagleoutIce/uvl2tex/actions/workflows/ci.yaml/badge.svg)](https://github.com/EagleoutIce/uvl2tex/actions/workflows/ci.yaml)
 
-A package to draw feature diagrams from models in the [Universal Variability Language](https://github.com/Universal-Variability-Language) (UVL):
+A package to draw feature diagrams from models in the [Universal Variability Language](https://github.com/Universal-Variability-Language) (UVL). See the [documentation](https://raw.githubusercontent.com/EagleoutIce/uvl2tex/gh-pages/uvl2tex-doc.pdf) for all options, queries and animations.
 
 ```latex
 \usepackage{uvl2tex}
 ...
-\uvlload{sandwich}{sandwich.uvl}
-\uvlshow[legend]{sandwich}
-\uvlshow[root=Sauce, configuration={Ketchup}]{sandwich}
+\begin{uvl}[legend, configuration={Ketchup, !Salad}]
+features
+   Sandwich {abstract}
+      mandatory
+         Bread
+      optional
+         Cheese
+         Sauce {abstract}
+            alternative
+               Ketchup
+               Mustard
+         Salad
+            or
+               Tomato
+               Onion
+constraints
+   Ketchup => Cheese
+   Mustard => !Onion
+\end{uvl}
 ```
 
-You can also write the model directly into the `uvl` environment. `uvl2tex-doc.tex` is the manual.
+![The feature diagram of the code above](https://raw.githubusercontent.com/EagleoutIce/uvl2tex/gh-pages/example.png)
+
+To read a model from a file and show it several times, use `\uvlload{sandwich}{sandwich.uvl}` and `\uvlshow[root=Sauce]{sandwich}`.
 
 ## Building
 

@@ -1,0 +1,25 @@
+% the picture of the README
+\documentclass[border=6pt,varwidth=16cm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{uvl2tex}
+\begin{document}\centering
+\begin{uvl}[legend, configuration={Ketchup, !Salad}]
+features
+   Sandwich {abstract}
+      mandatory
+         Bread
+      optional
+         Cheese
+         Sauce {abstract}
+            alternative
+               Ketchup
+               Mustard
+         Salad
+            or
+               Tomato
+               Onion
+constraints
+   Ketchup => Cheese
+   Mustard => !Onion
+\end{uvl}
+\end{document}

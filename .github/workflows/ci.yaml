@@ -27,8 +27,30 @@ jobs:
         with:
           submodules: true
       - run: l3build doc
+      - run: pdflatex -interaction=nonstopmode -halt-on-error example.tex
+      - run: gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -r200 -o example.png example.pdf
       - uses: actions/upload-artifact@v7
         with:
           name: uvl2tex-doc
-          path: uvl2tex-doc.pdf
+          path: |
+            uvl2tex-doc.pdf
+            example.png
           if-no-files-found: error
+
+  publish: # the manual and the picture of the README
+    needs: [tests, docs]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: uvl2tex-doc
+      - run: |
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+          git add -f uvl2tex-doc.pdf example.png
+          git commit -m "Newly compiled data"
+          git push -f origin HEAD:gh-pages
