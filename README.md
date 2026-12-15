@@ -21,4 +21,4 @@ You can also write the model directly into the `uvl` environment. `uvl2tex-doc.t
 
 ## License
 
-*uvl2tex* is developed by *Florian Sihler* under the [LaTeX Project Public License 1.3c](LICENSE).
+*uvl2tex* is developed by *Florian Sihler* under the [LaTeX Project Public License 1.3c](LICENSE). The development of the documentation and the fine-tuning were assisted by Claude.
