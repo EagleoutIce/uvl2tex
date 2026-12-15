@@ -131,7 +131,7 @@
 \thispagestyle{empty}
 
 \noindent\T{uvl2tex} draws feature models written in the Universal Variability Language (UVL).
-It shows the feature tree, the constraints, a legend and the source, as a whole or in part.
+It shows the feature tree, the constraints, a legend and the source, as a whole, in part, or step by step.
 It builds on \pkg{forest} and works with every engine.
 \begin{model}
 \begin{uvl}[
@@ -317,15 +317,45 @@ Here only one of the two sauces is allowed, so each of them rules out the other:
 ]{sandwich}
 \end{example}
 
-In \pkg{beamer}, change the options from slide to slide. The layout stays the same as long as the same features are shown:
-\begin{code}
-\only<1>{\uvlshow{sandwich}}
-\only<2>{\uvlshow[configuration=Ketchup]{sandwich}}
-\only<3>{\uvlshow[configuration={Ketchup,Egg}]{sandwich}}
-\end{code}
+In \pkg{beamer}, options can also change from slide to slide, as in |\only<2>{\uvlshow[configuration=Egg]{sandwich}}|.
 
 For full control, redefine \api{uvlnode}\marg{name}\marg{type}\marg{cardinality}\marg{attribute rows}\marg{hidden features}, \api{uvltype}\marg{type}, \api{uvlattribute}\marg{key}\marg{value}, \api{uvlhidden}\marg{number} or \api{uvlref}\marg{name}, which typesets names in constraints.
 \api{uvltext}\marg{text} prints text from a model and takes care of special characters.
+
+\section{Animations}
+\begin{description}
+\item[\option{animate}{\val{level}, \val{group}, \val{branch} or \val{feature}}{none}] builds the tree up in steps, by level, by group, by child of the root, or by feature. The layout never moves.
+\item[\option{step}{\meta{number}}{}] shows the tree as it is in this step. This works in every class.
+\item[\option{first step}{\meta{number}}{1}] is the slide of the first step in \pkg{beamer}.
+\item[\api{uvlsteps}] expands to the number of steps of the last tree.
+\end{description}
+In \pkg{beamer}, every step is a slide, and nothing else is needed:
+\begin{code}
+\begin{frame}
+   \uvlshow[show=tree,animate=level]{sandwich}
+\end{frame}
+\end{code}
+In other documents, show the steps you need. Steps still to come have the style \val{hidden}, which may also fade them:
+\begin{example}
+\uvlset{
+   show=tree,
+   animate=level,
+   style={hidden={
+      opacity=.2,
+      text opacity=.2
+   }}
+}
+\uvlshow[step=1]{sandwich}
+
+\uvlshow[step=2]{sandwich}
+\end{example}
+The package \pkg{animate} plays the steps within a PDF, if the viewer supports it:
+\begin{code}
+\begin{animateinline}[controls]{1}
+   \multiframe{3}{i=1+1}{\uvlshow[show=tree,animate=level,step=\i]{sandwich}}
+\end{animateinline}
+\end{code}
+Your own \opt{tikz} code can take part with |uvl/step=|\meta{number}.
 
 \section{Styles}
 Everything that is drawn has a Ti\textit{k}Z style |uvl/|\meta{name}.
@@ -335,7 +365,7 @@ Everything that is drawn has a Ti\textit{k}Z style |uvl/|\meta{name}.
    Features have \val{feature}, then \val{root}, \val{abstract} or \val{concrete}, |level 0|, |level 1| and so on by depth, \val{collapsed}, and \val{selected}, \val{deselected} or \val{conflict}.
    Edges have \val{edge}, then \val{mandatory} or \val{optional}, and \val{deselected edge} if they lead to a deselected feature.
    Groups have \val{arc} or \val{half circle}, then \val{or}, \val{alternative} or \val{cardinality}.
-   The others are \val{group}, \val{label}, \val{note}, \val{marker}, \val{highlight} and \val{omitted}.
+   The others are \val{group}, \val{label}, \val{note}, \val{marker}, \val{highlight}, \val{omitted} and \val{hidden}.
 \item[\option{label}{\T{\{}\meta{name}\T{=}\meta{text}\T{,\,\ldots\}}}{}] sets the texts of group nodes.
 \item[\option{legend text}{\T{\{}\meta{name}\T{=}\meta{text}\T{,\,\ldots\}}}{}] sets the texts of the legend.
 \item[\option{op}{\T{\{}\meta{name}\T{=}\meta{math}\T{,\,\ldots\}}}{}] sets the symbols for |and|, |or|, |not|, |implies| and |iff| in constraints.

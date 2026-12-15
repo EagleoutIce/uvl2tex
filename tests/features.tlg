@@ -1,14 +1,62 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: groups=half circle,root=Cheese
+TEST 1: animate=level,note={{X}{n}},marker={{Bread}{1}}
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root,uvl/step=1}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=2},edge={uvl/edge,uvl/mandatory,uvl/step=2},node options+={,append after command={node[uvl/marker,uvl/step=2]{1}}}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=2},edge={uvl/edge,uvl/optional,uvl/step=2}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=2},edge={uvl/edge,uvl/optional,uvl/step=2}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=3},edge={uvl/edge,uvl/step=3}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=3},edge={uvl/edge,uvl/step=3}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=3},edge={uvl/edge,uvl/step=3},uvl/group={Ketchup_1}{arc}{alternative}{}{,uvl/step=3}][{\uvlnode {X}{}{}{}{}},name={X},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=3},edge={uvl/edge,uvl/step=3},label position=right,label={[uvl/note,uvl/step=3]n}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=3},edge={uvl/edge,uvl/step=3}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=3},edge={uvl/edge,uvl/step=3},uvl/group={X}{arc}{cardinality}{\uvltext {[1..2]}}{,uvl/step=3}]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=2},edge={uvl/edge,uvl/mandatory,uvl/step=2}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+3 steps
+============================================================
+TEST 2: animate=group,groups=node
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root,uvl/step=1}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=2},edge={uvl/edge,uvl/mandatory,uvl/step=2}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=3},edge={uvl/edge,uvl/optional,uvl/step=3}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=3},edge={uvl/edge,uvl/optional,uvl/step=3}[{alternative},node options={uvl/group,uvl/step=4},edge={uvl/edge,uvl/step=4}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4}]][{\uvltext {[1..2]}},node options={uvl/group,uvl/step=5},edge={uvl/edge,uvl/step=5}[{\uvlnode {X}{}{}{}{}},name={X},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=5},edge={uvl/edge,uvl/step=5}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=5},edge={uvl/edge,uvl/step=5}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=5},edge={uvl/edge,uvl/step=5}]]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=6},edge={uvl/edge,uvl/mandatory,uvl/step=6}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+6 steps
+============================================================
+TEST 3: animate=branch,hide=X
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root,uvl/step=1}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=2},edge={uvl/edge,uvl/mandatory,uvl/step=2}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=3},edge={uvl/edge,uvl/optional,uvl/step=3}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=4},edge={uvl/edge,uvl/optional,uvl/step=4}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4},uvl/group={Ketchup_1}{arc}{alternative}{}{,uvl/step=4}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=4},edge={uvl/edge,uvl/step=4}][{\ensuremath {\cdots }},node options={uvl/omitted,uvl/step=4},name=uvl-omitted-11,edge={uvl/edge,uvl/step=4},uvl/group={Y}{arc}{cardinality}{\uvltext {[1..2]}}{,uvl/step=4}]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=5},edge={uvl/edge,uvl/mandatory,uvl/step=5}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+5 steps
+============================================================
+TEST 4: animate=feature
+============================================================
+> \g__uvl_tree_tl=[{\uvlnode {Sandwich}{}{}{}{}},name={Sandwich},node options={uvl/feature,uvl/abstract,uvl/level 0/.try,uvl/root,uvl/step=1}[{\uvlnode {Bread}{}{}{}{}},name={Bread},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=2},edge={uvl/edge,uvl/mandatory,uvl/step=2}][{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=3},edge={uvl/edge,uvl/optional,uvl/step=3}][{\uvlnode {Extra Sauce}{}{}{}{}},name={Extra Sauce},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=4},edge={uvl/edge,uvl/optional,uvl/step=4}[{\uvlnode {Ketchup_1}{}{}{}{}},name={Ketchup_1},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=5},edge={uvl/edge,uvl/step=5}][{\uvlnode {Mustard}{}{}{}{}},name={Mustard},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=6},edge={uvl/edge,uvl/step=6}][{\uvlnode {Mayo}{String}{[1..3]}{}{}},name={Mayo},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=7},edge={uvl/edge,uvl/step=7},uvl/group={Ketchup_1}{arc}{alternative}{}{,uvl/step=7}][{\uvlnode {X}{}{}{}{}},name={X},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=8},edge={uvl/edge,uvl/step=8}][{\uvlnode {Y}{}{}{}{}},name={Y},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=9},edge={uvl/edge,uvl/step=9}][{\uvlnode {Z}{}{}{}{}},name={Z},node options={uvl/feature,uvl/concrete,uvl/level 2/.try,uvl/step=10},edge={uvl/edge,uvl/step=10},uvl/group={X}{arc}{cardinality}{\uvltext {[1..2]}}{,uvl/step=10}]][{\uvlnode {Single}{}{}{}{}},name={Single},node options={uvl/feature,uvl/concrete,uvl/level 1/.try,uvl/step=11},edge={uvl/edge,uvl/mandatory,uvl/step=11}]].
+The comma list \g__uvl_used_clist contains the items (without outer braces):
+>  {abstract}
+>  {mandatory}
+>  {optional}
+>  {alternative}
+>  {cardinality}.
+============================================================
+11 steps
+============================================================
+TEST 5: groups=half circle,root=Cheese
 ============================================================
 > \g__uvl_tree_tl=[{\uvlnode {Cheese}{}{}{}{}},name={Cheese},node options={uvl/feature,uvl/concrete,uvl/level 0/.try,uvl/root}].
 The comma list \g__uvl_used_clist is empty
 > .
 ============================================================
 ============================================================
-TEST 2: groups=half circle
+TEST 6: groups=half circle
 ============================================================
 > \g__uvl_tree_tl=[{\uvlnode {A}{}{}{}{}},name={A},node options={uvl/feature,uvl/concrete,uvl/level 0/.try,uvl/root}[{\uvlnode {B}{}{}{}{}},name={B},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {C}{}{}{}{}},name={C},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {D}{}{}{}{}},name={D},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={C}{half circle}{or}{}{}]][{\uvlnode {E}{}{}{}{}},name={E},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {F}{}{}{}{}},name={F},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {G}{}{}{}{}},name={G},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={F}{half circle}{alternative}{}{}]][{\uvlnode {H}{}{}{}{}},name={H},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {I}{}{}{}{}},name={I},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {J}{}{}{}{}},name={J},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={I}{half circle}{cardinality}{\uvltext {[0..2]}}{}]]].
 The comma list \g__uvl_used_clist contains the items (without outer braces):
@@ -18,7 +66,7 @@ The comma list \g__uvl_used_clist contains the items (without outer braces):
 >  {cardinality}.
 ============================================================
 ============================================================
-TEST 3: groups=half circle,cardinalities=false
+TEST 7: groups=half circle,cardinalities=false
 ============================================================
 > \g__uvl_tree_tl=[{\uvlnode {A}{}{}{}{}},name={A},node options={uvl/feature,uvl/concrete,uvl/level 0/.try,uvl/root}[{\uvlnode {B}{}{}{}{}},name={B},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {C}{}{}{}{}},name={C},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {D}{}{}{}{}},name={D},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={C}{half circle}{or}{}{}]][{\uvlnode {E}{}{}{}{}},name={E},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {F}{}{}{}{}},name={F},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {G}{}{}{}{}},name={G},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={F}{half circle}{alternative}{}{}]][{\uvlnode {H}{}{}{}{}},name={H},node options={uvl/feature,uvl/concrete,uvl/level 1/.try},edge={uvl/edge,uvl/mandatory}[{\uvlnode {I}{}{}{}{}},name={I},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge}][{\uvlnode {J}{}{}{}{}},name={J},node options={uvl/feature,uvl/concrete,uvl/level 2/.try},edge={uvl/edge},uvl/group={I}{half circle}{cardinality}{}{}]]].
 The comma list \g__uvl_used_clist contains the items (without outer braces):
@@ -28,7 +76,7 @@ The comma list \g__uvl_used_clist contains the items (without outer braces):
 >  {cardinality}.
 ============================================================
 ============================================================
-TEST 4: parts
+TEST 8: parts
 ============================================================
 The comma list \l__uvl_show_clist contains the items (without outer braces):
 >  {tree}.
@@ -37,7 +85,7 @@ The comma list \l__uvl_show_clist contains the items (without outer braces):
 >  {legend}.
 ============================================================
 ============================================================
-TEST 5: source
+TEST 9: source
 ============================================================
 \g__uvl_iow=\write...
 (features.uvl.tmp)

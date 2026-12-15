@@ -39,6 +39,7 @@
   arc/.style={radius=8pt, draw=uvl!50!black}, half circle/.style={radius=5pt, draw=uvl!50!black, fill=white},
   or/.style={fill=uvl!50!black}, alternative/.style={}, cardinality/.style={},
   label/.style={pos=.75, font=\scriptsize, inner sep=.5pt, fill=white},
+  hidden/.style={opacity=0, text opacity=0}, step/.code={\UseName{__uvl_step:n}{#1}}, % animations
   % where arcs and half circles are visible, seen from the parent in the direction of the tree
   arc clip/.style={insert path={(0,0) -- (#1.child anchor) -- (.child anchor) -- cycle}},
   half circle clip/.style={insert path={(0,-1) rectangle (1,1)}}}
@@ -63,6 +64,8 @@
 \prop_new:N  \l__uvl_state_prop
 \prop_new_linked:N \g__uvl_shown_prop
 \int_new:N   \l__uvl_id_int
+\int_new:N   \l__uvl_step_int
+\int_new:N   \g__uvl_steps_int
 \int_const:Nn \c__uvl_tab_int { 8 } % width of a tab in UVL
 \box_new:N   \l__uvl_box
 \ior_new:N   \g__uvl_ior
@@ -97,6 +100,10 @@
   all~constraints .bool_set:N = \l__uvl_all_bool ,
   attributes   .default:n  = all ,
   groups       .choices:nn = { arc , half~circle , node } { \tl_set_eq:NN \l__uvl_groups_tl \l_keys_choice_tl } ,
+  animate      .choices:nn = { none , level , group , branch , feature } { \tl_set_eq:NN \l__uvl_animate_tl \l_keys_choice_tl } ,
+  animate      .initial:n  = none ,
+  step         .tl_set:N   = \l__uvl_only_step_tl ,
+  first~step   .int_set:N  = \l__uvl_first_int ,     first~step   .initial:n = 1 ,
   layout       .choice: ,
   layout/tree   .meta:n = { groups = arc ,  layout~style = tree } ,
   layout/right  .meta:n = { groups = arc ,  layout~style = right } ,
@@ -115,7 +122,7 @@
   color        .code:n     = \colorlet { uvl } {#1} ,
   forest       .code:n     = \tl_put_right:Nn \l__uvl_forest_tl { , #1 } ,
   tikz         .code:n     = \tl_put_right:Nn \l__uvl_tikz_tl {#1} ,
-  mark         .code:n     = \__uvl_mark:nn #1 ,
+  mark         .code:n     = \__uvl_options:nn #1 ,
   highlight    .code:n     = \__uvl_mark:nn {#1} { node~options+ = { , uvl/highlight } } ,
   note         .code:n     = \__uvl_note:nn #1 ,
   marker       .code:n     = \__uvl_marker:nn #1 ,
@@ -146,13 +153,14 @@
   abstract = abstract , mandatory = mandatory , optional = optional , or = at~least~one , alternative = exactly~one ,
   cardinality = $n$~to~$m$ , selected = selected , deselected = deselected , conflict = conflict
 }
-\cs_new_protected:Npn \__uvl_mark:nn #1#2 { % query, forest options
+\cs_new_protected:Npn \__uvl_options:nn #1#2 { \__uvl_mark:nn {#1} { \exp_not:n {#2} } }
+\cs_new_protected:Npn \__uvl_mark:nn #1#2 { % query, forest options to expand in the tree
   \tl_set:Ne \l__uvl_tmp_tl { \tl_to_str:n {#1} }
   \prop_put:NVe \l__uvl_mark_prop \l__uvl_tmp_tl { \prop_item:NV \l__uvl_mark_prop \l__uvl_tmp_tl , \exp_not:n {#2} }
 }
-\cs_new_protected:Npn \__uvl_note:nn #1#2 { \__uvl_mark:nn {#1} { label~position = right , label = { [ uvl/note ] #2 } } }
+\cs_new_protected:Npn \__uvl_note:nn #1#2 { \__uvl_mark:nn {#1} { label~position = right , label = { [ uvl/note \__uvl_step: ] \exp_not:n {#2} } } }
 \cs_new_protected:Npn \__uvl_marker:nn #1#2
-  { \__uvl_mark:nn {#1} { node~options+ = { , append~after~command = { node [ uvl/marker ] {#2} } } } }
+  { \__uvl_mark:nn {#1} { node~options+ = { , append~after~command = { node [ uvl/marker \__uvl_step: ] { \exp_not:n {#2} } } } } }
 \NewDocumentCommand \uvlset { m } { \keys_set:nn { uvl2tex } {#1} }
 \NewDocumentCommand \uvlnewstyle { m m } { \keys_define:nn { uvl2tex } { #1 .meta:n = {#2} } }
 
@@ -390,6 +398,19 @@
   \end{tabular}
 }
 
+% Animations: features, edges and groups carry the step they appear in as `uvl/step`
+\cs_new_protected:Npn \__uvl_next:n #1 % animations that start a new step here
+  { \__uvl_if_in:VnT \l__uvl_animate_tl {#1} { \int_gincr:N \g__uvl_steps_int \int_set_eq:NN \l__uvl_step_int \g__uvl_steps_int } }
+\cs_new:Npn \__uvl_step: { \str_if_eq:VnF \l__uvl_animate_tl { none } { , uvl/step = \int_use:N \l__uvl_step_int } }
+\cs_new_protected:Npn \__uvl_step:n #1 { % hide what comes later than `step`, or than the slide in beamer
+  \tl_if_empty:NTF \l__uvl_only_step_tl {
+    \cs_if_exist:NT \alt
+      { \use:e { \exp_not:N \alt < \int_eval:n { #1 + \l__uvl_first_int - 1 } - > } { } { \pgfkeysalso { /tikz/uvl/hidden } } }
+  }
+    { \int_compare:nNnT {#1} > \l__uvl_only_step_tl { \pgfkeysalso { /tikz/uvl/hidden } } }
+}
+\NewExpandableDocumentCommand \uvlsteps { } { \int_use:N \g__uvl_steps_int }
+
 % Tree: translate the model to the bracket notation of forest
 \cs_new_protected:Npn \__uvl_out:n #1 { \tl_gput_right:Ne \g__uvl_tree_tl {#1} }
 \cs_new_protected:Npn \__uvl_use:n #1 { \__uvl_if_in:nVF {#1} \g__uvl_used_clist { \clist_gput_right:Nn \g__uvl_used_clist {#1} } }
@@ -400,7 +421,7 @@
 \cs_new:Npn \__uvl_faded:n #1 { \str_if_eq:eeT { \__uvl_state:n {#1} } { deselected } { , uvl/deselected~edge } }
 \cs_generate_variant:Nn \__uvl_faded:n { e }
 \cs_new:Npn \__uvl_edge: { uvl/edge \__uvl_if_in:VnT \l__uvl_kind_tl { mandatory , optional } { , uvl/\l__uvl_kind_tl } }
-\cs_new:Npn \__uvl_marks:nnn #1#2#3 { \__uvl_if:VnnT \l__uvl_name_tl {#1} {#2} { \exp_not:n {#3} } }
+\cs_new:Npn \__uvl_marks:nnn #1#2#3 { \__uvl_if:VnnT \l__uvl_name_tl {#1} {#2} {#3} }
 \cs_new:Npn \__uvl_row:n #1 { \__uvl_row:nn #1 }
 \cs_new:Npn \__uvl_row:nn #1#2 {
   \bool_lazy_or:nnT { \__uvl_if_in_p:nV {#1} \l__uvl_attributes_clist } { \__uvl_if_in_p:nV { all } \l__uvl_attributes_clist }
@@ -415,6 +436,8 @@
 \cs_new_protected:Npn \__uvl_feature:nn #1#2 { % id, depth
   \group_begin:
   \prop_gput:Nnn \g__uvl_shown_prop {#1} { }
+  \int_case:nnF {#2} { { 0 } { \__uvl_next:n { level , group , branch , feature } } { 1 } { \__uvl_next:n { branch , feature } } }
+    { \__uvl_next:n { feature } }
   \bool_set:Nn \l_tmpa_bool { % collapsed
     ! \tl_if_empty_p:e { \__uvl_kids:n {#1} } &&
     ( \int_compare_p:n { #2 >= \l__uvl_depth_int } || \__uvl_if_p:VnV \l__uvl_name_tl {#1} \l__uvl_collapse_clist )
@@ -430,10 +453,10 @@
     node~options = {
       uvl/feature , uvl/ \__uvl_if:VnnTF \l__uvl_name_tl {#1} { abstract } { abstract } { concrete } , uvl/level~#2/.try
       \int_compare:nNnT {#2} = 0 { , uvl/root } \bool_if:NT \l_tmpa_bool { , uvl/collapsed }
-      \prop_if_in:NnT \l__uvl_state_prop {#1} { , uvl/\__uvl_state:n {#1} }
+      \prop_if_in:NnT \l__uvl_state_prop {#1} { , uvl/\__uvl_state:n {#1} } \__uvl_step:
     }
-    \int_compare:nNnT {#2} > 0 { , edge = { \__uvl_edge: \__uvl_faded:n {#1} } }
-    \str_if_eq:VnT \l__uvl_last_tl {#1} { \l__uvl_group_tl }
+    \int_compare:nNnT {#2} > 0 { , edge = { \__uvl_edge: \__uvl_faded:n {#1} \__uvl_step: } }
+    \str_if_eq:VnT \l__uvl_last_tl {#1} { \tl_if_empty:NF \l__uvl_group_tl { \l__uvl_group_tl { \__uvl_faded:e { \__uvl_up:e { \__uvl_up:n {#1} } } \__uvl_step: } } }
     \prop_map_tokens:Nn \l__uvl_mark_prop { \__uvl_marks:nnn {#1} }
   }
   \bool_if:NF \l_tmpa_bool
@@ -451,24 +474,27 @@
   \tl_set:Ne \l__uvl_kind_tl { \__uvl_kind:n {#1} }
   \tl_set:Ne \l__uvl_text_tl { \str_if_eq:VnT \l__uvl_kind_tl { cardinality } { \exp_not:N \uvltext { \__uvl_get:nn {#1} { kind } } } }
   \__uvl_use:V \l__uvl_kind_tl
+  \__uvl_next:n { group }
+  \str_if_eq:VnT \l__uvl_animate_tl { level }
+    { \int_set:Nn \l__uvl_step_int { #2 + 1 } \int_gset:Nn \g__uvl_steps_int { \int_max:nn \g__uvl_steps_int \l__uvl_step_int } }
   \bool_set:Nn \l_tmpb_bool % a group node
     { \str_if_eq_p:Vn \l__uvl_groups_tl { node } && ! \__uvl_if_in_p:Vn \l__uvl_kind_tl { mandatory , optional } }
   \bool_if:NT \l_tmpb_bool {
     \tl_if_empty:NT \l__uvl_text_tl { \tl_set_eq:Nc \l__uvl_text_tl { l__uvl_label_ \l__uvl_kind_tl _tl } }
-    \__uvl_out:n { [ { \exp_not:V \l__uvl_text_tl } , node~options = uvl/group , edge = { uvl/edge \__uvl_faded:n {#3} } }
+    \__uvl_out:n { [ { \exp_not:V \l__uvl_text_tl } , node~options = { uvl/group \__uvl_step: } , edge = { uvl/edge \__uvl_faded:n {#3} \__uvl_step: } }
   }
   \tl_set:Ne \l__uvl_group_tl { % options of the last feature, which draw the arc
     \bool_lazy_or:nnF \l_tmpb_bool { \__uvl_if_in_p:Vn \l__uvl_kind_tl { mandatory , optional } } {
       , uvl/group = { \seq_if_empty:NTF \l__uvl_out_seq { uvl-omitted-#1 } { \__uvl_get:en { \seq_item:Nn \l__uvl_out_seq { 1 } } { node } } }
         { \int_compare:nNnTF { \clist_count:e { \__uvl_kids:n {#3} } } = 1 { \l__uvl_groups_tl } { arc } } % half circles need a single group
-        { \l__uvl_kind_tl } { \bool_if:NT \l__uvl_cards_bool { \exp_not:V \l__uvl_text_tl } } { \__uvl_faded:n {#3} }
+        { \l__uvl_kind_tl } { \bool_if:NT \l__uvl_cards_bool { \exp_not:V \l__uvl_text_tl } }
     }
   }
   \tl_set:Ne \l__uvl_last_tl { \bool_if:NF \l_tmpa_bool { \seq_item:Nn \l__uvl_out_seq { -1 } } }
   \seq_map_inline:Nn \l__uvl_out_seq { \__uvl_feature:nn {##1} {#2} }
   \bool_if:NT \l_tmpa_bool {
-    \__uvl_out:n { [ { \exp_not:V \l__uvl_dots_tl } , node~options = uvl/omitted , name = uvl-omitted-#1 ,
-      edge = { \__uvl_edge: \__uvl_faded:n {#3} } \l__uvl_group_tl ] }
+    \__uvl_out:n { [ { \exp_not:V \l__uvl_dots_tl } , node~options = { uvl/omitted \__uvl_step: } , name = uvl-omitted-#1 ,
+      edge = { \__uvl_edge: \__uvl_faded:n {#3} \__uvl_step: } \tl_if_empty:NF \l__uvl_group_tl { \l__uvl_group_tl { \__uvl_faded:n {#3} \__uvl_step: } } ] }
   }
   \bool_if:NT \l_tmpb_bool { \__uvl_out:n { ] } }
   \group_end:
@@ -512,7 +538,7 @@
 
 % Output: one command \__uvl_show_<part>: per entry of `show`
 \cs_new_protected:Npn \__uvl_build: {
-  \tl_gclear:N \g__uvl_tree_tl \clist_gclear:N \g__uvl_used_clist \prop_gclear:N \g__uvl_shown_prop
+  \tl_gclear:N \g__uvl_tree_tl \clist_gclear:N \g__uvl_used_clist \int_gzero:N \g__uvl_steps_int \prop_gclear:N \g__uvl_shown_prop
   \clist_map_function:NN \l__uvl_configuration_clist \__uvl_configure:n
   \clist_map_inline:Nn \l__uvl_only_clist { \__uvl_each_known:nn {##1} { \__uvl_keep:n {####1} } }
   \tl_set:Ne \l__uvl_id_tl { \str_if_empty:NTF \l__uvl_root_str { 1 } { \__uvl_get:ne { name } { \l__uvl_root_str } } }
