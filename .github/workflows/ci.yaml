@@ -7,7 +7,11 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    container: texlive/texlive:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        texlive: [latest, TL2025-historic]
+    container: texlive/texlive:${{ matrix.texlive }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -16,8 +20,32 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: test-diffs
+          name: test-diffs-${{ matrix.texlive }}
           path: build/test/*.diff
+
+  # older versions write other logs (line breaks, font loading, line numbers), so the tests must only run without errors
+  tests-old:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        texlive: [TL2021-historic, TL2022-historic, TL2023-historic, TL2024-historic]
+    container: texlive/texlive:${{ matrix.texlive }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: l3build check -q || true
+      - name: no unexpected errors
+        run: |
+          test -n "$(ls build/test/*.pdftex.log build/test/*.luatex.log)"
+          if grep -H '^! ' build/test/*.pdftex.log build/test/*.luatex.log \
+              | grep -v -E '^build/test/errors\.[a-z]+\.log:! Package uvl2tex Error|:! OK\.$'; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-logs-${{ matrix.texlive }}
+          path: build/test/*.log
 
   docs:
     runs-on: ubuntu-latest
@@ -38,7 +66,7 @@ jobs:
           if-no-files-found: error
 
   publish: # the manual and the picture of the README
-    needs: [tests, docs]
+    needs: [tests, tests-old, docs]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
