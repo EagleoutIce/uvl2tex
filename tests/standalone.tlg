@@ -1,0 +1,13 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: pages
+============================================================
+3 pages
+============================================================
+============================================================
+TEST 2: group
+============================================================
+Package uvl2tex Warning: The class `standalone' cannot crop a diagram in a group. Put it at the top level or in a tikzpicture.
+============================================================
+[4] (standalone.aux)

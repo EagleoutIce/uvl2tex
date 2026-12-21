@@ -1,0 +1,23 @@
+\input{regression-test}
+% standalone with `tikz` turns every tikzpicture into a page, a diagram must still become one page
+\documentclass[tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{uvl2tex}
+\begin{document}
+\START
+\OMIT % the page sizes depend on the version of TikZ
+\uvlinput[legend]{sandwich.uvl}
+\begin{uvl}[legend]
+features
+    A
+        or
+            B
+            C
+\end{uvl}
+\begin{tikzpicture}\node{x};\end{tikzpicture}
+\TIMO
+\ExplSyntaxOn
+\TEST { pages } { \typeout { \int_eval:n { \value { sapage } } ~ pages } }
+\TEST { group } { { \uvlinput { sandwich.uvl } } }
+\ExplSyntaxOff
+\end{document}
