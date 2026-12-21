@@ -20,7 +20,7 @@
   \PackageError { uvl2tex } { LaTeX~is~too~old:~uvl2tex~needs~TeX~Live~2021~or~newer } { Update~your~TeX~distribution. }
   \tex_endinput:D
 }
-\RequirePackage{forest,verbatim,graphicx,amsmath}
+\RequirePackage{forest,verbatim,graphicx,amsmath,varwidth}
 \ExplSyntaxOff
 \useforestlibrary{edges}
 \usetikzlibrary{arrows.meta,calc}
@@ -44,7 +44,7 @@
   arc/.style={radius=8pt, draw=uvl line}, half circle/.style={radius=5pt, draw=uvl line, fill=white},
   or/.style={fill=uvl line}, alternative/.style={}, cardinality/.style={},
   label/.style={pos=.75, font=\scriptsize, inner sep=.5pt, fill=white},
-  hidden/.style={opacity=0, text opacity=0}, step/.code={\csname __uvl_step:n\endcsname{#1}}, % animations
+  hidden/.style={opacity=0, text opacity=0}, % animations
   % where arcs and half circles are visible, seen from the parent in the direction of the tree
   arc clip/.style={insert path={(0,0) -- (#1.child anchor) -- (.child anchor) -- cycle}},
   half circle clip/.style={insert path={(0,-1) rectangle (1,1)}}}
@@ -61,7 +61,7 @@
 \ExplSyntaxOn
 
 \clist_map_inline:nn { g__uvl_tree , l__uvl_forest , l__uvl_tikz , l__uvl_stmt , l__uvl_section , l__uvl_id , l__uvl_group ,
-  l__uvl_kind , l__uvl_last , l__uvl_tmp , l__uvl_text } { \tl_new:c { #1_tl } }
+  l__uvl_kind , l__uvl_last , l__uvl_tmp , l__uvl_text , l__uvl_align } { \tl_new:c { #1_tl } }
 \clist_map_inline:nn { g__uvl_lines , l__uvl_stack , l__uvl_match , l__uvl_out } { \seq_new:c { #1_seq } }
 \clist_map_inline:nn { attributes , hide , collapse , only , configuration , keep } { \clist_new:c { l__uvl_#1_clist } }
 \clist_new:N \g__uvl_used_clist % what the legend has to explain
@@ -77,9 +77,6 @@
 \int_new:N   \g__uvl_steps_int
 \int_const:Nn \c__uvl_tab_int { 8 } % width of a tab in UVL
 \box_new:N   \l__uvl_box
-\box_new:N   \l__uvl_page_box
-\box_new:N   \g__uvl_page_box
-\dim_new:N   \g__uvl_page_dim
 \ior_new:N   \g__uvl_ior
 \iow_new:N   \g__uvl_iow
 
@@ -137,6 +134,10 @@
   level~sep    .meta:n     = { forest = { for~tree = { l~sep = #1 } } } ,
   sibling~sep  .meta:n     = { forest = { for~tree = { s~sep = #1 } } } ,
   separator    .tl_set:N   = \l__uvl_separator_tl ,  separator    .initial:n = \par\medskip ,
+  align        .choice: ,
+  align/left   .code:n     = \tl_set:Nn \l__uvl_align_tl { \raggedright } ,
+  align/center .code:n     = \tl_set:Nn \l__uvl_align_tl { \centering } ,
+  align/right  .code:n     = \tl_set:Nn \l__uvl_align_tl { \raggedleft } ,
   max~width    .tl_set:N   = \l__uvl_width_tl ,      max~width    .initial:n = \linewidth ,
   constraint~column .tl_set:N = \l__uvl_column_tl ,  constraint~column .initial:n = l ,
   constraint~font .tl_set:N = \l__uvl_font_tl ,      constraint~font .initial:n = \small\sffamily ,
@@ -436,6 +437,7 @@
   }
     { \int_compare:nNnT {#1} > \l__uvl_only_step_tl { \pgfkeysalso { /tikz/uvl/hidden } } }
 }
+\tikzset { uvl/step/.code = \__uvl_step:n {#1} }
 \NewExpandableDocumentCommand \uvlsteps { } { \int_use:N \g__uvl_steps_int }
 
 % Tree: translate the model to the bracket notation of forest
@@ -576,38 +578,41 @@
   \prop_if_exist:cTF { g__uvl_model_ \l__uvl_name_tl _prop } {
     \__uvl_build:
     \tl_clear:N \l__uvl_last_tl
+    \tl_if_empty:NF \l__uvl_align_tl { \par \l__uvl_align_tl }
     \clist_map_inline:Nn \l__uvl_show_clist
       { \cs_if_exist_use:cF { __uvl_show_##1: } { \msg_error:nnn { uvl2tex } { option } { show=##1 } } }
+    \tl_if_empty:NF \l__uvl_align_tl { \par }
   }
     { \msg_error:nnV { uvl2tex } { model } \l__uvl_name_tl }
 }
 \cs_new_protected:Npn \__uvl_separate: { \l__uvl_last_tl \tl_set_eq:NN \l__uvl_last_tl \l__uvl_separator_tl }
-\cs_new_protected:Npn \__uvl_part:nn #1#2 { % alternative text in tagged PDFs, content to shrink to max width
+\cs_new_protected:Npn \__uvl_part:n #1 { % shrunk to max width
   \__uvl_separate: \noindent
-  \hbox_set:Nn \l__uvl_box { % TikZ and forest must not tag on their own
-    \bool_lazy_and:nnT { ! \tl_if_empty_p:n {#1} } { \cs_if_exist_p:N \tag_suspend:n }
-      { \tag_suspend:n { uvl2tex } \cs_set_eq:NN \tag_resume:n \use_none:n }
-    #2
-  }
-  \bool_lazy_and:nnT { ! \tl_if_empty_p:n {#1} } { \__uvl_if_tagging_p: }
-    { \tag_mc_end_push: \use:e { \tag_struct_begin:n { tag = Figure , alt = {#1} } } \tag_mc_begin:n { } }
+  \hbox_set:Nn \l__uvl_box {#1}
   \dim_compare:nNnT { \box_wd:N \l__uvl_box } > { \l__uvl_width_tl }
     { \hbox_set:Nn \l__uvl_box { \resizebox { \l__uvl_width_tl } { ! } { \box_use:N \l__uvl_box } } }
-  \dim_gset:Nn \g__uvl_page_dim { \dim_max:nn \g__uvl_page_dim { \box_wd:N \l__uvl_box } }
   \box_use:N \l__uvl_box
-  \bool_lazy_and:nnT { ! \tl_if_empty_p:n {#1} } { \__uvl_if_tagging_p: } { \tag_mc_end: \tag_struct_end: \tag_mc_begin_pop:n { } }
 }
+% In tagged PDFs the tree is a figure with an alternative text. Forest typesets the nodes before the picture,
+% so the alternative text of TikZ is too late: the figure begins before the box, whose content is not tagged.
+% The tagging of TikZ resumes after every pgfpicture, also the inner ones of forest, so it must not resume in the box.
+\cs_new_protected:Npn \__uvl_show_tree: {
+  \tl_set:Ne \l__uvl_tmp_tl { \l__uvl_alt_tl }
+  \bool_lazy_or:nnTF { \tl_if_empty_p:N \l__uvl_tmp_tl } { ! \__uvl_if_tagging_p: } { \__uvl_part:n { \__uvl_tree: } } {
+    \tag_mc_end_push: \tag_struct_begin:n { tag = Figure , alt = \l__uvl_tmp_tl } \tag_mc_begin:n { }
+    \__uvl_part:n { \tag_suspend:n { uvl2tex } \cs_set_eq:NN \tag_resume:n \use_none:n \__uvl_tree: }
+    \tag_mc_end: \tag_struct_end: \tag_mc_begin_pop:n { }
+  }
+}
+\cs_new_protected:Npn \__uvl_tree:
+  { \use:e { \exp_not:N \Forest { uvl/\l__uvl_layout_tl \exp_not:V \l__uvl_forest_tl \exp_not:V \g__uvl_tree_tl \exp_not:V \l__uvl_tikz_tl } } }
 \prg_new_conditional:Npnn \__uvl_if_tagging: { p } % older kernels and tagpdf lack some of these
   { \bool_lazy_all:nTF { { \cs_if_exist_p:N \tag_mc_begin_pop:n } { \cs_if_exist_p:N \tag_if_active_p: } { \tag_if_active_p: } } \prg_return_true: \prg_return_false: }
-\cs_new_protected:Npn \__uvl_show_tree: {
-  \__uvl_part:nn { \l__uvl_alt_tl }
-    { \use:e { \exp_not:N \Forest { uvl/\l__uvl_layout_tl \exp_not:V \l__uvl_forest_tl \exp_not:V \g__uvl_tree_tl \exp_not:V \l__uvl_tikz_tl } } }
-}
 \cs_new_protected:Npn \__uvl_show_constraints: {
   \seq_clear:N \l__uvl_out_seq
   \seq_map_function:cN { g__uvl_constraints_ \l__uvl_name_tl _seq } \__uvl_constraint:n
   \seq_if_empty:NF \l__uvl_out_seq {
-    \__uvl_part:nn { } {
+    \__uvl_part:n {
       \l__uvl_font_tl \use:e { \exp_not:n { \begin{tabular} } { @{} \exp_not:V \l__uvl_column_tl @{} } }
       \seq_use:Nn \l__uvl_out_seq { \\ }
       \end{tabular}
@@ -615,7 +620,7 @@
   }
 }
 \cs_new_protected:Npn \__uvl_show_legend: { % break a wide legend instead of shrinking it
-  \__uvl_part:nn { Legend } {
+  \__uvl_part:n {
     \hbox_set:Nn \l__uvl_box {
       \clist_map_inline:nn
         { abstract , mandatory , optional , or , alternative , cardinality , selected , deselected , conflict }
@@ -635,7 +640,12 @@
     \ { \l__uvl_legend_font_tl \use:c { l__uvl_legend~text_#1_tl } }
   }
 }
-\cs_new_protected:Npn \__uvl_center:n #1 { $ \vcenter { \hbox {#1} } $ }
+\cs_new_protected:Npn \__uvl_center:n #1 { % on the math axis like \vcenter, but no formula in tagged PDFs
+  \hbox_set:Nn \l_tmpa_box {#1}
+  \check@mathfonts % the axis of the current size, as in math mode
+  \box_move_down:nn { ( \box_ht:N \l_tmpa_box - \box_dp:N \l_tmpa_box ) / 2 - \tex_fontdimen:D 22 \tex_textfont:D 2 }
+    { \box_use_drop:N \l_tmpa_box }
+}
 \cs_new_protected:Npn \__uvl_legend_node:nn #1#2 { \tikz [ baseline = (a.base) ] \node (a) [ uvl/#1 ] { \use:c {#2} } ; }
 \cs_new_protected:Npn \__uvl_legend_group:n #1 {
   \tl_clear:N \l__uvl_text_tl
@@ -653,56 +663,36 @@
     \seq_map_inline:cn { g__uvl_source_ \l__uvl_name_tl _seq } { \iow_now:Nn \g__uvl_iow {##1} }
     \iow_close:N \g__uvl_iow
     \__uvl_separate:
-    \dim_gset:Nn \g__uvl_page_dim { \dim_max:nn \g__uvl_page_dim \linewidth }
     \use:e { \exp_not:N \lstinputlisting [ style = \pgfkeysvalueof { /xlst@lst@family/plain/listing~style } , language = lUvl ,
       \exp_not:V \l__uvl_listing_tl ] { \c_sys_jobname_str . uvl.tmp } }
   }
     { \msg_error:nn { uvl2tex } { xlistings } }
 }
 
-% In a box (`\mbox`, a TikZ node, standalone) the parts are stacked in a \vbox as wide as the widest of them.
-% The class `standalone` with `tikz` (or another `multi`) makes every tikzpicture a page, which fails inside the diagram:
-% the whole diagram becomes one page instead, at the level of the body where standalone can start it.
+% In a box (`\mbox`, a TikZ node) and in standalone the parts are stacked in a box as wide as the widest of them
 \bool_new:N \g__uvl_standalone_bool
-\int_new:N \g__uvl_level_int
-\msg_new:nnn { uvl2tex } { standalone } { The~class~`standalone'~cannot~crop~a~diagram~in~a~group.~Put~it~at~the~top~level~or~in~a~tikzpicture. }
-\prg_new_conditional:Npnn \__uvl_if_page: { TF } % a page of its own in standalone
-  { \bool_lazy_and:nnTF \g__uvl_standalone_bool { \int_compare_p:nNn \sa@internal = 0 } \prg_return_true: \prg_return_false: }
 \cs_new_protected:Npn \__uvl_output:n #1 {
-  \__uvl_if_page:TF { \__uvl_page:n { \__uvl_vbox:n {#1} } } {
-    \bool_lazy_and:nnTF { \cs_if_exist_p:N \ifpr@outer } { \legacy_if_p:n { pr@outer } } % one snippet in preview
-      { \begin{preview} \__uvl_vbox:n {#1} \end{preview} }
-      { \bool_lazy_and:nnTF { \mode_if_horizontal_p: } { \mode_if_inner_p: } { \__uvl_vbox:n {#1} } {#1} }
-  }
+  \begin{uvl@diagram}
+  \bool_lazy_or:nnTF \g__uvl_standalone_bool { \mode_if_horizontal_p: && \mode_if_inner_p: }
+    { % varwidth resets the alignment, as minipage, so it keeps the one around
+      \use:e { \exp_not:N \begin{varwidth} [b] { \exp_not:N \l__uvl_width_tl }
+        \leftskip = \skip_use:N \leftskip \rightskip = \skip_use:N \rightskip \parfillskip = \skip_use:N \parfillskip }
+      #1 \end{varwidth}
+    }
+    {#1}
+  \end{uvl@diagram}
 }
-\cs_new_protected:Npn \__uvl_page:n #1 {
-  \int_compare:nNnTF \tex_currentgrouplevel:D = \g__uvl_level_int
-    { \begin{uvl@page} #1 \end{uvl@page} }
-    { \msg_warning:nn { uvl2tex } { standalone } \group_begin: \int_incr:N \sa@internal #1 \group_end: }
-}
-\cs_new_protected:Npn \__uvl_flush: { \__uvl_page:n { \box_use_drop:N \g__uvl_page_box } }
-\cs_new_protected:Npn \__uvl_vbox:n #1 {
-  \dim_gzero:N \g__uvl_page_dim
-  \vbox_set:Nn \l__uvl_page_box { \dim_set:Nn \hsize { .5 \c_max_dim } \parindent \c_zero_dim #1 }
-  \box_set_wd:Nn \l__uvl_page_box \g__uvl_page_dim
-  \box_use_drop:N \l__uvl_page_box
-}
-\AtBeginDocument {
-  \cs_if_exist:NT \sa@internal { \legacy_if:nT { sa@multi } {
-    \cs_new_protected:cpn { uvl@page } { } \cs_new_protected:cpn { enduvl@page } { }
-    \@standaloneenv { uvl@page }
-    \bool_gset_true:N \g__uvl_standalone_bool
-    \int_gset:Nn \g__uvl_level_int \tex_currentgrouplevel:D % again in the body, which standalone starts after this hook
-    \cs_if_exist:NT \sa@cls@afterbegindocument
-      { \tl_gput_right:Nn \sa@cls@afterbegindocument { \int_gset:Nn \g__uvl_level_int \tex_currentgrouplevel:D \ignorespaces } }
-  } }
-}
+\NewDocumentEnvironment { uvl@diagram } { } { } { }
+% with `tikz` or `multi`, standalone makes a page of every tikzpicture: a diagram becomes one page instead
+\@ifclassloaded { standalone } {
+  \bool_gset_true:N \g__uvl_standalone_bool
+  \hook_gput_code:nnn { begindocument/before } { uvl2tex } { \legacy_if:nT { sa@multi } { \standaloneenv { uvl , uvl@diagram } } }
+} { }
 
 % User commands
 \NewDocumentCommand \uvlload { m m } { \group_begin: \tl_set:Nn \l__uvl_name_tl {#1} \__uvl_read:nn {#2} { } \group_end: }
 \NewDocumentCommand \uvlshow { O{} m } { \__uvl_output:n { \group_begin: \uvlset { name = {#2} , #1 } \__uvl_show: \group_end: } }
 \NewDocumentCommand \uvlinput { O{} m } { \__uvl_output:n { \group_begin: \uvlset {#1} \__uvl_read:nn {#2} { \__uvl_show: } \group_end: } }
-\makeatletter
 \NewDocumentEnvironment { uvl } { !O{} } {
   \uvlset {#1}
   \seq_gclear:N \g__uvl_lines_seq
@@ -712,9 +702,4 @@
   \char_set_catcode_other:N \^^I \char_set_catcode_active:N \^^M
   \verbatim@start
 }
-  { % in standalone, the page can only start after the group of the environment
-    \group_end: \__uvl_parse:
-    \__uvl_if_page:TF { \hbox_gset:Nn \g__uvl_page_box { \int_incr:N \sa@internal \__uvl_vbox:n { \__uvl_show: } } \group_insert_after:N \__uvl_flush: }
-      { \__uvl_output:n { \__uvl_show: } }
-  }
-\makeatother
+  { \group_end: \__uvl_parse: \__uvl_output:n { \__uvl_show: } }

@@ -1,5 +1,5 @@
 \input{regression-test}
-% standalone with `tikz` turns every tikzpicture into a page, a diagram must still become one page
+% standalone with `tikz` turns every tikzpicture into a page, a diagram must still become one page, also in a group
 \documentclass[tikz]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{uvl2tex}
@@ -15,9 +15,9 @@ features
             C
 \end{uvl}
 \begin{tikzpicture}\node{x};\end{tikzpicture}
+{ \uvlinput{sandwich.uvl} }
 \TIMO
 \ExplSyntaxOn
 \TEST { pages } { \typeout { \int_eval:n { \value { sapage } } ~ pages } }
-\TEST { group } { { \uvlinput { sandwich.uvl } } }
 \ExplSyntaxOff
 \end{document}
