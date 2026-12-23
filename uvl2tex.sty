@@ -29,21 +29,21 @@
 \definecolor{uvl}{HTML}{1E7A5A}
 \colorlet{uvl line}{uvl!50!black}
 \pgfqkeys{/tikz/uvl}{
-  feature/.style={draw=uvl!70!black, rounded corners=1pt, inner sep=3pt, font=\small\sffamily},
-  root/.style={}, concrete/.style={fill=uvl!12}, abstract/.style={fill=white, font=\small\sffamily\itshape},
-  collapsed/.style={densely dashed}, omitted/.style={font=\small, inner sep=2pt},
+  feature/.style={draw=uvl!70!black, rounded corners=1pt, inner sep=3pt, font=\UVLFont\small},
+  root/.style={}, concrete/.style={fill=uvl!12}, abstract/.style={fill=white, font=\UVLFont\small\itshape},
+  collapsed/.style={densely dashed}, omitted/.style={font=\UVLFont\small, inner sep=2pt},
   highlight/.style={draw=orange!90!black, thick, fill=orange!20},
   selected/.style={draw=uvl!70!black, thick, fill=uvl!40},
   deselected/.style={draw=black!40, text=black!40, fill=none}, deselected edge/.style={/utils/exec=\colorlet{uvl line}{black!25}, draw=uvl line, text=black!40},
   conflict/.style={draw=red!70!black, thick, fill=red!20},
-  note/.style={font=\scriptsize, text=black!60, inner sep=2pt},
-  marker/.style={at={(\tikzlastnode.north east)}, font=\tiny\bfseries, text=white, fill=uvl, circle, inner sep=1.5pt},
+  note/.style={font=\UVLFont\scriptsize, text=black!60, inner sep=2pt},
+  marker/.style={at={(\tikzlastnode.north east)}, font=\UVLFont\tiny\bfseries, text=white, fill=uvl, circle, inner sep=1.5pt},
   edge/.style={draw=uvl line},
   mandatory/.style={-{Circle[length=4pt]}}, optional/.style={-{Circle[open, fill=white, length=4pt]}},
-  group/.style={font=\scriptsize\itshape, inner sep=2pt},
+  group/.style={font=\UVLFont\scriptsize\itshape, inner sep=2pt},
   arc/.style={radius=8pt, draw=uvl line}, half circle/.style={radius=5pt, draw=uvl line, fill=white},
   or/.style={fill=uvl line}, alternative/.style={}, cardinality/.style={},
-  label/.style={pos=.75, font=\scriptsize, inner sep=.5pt, fill=white},
+  label/.style={pos=.75, font=\UVLFont\scriptsize, inner sep=.5pt, fill=white},
   hidden/.style={opacity=0, text opacity=0}, % animations
   % where arcs and half circles are visible, seen from the parent in the direction of the tree
   arc clip/.style={insert path={(0,0) -- (#1.child anchor) -- (.child anchor) -- cycle}},
@@ -134,13 +134,14 @@
   level~sep    .meta:n     = { forest = { for~tree = { l~sep = #1 } } } ,
   sibling~sep  .meta:n     = { forest = { for~tree = { s~sep = #1 } } } ,
   separator    .tl_set:N   = \l__uvl_separator_tl ,  separator    .initial:n = \par\medskip ,
+  font    .tl_set:N   = \l__uvl_font_tl ,  font    .initial:n = \sffamily ,
   align        .choice: ,
   align/left   .code:n     = \tl_set:Nn \l__uvl_align_tl { \raggedright } ,
   align/center .code:n     = \tl_set:Nn \l__uvl_align_tl { \centering } ,
   align/right  .code:n     = \tl_set:Nn \l__uvl_align_tl { \raggedleft } ,
   max~width    .tl_set:N   = \l__uvl_width_tl ,      max~width    .initial:n = \linewidth ,
   constraint~column .tl_set:N = \l__uvl_column_tl ,  constraint~column .initial:n = l ,
-  constraint~font .tl_set:N = \l__uvl_font_tl ,      constraint~font .initial:n = \small\sffamily ,
+  constraint~font .tl_set:N = \l__uvl_constraint_font_tl ,      constraint~font .initial:n = \small ,
   legend~sep   .tl_set:N   = \l__uvl_legend_sep_tl , legend~sep   .initial:n = 1em ,
   legend~size  .tl_set:N   = \l__uvl_legend_size_tl , legend~size .initial:n = .7em ,
   legend~font  .tl_set:N   = \l__uvl_legend_font_tl , legend~font .initial:n = \scriptsize ,
@@ -158,6 +159,7 @@
   style / unknown .code:n  = \use:e { \exp_not:N \tikzset { uvl/\l_keys_key_str/.append~style = { \exp_not:n {#1} } } } ,
   unknown      .code:n     = \msg_error:nnV { uvl2tex } { option } \l_keys_key_str
 }
+\NewExpandableDocumentCommand{\UVLFont}{}{ \tl_use:N \l__uvl_font_tl }
 \clist_map_inline:nn { attributes , hide , collapse , only , configuration }
   { \keys_define:nn { uvl2tex } { #1 .code:n = \clist_set:ce { l__uvl_#1_clist } { \tl_to_str:n {##1} } } }
 % <part>=true|false adds or removes a part, on top of the list in `show`
@@ -418,7 +420,7 @@
 \NewDocumentCommand \uvltype { m } { {\scriptsize\itshape #1\ } }
 \NewDocumentCommand \uvlattribute { m m } { {\scriptsize \uvltext{#1}\tl_if_empty:nF{#2}{~=~\uvltext{#2}}} }
 \NewDocumentCommand \uvlhidden { m } { {\scriptsize\ (+#1)} }
-\NewDocumentCommand \uvlref { m } { \mbox{\l__uvl_font_tl\uvltext{#1}} }
+\NewDocumentCommand \uvlref { m } { \mbox{\l__uvl_font_tl\l__uvl_constraint_font_tl\uvltext{#1}} }
 \NewDocumentCommand \uvlnode { m m m m m } { % name, type, cardinality, attribute rows, hidden features
   \begin{tabular}{@{}c@{}}
   \tl_if_empty:nF {#2} { \uvltype{#2} } \uvltext{#1}
@@ -637,7 +639,7 @@
     \__uvl_if_in:nnTF {#1} { mandatory , optional }
       { \__uvl_center:n { \tikz \draw [ uvl/edge , uvl/#1 ] (0,0) to ( 2 * \l__uvl_legend_size_tl , 0 ) ; } }
       { \str_if_eq:VnTF \l__uvl_groups_tl { node } { \__uvl_legend_node:nn { group } { l__uvl_label_#1_tl } } { \__uvl_legend_group:n {#1} } }
-    \ { \l__uvl_legend_font_tl \use:c { l__uvl_legend~text_#1_tl } }
+    \ { \l__uvl_font_tl\l__uvl_legend_font_tl \use:c { l__uvl_legend~text_#1_tl } }
   }
 }
 \cs_new_protected:Npn \__uvl_center:n #1 { % on the math axis like \vcenter, but no formula in tagged PDFs
