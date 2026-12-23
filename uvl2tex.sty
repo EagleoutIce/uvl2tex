@@ -615,7 +615,7 @@
   \seq_map_function:cN { g__uvl_constraints_ \l__uvl_name_tl _seq } \__uvl_constraint:n
   \seq_if_empty:NF \l__uvl_out_seq {
     \__uvl_part:n {
-      \l__uvl_font_tl \use:e { \exp_not:n { \begin{tabular} } { @{} \exp_not:V \l__uvl_column_tl @{} } }
+      \l__uvl_font_tl \l__uvl_constraint_font_tl \use:e { \exp_not:n { \begin{tabular} } { @{} \exp_not:V \l__uvl_column_tl @{} } }
       \seq_use:Nn \l__uvl_out_seq { \\ }
       \end{tabular}
     }
